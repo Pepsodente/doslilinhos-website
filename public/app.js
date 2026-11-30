@@ -1303,54 +1303,66 @@ async function loadFiscalProfile() {
   fiscalForm.billingEmail.value =
     fiscal.billing_email || '';
 
+if (fiscalForm.fiscalCountry) {
   fiscalForm.fiscalCountry.value =
     fiscal.fiscal_country || 'PT';
+}
 
-  fiscalForm.addEventListener(
-    'submit',
-    async event => {
+fiscalForm.addEventListener(
+  'submit',
+  async event => {
+    event.preventDefault();
 
-      event.preventDefault();
+    const formData =
+      new FormData(fiscalForm);
 
-      const formData =
-        new FormData(fiscalForm);
+    try {
+      await api(
+        '/api/my/fiscal-profile',
+        {
+          method: 'PUT',
 
-      try {
+          body: JSON.stringify({
+            customerType:
+              formData.get(
+                'customerType'
+              ),
 
-        await api(
-          '/api/my/fiscal-profile',
-          {
-            method: 'PUT',
+            fiscalName:
+              formData.get(
+                'fiscalName'
+              ),
 
-            body: JSON.stringify({
-              customerType:
-                formData.get(
-                  'customerType'
-                ),
+            taxNumber:
+              formData.get(
+                'taxNumber'
+              ),
 
-              fiscalName:
-                formData.get(
-                  'fiscalName'
-                ),
+            billingEmail:
+              formData.get(
+                'billingEmail'
+              ),
 
-              taxNumber:
-                formData.get(
-                  'taxNumber'
-                ),
+            fiscalCountry:
+              formData.get(
+                'fiscalCountry'
+              ) || 'PT'
+          })
+        }
+      );
 
-              billingEmail:
-                formData.get(
-                  'billingEmail'
-                ),
-
-              fiscalCountry:
-                formData.get(
-                  'fiscalCountry'
-                )
-            })
-          }
-        );
-
+      document.querySelector(
+        '#customerFiscalMessage'
+      ).textContent =
+        'Dados fiscais guardados.';
+    } catch (error) {
+      document.querySelector(
+        '#customerFiscalMessage'
+      ).textContent =
+        error.message;
+    }
+  }
+);
         document.querySelector(
           '#customerFiscalMessage'
         ).textContent =
@@ -1383,3 +1395,229 @@ document.addEventListener(
 
   }
 );
+/* =========================================================
+   CORREÇÃO DA ÁREA DE CLIENTE
+   Navegação lateral e carregamento independente dos dados
+   ========================================================= */
+
+(function fixCustomerArea() {
+  const page = document.querySelector('.customer-page');
+
+  if (!page) {
+    return;
+  }
+
+  const allowedViews = [
+    'summary',
+    'orders',
+    'subscriptions',
+    'profile',
+    'fiscal',
+    'addresses',
+    'security'
+  ];
+
+  function escapeCustomerText(value) {
+    return String(value ?? '')
+      .replaceAll('&', '&amp;')
+      .replaceAll('<', '&lt;')
+      .replaceAll('>', '&gt;')
+      .replaceAll('"', '&quot;')
+      .replaceAll("'", '&#39;');
+  }
+
+  function showCustomerView(viewName, updateUrl = true) {
+    const safeView = allowedViews.includes(viewName)
+      ? viewName
+      : 'summary';
+
+    const target = document.querySelector(
+      `#view-${safeView}`
+    );
+
+    if (!target) {
+      console.error(
+        `Painel da área de cliente inexistente: view-${safeView}`
+      );
+      return;
+    }
+
+    document
+      .querySelectorAll('.customer-view')
+      .forEach(panel => {
+        panel.classList.toggle(
+          'active',
+          panel === target
+        );
+
+        panel.hidden = panel !== target;
+      });
+
+    document
+      .querySelectorAll('.customer-nav-button')
+      .forEach(button => {
+        const selected =
+          button.dataset.view === safeView;
+
+        button.classList.toggle(
+          'active',
+          selected
+        );
+
+        if (selected) {
+          button.setAttribute(
+            'aria-current',
+            'page'
+          );
+        } else {
+          button.removeAttribute(
+            'aria-current'
+          );
+        }
+      });
+
+    if (updateUrl) {
+      history.replaceState(
+        {
+          customerView: safeView
+        },
+        '',
+        `#${safeView}`
+      );
+    }
+  }
+
+  /*
+   * Evento delegado:
+   * continua a funcionar mesmo que os botões sejam
+   * carregados ou alterados depois.
+   */
+  document.addEventListener(
+    'click',
+    event => {
+      const button = event.target.closest(
+        '.customer-nav-button[data-view]'
+      );
+
+      if (!button) {
+        return;
+      }
+
+      event.preventDefault();
+      event.stopPropagation();
+
+      showCustomerView(
+        button.dataset.view
+      );
+    },
+    true
+  );
+
+  window.addEventListener(
+    'popstate',
+    () => {
+      const requestedView =
+        location.hash.replace('#', '');
+
+      showCustomerView(
+        allowedViews.includes(requestedView)
+          ? requestedView
+          : 'summary',
+        false
+      );
+    }
+  );
+
+  async function customerRequest(path) {
+    const response = await fetch(
+      path,
+      {
+        method: 'GET',
+        credentials: 'same-origin',
+        headers: {
+          Accept: 'application/json'
+        },
+        cache: 'no-store'
+      }
+    );
+
+    let data = {};
+
+    try {
+      data = await response.json();
+    } catch {
+      throw new Error(
+        `Resposta inválida do servidor em ${path}`
+      );
+    }
+
+    if (
+      !response.ok ||
+      data.success === false
+    ) {
+      throw new Error(
+        data.error ||
+        `Erro ${response.status} em ${path}`
+      );
+    }
+
+    return data;
+  }
+
+  function formatCustomerMoney(cents) {
+    return new Intl.NumberFormat(
+      'pt-PT',
+      {
+        style: 'currency',
+        currency: 'EUR'
+      }
+    ).format(
+      Number(cents || 0) / 100
+    );
+  }
+
+  function formatCustomerDate(value) {
+    if (!value) {
+      return '';
+    }
+
+    const date = new Date(value);
+
+    if (Number.isNaN(date.getTime())) {
+      return String(value);
+    }
+
+    return new Intl.DateTimeFormat(
+      'pt-PT',
+      {
+        dateStyle: 'short'
+      }
+    ).format(date);
+  }
+
+  function getCustomerOrderStatus(order) {
+    if (order.payment_status === 'paid') {
+      return 'Pagamento recebido';
+    }
+
+    if (order.payment_status === 'pending') {
+      return 'A aguardar pagamento';
+    }
+
+    const labels = {
+      pending: 'Pedido recebido',
+      confirmed: 'Confirmada',
+      ready: 'Pronta para entrega',
+      completed: 'Concluída',
+      cancelled: 'Cancelada',
+      expired: 'Expirada'
+    };
+
+    return (
+      labels[order.status] ||
+      order.status ||
+      'Em processamento'
+    );
+  }
+
+  function
