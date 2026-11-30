@@ -1443,4 +1443,690 @@ async function loadFiscalProfile() {
   function escapeCustomerText(value) {
     return String(value ?? '')
       .replaceAll('&', '&amp;')
-    
+      .replaceAll('<', '&lt;')
+      .replaceAll('>', '&gt;')
+      .replaceAll('"', '&quot;')
+      .replaceAll("'", '&#39;');
+  }
+
+  function showCustomerView(
+    viewName,
+    updateAddress = true
+  ) {
+    const safeView =
+      allowedViews.includes(viewName)
+        ? viewName
+        : 'summary';
+
+    const targetPanel =
+      document.querySelector(
+        `#view-${safeView}`
+      );
+
+    if (!targetPanel) {
+      console.error(
+        `Painel inexistente: view-${safeView}`
+      );
+      return;
+    }
+
+    document
+      .querySelectorAll(
+        '.customer-view'
+      )
+      .forEach(panel => {
+        const selected =
+          panel === targetPanel;
+
+        panel.classList.toggle(
+          'active',
+          selected
+        );
+
+        panel.hidden = !selected;
+      });
+
+    document
+      .querySelectorAll(
+        '.customer-nav-button[data-view]'
+      )
+      .forEach(button => {
+        const selected =
+          button.dataset.view ===
+          safeView;
+
+        button.classList.toggle(
+          'active',
+          selected
+        );
+
+        if (selected) {
+          button.setAttribute(
+            'aria-current',
+            'page'
+          );
+        } else {
+          button.removeAttribute(
+            'aria-current'
+          );
+        }
+      });
+
+    if (updateAddress) {
+      history.replaceState(
+        {
+          customerView: safeView
+        },
+        '',
+        `#${safeView}`
+      );
+    }
+  }
+
+  /*
+   * Evento delegado.
+   * Funciona mesmo que outro código volte
+   * a configurar os botões.
+   */
+  document.addEventListener(
+    'click',
+    event => {
+      const button =
+        event.target.closest(
+          '.customer-nav-button[data-view]'
+        );
+
+      if (!button) {
+        return;
+      }
+
+      event.preventDefault();
+      event.stopPropagation();
+
+      showCustomerView(
+        button.dataset.view
+      );
+    },
+    true
+  );
+
+  window.addEventListener(
+    'popstate',
+    () => {
+      const requestedView =
+        location.hash
+          .replace('#', '')
+          .trim();
+
+      showCustomerView(
+        requestedView,
+        false
+      );
+    }
+  );
+
+  async function customerRequest(path) {
+    const response = await fetch(
+      path,
+      {
+        method: 'GET',
+        credentials: 'same-origin',
+        cache: 'no-store',
+        headers: {
+          Accept: 'application/json'
+        }
+      }
+    );
+
+    let data;
+
+    try {
+      data = await response.json();
+    } catch {
+      throw new Error(
+        `O servidor devolveu uma resposta inválida em ${path}.`
+      );
+    }
+
+    if (
+      !response.ok ||
+      data.success === false
+    ) {
+      throw new Error(
+        data.error ||
+        `Erro ${response.status} em ${path}.`
+      );
+    }
+
+    return data;
+  }
+
+  function formatCustomerMoney(cents) {
+    return new Intl.NumberFormat(
+      'pt-PT',
+      {
+        style: 'currency',
+        currency: 'EUR'
+      }
+    ).format(
+      Number(cents || 0) / 100
+    );
+  }
+
+  function formatCustomerDate(value) {
+    if (!value) {
+      return '';
+    }
+
+    const normalized =
+      String(value).includes('T')
+        ? String(value)
+        : String(value).replace(
+            ' ',
+            'T'
+          );
+
+    const date =
+      new Date(normalized);
+
+    if (Number.isNaN(date.getTime())) {
+      return String(value);
+    }
+
+    return new Intl.DateTimeFormat(
+      'pt-PT',
+      {
+        dateStyle: 'short'
+      }
+    ).format(date);
+  }
+
+  function getCustomerOrderStatus(
+    order
+  ) {
+    if (
+      order.payment_status === 'paid'
+    ) {
+      return 'Pagamento recebido';
+    }
+
+    if (
+      order.payment_status ===
+      'pending'
+    ) {
+      return 'A aguardar pagamento';
+    }
+
+    const labels = {
+      pending: 'Pedido recebido',
+      confirmed: 'Confirmada',
+      ready: 'Pronta para entrega',
+      completed: 'Concluída',
+      cancelled: 'Cancelada',
+      expired: 'Expirada'
+    };
+
+    return (
+      labels[order.status] ||
+      order.status ||
+      'Em processamento'
+    );
+  }
+
+  function renderCustomerOrder(order) {
+    const reference =
+      order.order_number ||
+      `Pedido ${order.id || ''}`;
+
+    return `
+      <article class="customer-panel-card">
+        <div>
+          <strong>
+            ${escapeCustomerText(reference)}
+          </strong>
+
+          <small>
+            ${escapeCustomerText(
+              formatCustomerDate(
+                order.created_at
+              )
+            )}
+          </small>
+        </div>
+
+        <div>
+          <strong>
+            ${escapeCustomerText(
+              formatCustomerMoney(
+                order.total_cents
+              )
+            )}
+          </strong>
+
+          <small>
+            ${escapeCustomerText(
+              getCustomerOrderStatus(
+                order
+              )
+            )}
+          </small>
+        </div>
+      </article>
+    `;
+  }
+
+  function countAvailableDocuments(
+    orders
+  ) {
+    return orders.reduce(
+      (total, order) => {
+        const documents =
+          order.documents || {};
+
+        const receiptAvailable =
+          documents.receipt?.status ===
+            'available' ||
+          order.receipt_status ===
+            'issued';
+
+        const invoiceAvailable =
+          documents.invoice?.status ===
+            'available' ||
+          order.invoice_status ===
+            'available';
+
+        const creditNoteAvailable =
+          documents.creditNote?.status ===
+            'available' ||
+          order.credit_note_status ===
+            'available';
+
+        return (
+          total +
+          Number(receiptAvailable) +
+          Number(invoiceAvailable) +
+          Number(
+            creditNoteAvailable
+          )
+        );
+      },
+      0
+    );
+  }
+
+  async function loadAuthenticationData() {
+    try {
+      const response =
+        await customerRequest(
+          '/api/auth/me'
+        );
+
+      const customer =
+        response.customer || null;
+
+      if (
+        !response.authenticated ||
+        !customer
+      ) {
+        location.href = '/?login=1';
+        return;
+      }
+
+      me = customer;
+
+      const displayName =
+        customer.username ||
+        customer.name ||
+        'Cliente';
+
+      document.body.classList.add(
+        'authenticated'
+      );
+
+      const welcomeTitle =
+        document.querySelector(
+          '#welcomeTitle'
+        );
+
+      const sidebarName =
+        document.querySelector(
+          '#sidebarCustomerName'
+        );
+
+      const menuName =
+        document.querySelector(
+          '#menuName'
+        );
+
+      const menuEmail =
+        document.querySelector(
+          '#menuEmail'
+        );
+
+      if (welcomeTitle) {
+        welcomeTitle.textContent =
+          `Olá, ${displayName}`;
+      }
+
+      if (sidebarName) {
+        sidebarName.textContent =
+          displayName;
+      }
+
+      if (menuName) {
+        menuName.textContent =
+          displayName;
+      }
+
+      if (menuEmail) {
+        menuEmail.textContent =
+          customer.email || '';
+      }
+    } catch (error) {
+      console.error(
+        'Erro ao carregar a sessão:',
+        error
+      );
+    }
+  }
+
+  async function loadOrdersData() {
+    const summaryOrders =
+      document.querySelector(
+        '#summaryOrders'
+      );
+
+    const summaryDocuments =
+      document.querySelector(
+        '#summaryDocuments'
+      );
+
+    const recentOrders =
+      document.querySelector(
+        '#customerRecentOrders'
+      );
+
+    const ordersPanel =
+      document.querySelector(
+        '#dashboardOrders'
+      );
+
+    try {
+      const response =
+        await customerRequest(
+          '/api/my/orders'
+        );
+
+      const orders =
+        Array.isArray(response.orders)
+          ? response.orders
+          : [];
+
+      if (summaryOrders) {
+        summaryOrders.textContent =
+          String(orders.length);
+      }
+
+      if (summaryDocuments) {
+        summaryDocuments.textContent =
+          String(
+            countAvailableDocuments(
+              orders
+            )
+          );
+      }
+
+      const emptyContent = `
+        <p>
+          Ainda não existem encomendas.
+        </p>
+      `;
+
+      if (recentOrders) {
+        recentOrders.innerHTML =
+          orders.length
+            ? orders
+                .slice(0, 3)
+                .map(
+                  renderCustomerOrder
+                )
+                .join('')
+            : emptyContent;
+      }
+
+      if (ordersPanel) {
+        ordersPanel.innerHTML =
+          orders.length
+            ? orders
+                .map(
+                  renderCustomerOrder
+                )
+                .join('')
+            : `
+                ${emptyContent}
+
+                <a
+                  class="button solid"
+                  href="/produtos.html#ovos"
+                >
+                  Fazer novo pedido
+                </a>
+              `;
+      }
+    } catch (error) {
+      console.error(
+        'Erro ao carregar encomendas:',
+        error
+      );
+
+      if (summaryOrders) {
+        summaryOrders.textContent = '0';
+      }
+
+      if (summaryDocuments) {
+        summaryDocuments.textContent =
+          '0';
+      }
+
+      const errorContent = `
+        <p class="form-message error">
+          Não foi possível carregar as encomendas.
+          ${escapeCustomerText(
+            error.message
+          )}
+        </p>
+      `;
+
+      if (recentOrders) {
+        recentOrders.innerHTML =
+          errorContent;
+      }
+
+      if (ordersPanel) {
+        ordersPanel.innerHTML =
+          errorContent;
+      }
+    }
+  }
+
+  async function loadSubscriptionsData() {
+    const summarySubscriptions =
+      document.querySelector(
+        '#summarySubscriptions'
+      );
+
+    const subscriptionsPanel =
+      document.querySelector(
+        '#dashboardSubscriptions'
+      );
+
+    try {
+      const response =
+        await customerRequest(
+          '/api/my/subscriptions'
+        );
+
+      const subscriptions =
+        Array.isArray(
+          response.subscriptions
+        )
+          ? response.subscriptions
+          : [];
+
+      if (summarySubscriptions) {
+        summarySubscriptions.textContent =
+          String(subscriptions.length);
+      }
+
+      if (!subscriptionsPanel) {
+        return;
+      }
+
+      if (!subscriptions.length) {
+        subscriptionsPanel.innerHTML = `
+          <p>
+            Ainda não existem subscrições.
+          </p>
+
+          <a
+            class="button solid"
+            href="/produtos.html"
+          >
+            Criar subscrição
+          </a>
+        `;
+
+        return;
+      }
+
+      subscriptionsPanel.innerHTML =
+        subscriptions
+          .map(subscription => {
+            const eggs =
+              Number(
+                subscription
+                  .eggs_per_delivery ||
+                subscription.eggs ||
+                0
+              );
+
+            const frequency =
+              frequencyLabels[
+                subscription.frequency
+              ] ||
+              subscription.frequency ||
+              'Frequência não indicada';
+
+            const state =
+              subscriptionStatusLabels[
+                subscription.status
+              ] ||
+              subscription.status ||
+              'Estado não indicado';
+
+            return `
+              <article
+                class="customer-panel-card"
+              >
+                <div>
+                  <strong>
+                    ${eggs} ovos
+                  </strong>
+
+                  <small>
+                    ${escapeCustomerText(
+                      frequency
+                    )}
+                  </small>
+                </div>
+
+                <span class="status">
+                  ${escapeCustomerText(
+                    state
+                  )}
+                </span>
+              </article>
+            `;
+          })
+          .join('');
+    } catch (error) {
+      console.error(
+        'Erro ao carregar subscrições:',
+        error
+      );
+
+      if (summarySubscriptions) {
+        summarySubscriptions.textContent =
+          '0';
+      }
+
+      if (subscriptionsPanel) {
+        subscriptionsPanel.innerHTML = `
+          <p class="form-message error">
+            Não foi possível carregar as subscrições.
+            ${escapeCustomerText(
+              error.message
+            )}
+          </p>
+        `;
+      }
+    }
+  }
+
+  async function initializeCustomerFix() {
+    const requestedView =
+      location.hash
+        .replace('#', '')
+        .trim();
+
+    showCustomerView(
+      allowedViews.includes(
+        requestedView
+      )
+        ? requestedView
+        : 'summary',
+      false
+    );
+
+    /*
+     * Cada chamada é independente.
+     * Uma API com erro já não bloqueia
+     * as restantes secções.
+     */
+    await Promise.allSettled([
+      loadAuthenticationData(),
+      loadOrdersData(),
+      loadSubscriptionsData()
+    ]);
+
+    loadCustomerProfile()
+      .catch(error => {
+        console.error(
+          'Erro ao carregar o perfil:',
+          error
+        );
+      });
+
+    loadFiscalProfile()
+      .catch(error => {
+        console.error(
+          'Erro fiscal:',
+          error
+        );
+      });
+  }
+
+  if (
+    document.readyState === 'loading'
+  ) {
+    document.addEventListener(
+      'DOMContentLoaded',
+      initializeCustomerFix,
+      {
+        once: true
+      }
+    );
+  } else {
+    initializeCustomerFix();
+  }
+})();
