@@ -851,55 +851,179 @@
     </div>
   </div>
 
-  <form
-    id="customerPasswordForm"
-    class="customer-form"
-  >
-    <div class="customer-form-grid">
-
-      <label>
-        Palavra‑passe atual
-
-        <input
-          name="currentPassword"
-          type="password"
-        >
+ <form
+  id="customerPasswordForm"
+  class="customer-form customer-password-form"
+  novalidate
+>
+  <div class="customer-password-grid">
+    <div class="password-field-group">
+      <label for="customerNewPassword">
+        Nova palavra-passe
       </label>
 
-      <label>
-        Nova palavra‑passe
-
+      <div class="password-input-wrapper">
         <input
+          id="customerNewPassword"
           name="newPassword"
           type="password"
+          minlength="8"
+          maxlength="72"
+          autocomplete="new-password"
+          aria-describedby="newPasswordRequirements"
+          required
         >
+
+        <button
+          class="password-visibility-toggle"
+          type="button"
+          data-password-toggle="customerNewPassword"
+          aria-label="Mostrar a nova palavra-passe"
+          aria-pressed="false"
+        >
+          <svg
+            class="eye-open"
+            viewBox="0 0 24 24"
+            aria-hidden="true"
+          >
+            <path
+              d="M2.5 12s3.5-6 9.5-6 9.5 6 9.5 6-3.5 6-9.5 6-9.5-6-9.5-6Z"
+            ></path>
+
+            <circle
+              cx="12"
+              cy="12"
+              r="3"
+            ></circle>
+          </svg>
+
+          <svg
+            class="eye-closed"
+            viewBox="0 0 24 24"
+            aria-hidden="true"
+            hidden
+          >
+            <path
+              d="M3 3l18 18"
+            ></path>
+
+            <path
+              d="M10.6 6.2A10.6 10.6 0 0 1 12 6c6 0 9.5 6 9.5 6a16.8 16.8 0 0 1-3 3.7"
+            ></path>
+
+            <path
+              d="M14.1 14.1A3 3 0 0 1 9.9 9.9"
+            ></path>
+
+            <path
+              d="M6.2 6.2C3.8 8 2.5 12 2.5 12s3.5 6 9.5 6a10.3 10.3 0 0 0 4.1-.8"
+            ></path>
+          </svg>
+        </button>
+      </div>
+
+      <p
+        id="newPasswordRequirements"
+        class="password-feedback neutral"
+        aria-live="polite"
+      >
+        Usa entre 8 e 72 caracteres, incluindo pelo menos
+        uma letra e um algarismo. Podes utilizar símbolos,
+        mas não espaços no início ou no fim.
+      </p>
+    </div>
+
+    <div class="password-field-group">
+      <label for="customerNewPasswordConfirmation">
+        Confirmar nova palavra-passe
       </label>
 
-      <label>
-        Confirmar nova palavra‑passe
-
+      <div class="password-input-wrapper">
         <input
+          id="customerNewPasswordConfirmation"
           name="newPasswordConfirmation"
           type="password"
+          minlength="8"
+          maxlength="72"
+          autocomplete="new-password"
+          aria-describedby="passwordMatchMessage"
+          required
         >
-      </label>
 
-    </div>
+        <button
+          class="password-visibility-toggle"
+          type="button"
+          data-password-toggle="customerNewPasswordConfirmation"
+          aria-label="Mostrar a confirmação da palavra-passe"
+          aria-pressed="false"
+        >
+          <svg
+            class="eye-open"
+            viewBox="0 0 24 24"
+            aria-hidden="true"
+          >
+            <path
+              d="M2.5 12s3.5-6 9.5-6 9.5 6 9.5 6-3.5 6-9.5 6-9.5-6-9.5-6Z"
+            ></path>
 
-    <div class="customer-form-actions">
-      <button
-        class="button solid"
-        type="submit"
+            <circle
+              cx="12"
+              cy="12"
+              r="3"
+            ></circle>
+          </svg>
+
+          <svg
+            class="eye-closed"
+            viewBox="0 0 24 24"
+            aria-hidden="true"
+            hidden
+          >
+            <path
+              d="M3 3l18 18"
+            ></path>
+
+            <path
+              d="M10.6 6.2A10.6 10.6 0 0 1 12 6c6 0 9.5 6 9.5 6a16.8 16.8 0 0 1-3 3.7"
+            ></path>
+
+            <path
+              d="M14.1 14.1A3 3 0 0 1 9.9 9.9"
+            ></path>
+
+            <path
+              d="M6.2 6.2C3.8 8 2.5 12 2.5 12s3.5 6 9.5 6a10.3 10.3 0 0 0 4.1-.8"
+            ></path>
+          </svg>
+        </button>
+      </div>
+
+      <p
+        id="passwordMatchMessage"
+        class="password-feedback neutral"
+        aria-live="polite"
       >
-        Alterar palavra‑passe
-      </button>
+        Repete exatamente a nova palavra-passe.
+      </p>
     </div>
+  </div>
 
-    <p
-      id="customerPasswordMessage"
-      class="form-message"
-    ></p>
-  </form>
+  <div class="customer-form-actions">
+    <button
+      id="customerPasswordSubmit"
+      class="button solid customer-password-submit"
+      type="submit"
+    >
+      Alterar palavra-passe
+    </button>
+  </div>
+
+  <p
+    id="customerPasswordMessage"
+    class="form-message"
+    aria-live="polite"
+  ></p>
+</form>
 
   <section class="customer-danger-zone">
 
