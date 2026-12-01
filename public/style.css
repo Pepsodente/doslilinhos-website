@@ -1524,3 +1524,124 @@ footer{background:#333;color:#fff;border-top:10px solid var(--green)}
   opacity: 0.65;
   cursor: wait;
 }
+/* =========================================================
+   MORADAS DA ÁREA DE CLIENTE
+   ========================================================= */
+
+.customer-address-form {
+  display: grid;
+  gap: 28px;
+}
+
+.customer-address-section {
+  padding: 30px;
+  border: 1px solid #d7dfd6;
+  border-radius: 16px;
+  background: #ffffff;
+}
+
+.customer-address-section h3 {
+  margin: 0 0 24px;
+  color: #1f2925;
+  font-size: 1.35rem;
+}
+
+.customer-address-help {
+  margin: -12px 0 24px;
+  color: #5d6862;
+  font-size: 0.95rem;
+}
+
+.address-different-option {
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  justify-content: flex-start !important;
+  gap: 14px !important;
+  width: fit-content !important;
+  max-width: 100%;
+  margin: 0 !important;
+  padding: 16px 18px;
+  border: 1px solid #d7dfd6;
+  border-radius: 12px;
+  background: #f8faf8;
+  cursor: pointer;
+  color: #1f2925;
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+.address-different-option:hover {
+  border-color: #174d36;
+  background: #f2f7f3;
+}
+
+.address-different-option
+  input[type="checkbox"] {
+  appearance: auto !important;
+  position: static !important;
+  display: inline-block !important;
+  flex: 0 0 24px !important;
+  width: 24px !important;
+  height: 24px !important;
+  min-width: 24px !important;
+  min-height: 24px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  accent-color: #174d36;
+  cursor: pointer;
+}
+
+.address-different-option span {
+  display: inline !important;
+  margin: 0 !important;
+}
+
+.customer-address-secondary[hidden] {
+  display: none !important;
+}
+
+.customer-address-secondary.visible {
+  display: block;
+  animation:
+    showBillingAddress 180ms ease-out;
+}
+
+@keyframes showBillingAddress {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.customer-save-addresses {
+  background: #174d36 !important;
+  border-color: #174d36 !important;
+  color: #ffffff !important;
+}
+
+.customer-save-addresses:hover {
+  background: #103c2a !important;
+  border-color: #103c2a !important;
+}
+
+.customer-save-addresses:disabled {
+  opacity: 0.65;
+  cursor: wait;
+}
+
+@media (max-width: 700px) {
+  .customer-address-section {
+    padding: 20px;
+  }
+
+  .address-different-option {
+    width: 100% !important;
+    align-items: flex-start !important;
+  }
+}
