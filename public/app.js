@@ -3259,3 +3259,378 @@ if (
 } else {
   initializeCustomerPasswordForm();
 }
+/* =========================================================
+   ELIMINAÇÃO DA CONTA
+   ========================================================= */
+
+function initializeCustomerAccountDeletion() {
+  const openButton =
+    document.querySelector(
+      '#openCustomerDeleteDialog'
+    );
+
+  const dialog =
+    document.querySelector(
+      '#customerDeleteDialog'
+    );
+
+  const form =
+    document.querySelector(
+      '#customerDeleteForm'
+    );
+
+  const confirmationInput =
+    document.querySelector(
+      '#customerDeleteConfirmation'
+    );
+
+  const confirmButton =
+    document.querySelector(
+      '#confirmCustomerDelete'
+    );
+
+  const message =
+    document.querySelector(
+      '#customerDeleteMessage'
+    );
+
+  if (
+    !openButton ||
+    !dialog ||
+    !form ||
+    !confirmationInput ||
+    !confirmButton
+  ) {
+    return;
+  }
+
+  function resetDeleteDialog() {
+    confirmationInput.value = '';
+    confirmationInput.removeAttribute(
+      'aria-invalid'
+    );
+
+    confirmButton.disabled = true;
+    confirmButton.textContent =
+      'Eliminar definitivamente';
+
+    if (message) {
+      message.textContent = '';
+      message.classList.remove(
+        'error',
+        'success'
+      );
+    }
+  }
+
+  function closeDeleteDialog() {
+    if (dialog.open) {
+      dialog.close();
+    }
+
+    resetDeleteDialog();
+  }
+
+  openButton.addEventListener(
+    'click',
+    () => {
+      resetDeleteDialog();
+
+      if (
+        typeof dialog.showModal ===
+        'function'
+      ) {
+        dialog.showModal();
+      } else {
+        dialog.setAttribute(
+          'open',
+          ''
+        );
+      }
+
+      window.requestAnimationFrame(
+        () => {
+          confirmationInput.focus();
+        }
+      );
+    }
+  );
+
+  document
+    .querySelectorAll(
+      '[data-close-customer-delete]'
+    )
+    .forEach(button => {
+      button.addEventListener(
+        'click',
+        closeDeleteDialog
+      );
+    });
+
+  /*
+   * Fechar ao clicar no fundo exterior
+   * do diálogo, mas não dentro do popup.
+   */
+  dialog.addEventListener(
+    'click',
+    event => {
+      if (event.target === dialog) {
+        closeDeleteDialog();
+      }
+    }
+  );
+
+  dialog.addEventListener(
+    'cancel',
+    event => {
+      event.preventDefault();
+      closeDeleteDialog();
+    }
+  );
+
+  confirmationInput.addEventListener(
+    'input',
+    () => {
+      const confirmed =
+        confirmationInput.value ===
+        'ELIMINAR';
+
+      confirmButton.disabled =
+        !confirmed;
+
+      confirmationInput.setAttribute(
+        'aria-invalid',
+        String(
+          confirmationInput.value.length >
+            0 &&
+          !confirmed
+        )
+      );
+
+      if (message) {
+        message.textContent = '';
+        message.classList.remove(
+          'error'
+        );
+      }
+    }
+  );
+
+  form.addEventListener(
+    'submit',
+    async event => {
+      event.preventDefault();
+      event.stopImmediatePropagation();
+
+      if (
+        confirmationInput.value !==
+        'ELIMINAR'
+      ) {
+        confirmationInput.setAttribute(
+          'aria-invalid',
+          'true'
+        );
+
+        if (message) {
+          message.textContent =
+            'Escreve ELIMINAR para confirmar.';
+
+          message.classList.add(
+            'error'
+          );
+        }
+
+        confirmationInput.focus();
+        return;
+      }
+
+      confirmButton.disabled = true;
+      confirmButton.textContent =
+        'A eliminar...';
+
+      confirmationInput.disabled = true;
+
+      if (message) {
+        message.textContent =
+          'A eliminar a conta...';
+
+        message.classList.remove(
+          'error'
+        );
+      }
+
+      try {
+        const response = await fetch(
+          '/api/my/account',
+          {
+            method: 'DELETE',
+            credentials: 'same-origin',
+            headers: {
+              Accept: 'application/json',
+              'Content-Type':
+                'application/json'
+            },
+            body: JSON.stringify({
+              confirmation: 'ELIMINAR'
+            })
+          }
+        );
+
+        let result = {};
+
+        try {
+          result =
+            await response.json();
+        } catch {
+          result = {};
+        }
+
+        if (
+          !response.ok ||
+          result.success === false
+        ) {
+          throw new Error(
+            result.error ||
+            'Não foi possível eliminar a conta.'
+          );
+        }
+
+        /*
+         * Tenta também terminar qualquer sessão
+         * que ainda permaneça ativa.
+         */
+        try {
+          await fetch(
+            '/api/auth/logout',
+            {
+              method: 'POST',
+              credentials: 'same-origin',
+              headers: {
+                Accept:
+                  'application/json'
+              }
+            }
+          );
+        } catch (logoutError) {
+          console.warn(
+            'A conta foi eliminada, mas o encerramento adicional da sessão não respondeu:',
+            logoutError
+          );
+        }
+
+        /*
+         * Remove o endereço privado do histórico.
+         */
+        history.replaceState(
+          null,
+          '',
+          '/?conta=eliminada'
+        );
+
+        showDeletedAccountScreen();
+      } catch (error) {
+        console.error(
+          'Erro ao eliminar a conta:',
+          error
+        );
+
+        confirmationInput.disabled =
+          false;
+
+        confirmButton.disabled =
+          confirmationInput.value !==
+          'ELIMINAR';
+
+        confirmButton.textContent =
+          'Eliminar definitivamente';
+
+        if (message) {
+          message.textContent =
+            error.message ||
+            'Não foi possível eliminar a conta.';
+
+          message.classList.add(
+            'error'
+          );
+        }
+      }
+    },
+    true
+  );
+}
+
+function showDeletedAccountScreen() {
+  document.body.className =
+    'account-deleted-page';
+
+  document.body.innerHTML = `
+    <main class="account-deleted-screen">
+      <section class="account-deleted-card">
+        <div
+          class="account-deleted-icon"
+          aria-hidden="true"
+        >
+          ✓
+        </div>
+
+        <p class="eyebrow">
+          Dos Lilinhos
+        </p>
+
+        <h1>
+          Conta eliminada
+        </h1>
+
+        <p>
+          A conta foi eliminada e a sessão foi terminada.
+          Já não é possível aceder aos dados associados
+          através desta conta.
+        </p>
+
+        <a
+          class="button solid account-deleted-home"
+          href="/"
+        >
+          Voltar à página inicial
+        </a>
+      </section>
+    </main>
+  `;
+
+  document.title =
+    'Conta eliminada | Dos Lilinhos';
+}
+
+function checkDeletedAccountState() {
+  const parameters =
+    new URLSearchParams(
+      window.location.search
+    );
+
+  if (
+    parameters.get('conta') ===
+    'eliminada'
+  ) {
+    showDeletedAccountScreen();
+    return true;
+  }
+
+  return false;
+}
+
+if (!checkDeletedAccountState()) {
+  if (
+    document.readyState ===
+    'loading'
+  ) {
+    document.addEventListener(
+      'DOMContentLoaded',
+      initializeCustomerAccountDeletion,
+      {
+        once: true
+      }
+    );
+  } else {
+    initializeCustomerAccountDeletion();
+  }
+}
