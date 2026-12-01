@@ -639,103 +639,31 @@
         Moradas
       </p>
 
-      <h2>Faturação e entrega</h2>
+      <h2>
+        Entrega e faturação
+      </h2>
     </div>
   </div>
 
   <form
     id="billingAddressForm"
-    class="customer-form"
+    class="customer-form customer-address-form"
   >
-    <h3>Morada principal</h3>
-
-    <div class="customer-form-grid">
-
-      <label class="customer-form-wide">
-        Rua
-
-        <input
-          name="addressLine1"
-          type="text"
-          placeholder="Rua, Avenida ou Travessa"
-        >
-      </label>
-
-      <label class="customer-form-wide">
-        Complemento
-
-        <input
-          name="addressLine2"
-          type="text"
-          placeholder="Andar, porta, lote, etc."
-        >
-      </label>
-
-      <label>
-        Código postal
-
-        <input
-          name="postalCode"
-          type="text"
-          placeholder="0000-000"
-        >
-      </label>
-
-      <label>
-        Localidade
-
-        <input
-          name="locality"
-          type="text"
-        >
-      </label>
-
-      <label>
-        Concelho
-
-        <input
-          name="municipality"
-          type="text"
-        >
-      </label>
-
-      <label>
-        Distrito
-
-        <input
-          name="district"
-          type="text"
-        >
-      </label>
-
-    </div>
-
-    <label class="check">
-      <input
-        id="deliveryAddressDifferent"
-        type="checkbox"
-      >
-
-      A morada de entrega é diferente da morada principal
-    </label>
-
-    <div
-      id="shippingAddressBlock"
-      hidden
-    >
-
+    <!-- MORADA DE ENTREGA -->
+    <section class="customer-address-section">
       <h3>
-        Morada de entrega
+        Morada de Entrega
       </h3>
 
       <div class="customer-form-grid">
-
         <label class="customer-form-wide">
           Rua
 
           <input
             name="shippingAddressLine1"
             type="text"
+            autocomplete="shipping address-line1"
+            placeholder="Rua, Avenida ou Travessa"
           >
         </label>
 
@@ -745,6 +673,8 @@
           <input
             name="shippingAddressLine2"
             type="text"
+            autocomplete="shipping address-line2"
+            placeholder="Andar, porta, lote, etc."
           >
         </label>
 
@@ -754,6 +684,9 @@
           <input
             name="shippingPostalCode"
             type="text"
+            autocomplete="shipping postal-code"
+            inputmode="numeric"
+            maxlength="8"
             placeholder="0000-000"
           >
         </label>
@@ -764,6 +697,7 @@
           <input
             name="shippingLocality"
             type="text"
+            autocomplete="shipping address-level2"
           >
         </label>
 
@@ -782,20 +716,124 @@
           <input
             name="shippingDistrict"
             type="text"
+            autocomplete="shipping address-level1"
+          >
+        </label>
+      </div>
+    </section>
+
+    <!-- OPÇÃO DE MORADA DE FATURAÇÃO DIFERENTE -->
+    <label
+      class="address-different-option"
+      for="billingAddressDifferent"
+    >
+      <input
+        id="billingAddressDifferent"
+        name="billingAddressDifferent"
+        type="checkbox"
+      >
+
+      <span>
+        A morada de faturação é diferente da morada de entrega
+      </span>
+    </label>
+
+    <!-- MORADA DE FATURAÇÃO -->
+    <section
+      id="billingAddressBlock"
+      class="customer-address-section customer-address-secondary"
+      hidden
+    >
+      <h3>
+        Morada de Faturação
+      </h3>
+
+      <p class="customer-address-help">
+        Preenche apenas se a morada de faturação for diferente
+        da morada de entrega.
+      </p>
+
+      <div class="customer-form-grid">
+        <label class="customer-form-wide">
+          Rua
+
+          <input
+            name="addressLine1"
+            type="text"
+            autocomplete="billing address-line1"
+            placeholder="Rua, Avenida ou Travessa"
           >
         </label>
 
+        <label class="customer-form-wide">
+          Complemento
+
+          <input
+            name="addressLine2"
+            type="text"
+            autocomplete="billing address-line2"
+            placeholder="Andar, porta, lote, etc."
+          >
+        </label>
+
+        <label>
+          Código postal
+
+          <input
+            name="postalCode"
+            type="text"
+            autocomplete="billing postal-code"
+            inputmode="numeric"
+            maxlength="8"
+            placeholder="0000-000"
+          >
+        </label>
+
+        <label>
+          Localidade
+
+          <input
+            name="locality"
+            type="text"
+            autocomplete="billing address-level2"
+          >
+        </label>
+
+        <label>
+          Concelho
+
+          <input
+            name="municipality"
+            type="text"
+          >
+        </label>
+
+        <label>
+          Distrito
+
+          <input
+            name="district"
+            type="text"
+            autocomplete="billing address-level1"
+          >
+        </label>
       </div>
-    </div>
+    </section>
 
     <div class="customer-form-actions">
       <button
-        class="button solid"
+        class="button solid customer-save-addresses"
         type="submit"
       >
         Guardar moradas
       </button>
     </div>
+
+    <p
+      id="customerAddressMessage"
+      class="form-message"
+      aria-live="polite"
+    ></p>
   </form>
 </section>
 
