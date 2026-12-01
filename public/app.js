@@ -2719,4 +2719,543 @@ if (
 } else {
   initializeCustomerAddresses();
 }
+/* =========================================================
+   SEGURANÇA E PALAVRA-PASSE
+   ========================================================= */
 
+function initializeCustomerPasswordForm() {
+  const form =
+    document.querySelector(
+      '#customerPasswordForm'
+    );
+
+  if (!form) {
+    return;
+  }
+
+  const newPassword =
+    document.querySelector(
+      '#customerNewPassword'
+    );
+
+  const confirmation =
+    document.querySelector(
+      '#customerNewPasswordConfirmation'
+    );
+
+  const requirements =
+    document.querySelector(
+      '#newPasswordRequirements'
+    );
+
+  const matchMessage =
+    document.querySelector(
+      '#passwordMatchMessage'
+    );
+
+  const formMessage =
+    document.querySelector(
+      '#customerPasswordMessage'
+    );
+
+  const submitButton =
+    document.querySelector(
+      '#customerPasswordSubmit'
+    );
+
+  if (
+    !newPassword ||
+    !confirmation
+  ) {
+    return;
+  }
+
+  const MIN_PASSWORD_LENGTH = 8;
+  const MAX_PASSWORD_LENGTH = 72;
+
+  function setFeedback(
+    element,
+    state,
+    text
+  ) {
+    if (!element) {
+      return;
+    }
+
+    element.classList.remove(
+      'neutral',
+      'valid',
+      'invalid'
+    );
+
+    element.classList.add(state);
+    element.textContent = text;
+  }
+
+  function inspectPassword(value) {
+    const hasMinimumLength =
+      value.length >=
+      MIN_PASSWORD_LENGTH;
+
+    const respectsMaximumLength =
+      value.length <=
+      MAX_PASSWORD_LENGTH;
+
+    const hasLetter =
+      /[A-Za-zÀ-ÖØ-öø-ÿ]/.test(
+        value
+      );
+
+    const hasNumber =
+      /\d/.test(value);
+
+    const hasNoOuterSpaces =
+      value === value.trim();
+
+    return {
+      valid:
+        hasMinimumLength &&
+        respectsMaximumLength &&
+        hasLetter &&
+        hasNumber &&
+        hasNoOuterSpaces,
+
+      hasMinimumLength,
+      respectsMaximumLength,
+      hasLetter,
+      hasNumber,
+      hasNoOuterSpaces
+    };
+  }
+
+  function validateNewPassword(
+    showEmptyError = false
+  ) {
+    const value =
+      newPassword.value;
+
+    if (!value) {
+      setFeedback(
+        requirements,
+        showEmptyError
+          ? 'invalid'
+          : 'neutral',
+        showEmptyError
+          ? 'Introduz uma nova palavra-passe.'
+          : 'Usa entre 8 e 72 caracteres, incluindo pelo menos uma letra e um algarismo. Podes utilizar símbolos, mas não espaços no início ou no fim.'
+      );
+
+      newPassword.removeAttribute(
+        'aria-invalid'
+      );
+
+      if (showEmptyError) {
+        newPassword.setAttribute(
+          'aria-invalid',
+          'true'
+        );
+      }
+
+      return false;
+    }
+
+    const result =
+      inspectPassword(value);
+
+    if (result.valid) {
+      setFeedback(
+        requirements,
+        'valid',
+        'A palavra-passe cumpre todos os requisitos.'
+      );
+
+      newPassword.setAttribute(
+        'aria-invalid',
+        'false'
+      );
+
+      return true;
+    }
+
+    const failures = [];
+
+    if (!result.hasMinimumLength) {
+      failures.push(
+        `mínimo de ${MIN_PASSWORD_LENGTH} caracteres`
+      );
+    }
+
+    if (
+      !result.respectsMaximumLength
+    ) {
+      failures.push(
+        `máximo de ${MAX_PASSWORD_LENGTH} caracteres`
+      );
+    }
+
+    if (!result.hasLetter) {
+      failures.push(
+        'pelo menos uma letra'
+      );
+    }
+
+    if (!result.hasNumber) {
+      failures.push(
+        'pelo menos um algarismo'
+      );
+    }
+
+    if (!result.hasNoOuterSpaces) {
+      failures.push(
+        'sem espaços no início ou no fim'
+      );
+    }
+
+    setFeedback(
+      requirements,
+      'invalid',
+      `Falta cumprir: ${failures.join(
+        '; '
+      )}.`
+    );
+
+    newPassword.setAttribute(
+      'aria-invalid',
+      'true'
+    );
+
+    return false;
+  }
+
+  function validateConfirmation(
+    showEmptyError = false
+  ) {
+    const passwordValue =
+      newPassword.value;
+
+    const confirmationValue =
+      confirmation.value;
+
+    if (!confirmationValue) {
+      setFeedback(
+        matchMessage,
+        showEmptyError
+          ? 'invalid'
+          : 'neutral',
+        showEmptyError
+          ? 'Confirma a nova palavra-passe.'
+          : 'Repete exatamente a nova palavra-passe.'
+      );
+
+      confirmation.removeAttribute(
+        'aria-invalid'
+      );
+
+      if (showEmptyError) {
+        confirmation.setAttribute(
+          'aria-invalid',
+          'true'
+        );
+      }
+
+      return false;
+    }
+
+    if (
+      confirmationValue !==
+      passwordValue
+    ) {
+      setFeedback(
+        matchMessage,
+        'invalid',
+        'As palavras-passe não coincidem.'
+      );
+
+      confirmation.setAttribute(
+        'aria-invalid',
+        'true'
+      );
+
+      return false;
+    }
+
+    setFeedback(
+      matchMessage,
+      'valid',
+      'As palavras-passe coincidem.'
+    );
+
+    confirmation.setAttribute(
+      'aria-invalid',
+      'false'
+    );
+
+    return true;
+  }
+
+  function updateSubmitState() {
+    const passwordIsValid =
+      inspectPassword(
+        newPassword.value
+      ).valid;
+
+    const confirmationIsValid =
+      confirmation.value.length > 0 &&
+      confirmation.value ===
+        newPassword.value;
+
+    if (submitButton) {
+      submitButton.disabled =
+        !passwordIsValid ||
+        !confirmationIsValid;
+    }
+  }
+
+  /*
+   * Enquanto escreve, a mensagem atualiza-se.
+   * Ao sair do campo, a validação fica definitiva.
+   */
+  newPassword.addEventListener(
+    'input',
+    () => {
+      if (newPassword.value) {
+        validateNewPassword();
+      } else {
+        setFeedback(
+          requirements,
+          'neutral',
+          'Usa entre 8 e 72 caracteres, incluindo pelo menos uma letra e um algarismo. Podes utilizar símbolos, mas não espaços no início ou no fim.'
+        );
+      }
+
+      if (confirmation.value) {
+        validateConfirmation();
+      }
+
+      updateSubmitState();
+    }
+  );
+
+  newPassword.addEventListener(
+    'blur',
+    () => {
+      validateNewPassword(
+        Boolean(newPassword.value)
+      );
+
+      updateSubmitState();
+    }
+  );
+
+  confirmation.addEventListener(
+    'input',
+    () => {
+      if (confirmation.value) {
+        validateConfirmation();
+      } else {
+        setFeedback(
+          matchMessage,
+          'neutral',
+          'Repete exatamente a nova palavra-passe.'
+        );
+      }
+
+      updateSubmitState();
+    }
+  );
+
+  confirmation.addEventListener(
+    'blur',
+    () => {
+      validateConfirmation(
+        Boolean(confirmation.value)
+      );
+
+      updateSubmitState();
+    }
+  );
+
+  /*
+   * Mostrar e ocultar as palavras-passe.
+   */
+  document
+    .querySelectorAll(
+      '.password-visibility-toggle'
+    )
+    .forEach(button => {
+      button.addEventListener(
+        'click',
+        () => {
+          const targetId =
+            button.dataset.passwordToggle;
+
+          const target =
+            document.getElementById(
+              targetId
+            );
+
+          if (!target) {
+            return;
+          }
+
+          const showingPassword =
+            target.type === 'text';
+
+          target.type =
+            showingPassword
+              ? 'password'
+              : 'text';
+
+          button.setAttribute(
+            'aria-pressed',
+            String(
+              !showingPassword
+            )
+          );
+
+          button.setAttribute(
+            'aria-label',
+            showingPassword
+              ? 'Mostrar a palavra-passe'
+              : 'Ocultar a palavra-passe'
+          );
+
+          const openEye =
+            button.querySelector(
+              '.eye-open'
+            );
+
+          const closedEye =
+            button.querySelector(
+              '.eye-closed'
+            );
+
+          if (openEye) {
+            openEye.hidden =
+              !showingPassword;
+          }
+
+          if (closedEye) {
+            closedEye.hidden =
+              showingPassword;
+          }
+
+          target.focus();
+        }
+      );
+    });
+
+  form.addEventListener(
+    'submit',
+    async event => {
+      event.preventDefault();
+      event.stopImmediatePropagation();
+
+      const passwordIsValid =
+        validateNewPassword(true);
+
+      const confirmationIsValid =
+        validateConfirmation(true);
+
+      if (
+        !passwordIsValid ||
+        !confirmationIsValid
+      ) {
+        updateSubmitState();
+        return;
+      }
+
+      if (submitButton) {
+        submitButton.disabled = true;
+        submitButton.textContent =
+          'A alterar...';
+      }
+
+      if (formMessage) {
+        formMessage.textContent = '';
+        formMessage.classList.remove(
+          'error',
+          'success'
+        );
+      }
+
+      try {
+        await api(
+          '/api/my/password',
+          {
+            method: 'PATCH',
+            body: JSON.stringify({
+              newPassword:
+                newPassword.value,
+
+              newPasswordConfirmation:
+                confirmation.value
+            })
+          }
+        );
+
+        form.reset();
+
+        setFeedback(
+          requirements,
+          'neutral',
+          'Usa entre 8 e 72 caracteres, incluindo pelo menos uma letra e um algarismo. Podes utilizar símbolos, mas não espaços no início ou no fim.'
+        );
+
+        setFeedback(
+          matchMessage,
+          'neutral',
+          'Repete exatamente a nova palavra-passe.'
+        );
+
+        if (formMessage) {
+          formMessage.textContent =
+            'Palavra-passe alterada com sucesso.';
+
+          formMessage.classList.add(
+            'success'
+          );
+        }
+      } catch (error) {
+        console.error(
+          'Erro ao alterar a palavra-passe:',
+          error
+        );
+
+        if (formMessage) {
+          formMessage.textContent =
+            error.message ||
+            'Não foi possível alterar a palavra-passe.';
+
+          formMessage.classList.add(
+            'error'
+          );
+        }
+      } finally {
+        if (submitButton) {
+          submitButton.textContent =
+            'Alterar palavra-passe';
+        }
+
+        updateSubmitState();
+      }
+    },
+    true
+  );
+
+  updateSubmitState();
+}
+
+if (
+  document.readyState === 'loading'
+) {
+  document.addEventListener(
+    'DOMContentLoaded',
+    initializeCustomerPasswordForm,
+    {
+      once: true
+    }
+  );
+} else {
+  initializeCustomerPasswordForm();
+}
