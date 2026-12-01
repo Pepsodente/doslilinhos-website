@@ -82,21 +82,54 @@
 
         <small id="menuEmail"></small>
 
-        <a href="/area-cliente.html">
-          Resumo da conta
-        </a>
+<a
+  href="/area-cliente.html#summary"
+  data-customer-menu-view="summary"
+>
+  Resumo da conta
+</a>
 
-        <a href="/encomendas.html">
-          As minhas encomendas
-        </a>
+<a
+  href="/area-cliente.html#orders"
+  data-customer-menu-view="orders"
+>
+  Encomendas
+</a>
 
-        <a href="/subscricoes.html">
-          As minhas subscrições
-        </a>
+<a
+  href="/area-cliente.html#subscriptions"
+  data-customer-menu-view="subscriptions"
+>
+  Subscrições
+</a>
 
-        <a href="/perfil.html">
-          Perfil e moradas
-        </a>
+<a
+  href="/area-cliente.html#profile"
+  data-customer-menu-view="profile"
+>
+  Perfil
+</a>
+
+<a
+  href="/area-cliente.html#fiscal"
+  data-customer-menu-view="fiscal"
+>
+  Dados fiscais
+</a>
+
+<a
+  href="/area-cliente.html#addresses"
+  data-customer-menu-view="addresses"
+>
+  Moradas
+</a>
+
+<a
+  href="/area-cliente.html#security"
+  data-customer-menu-view="security"
+>
+  Segurança
+</a>
 
         <button
           id="logoutButton"
@@ -259,12 +292,13 @@
           </p>
         </div>
 
-        <a
-          class="customer-profile-link"
-          href="/perfil.html"
-        >
-          Gerir perfil
-        </a>
+       <a
+  class="customer-profile-link"
+  href="/area-cliente.html#profile"
+  data-customer-menu-view="profile"
+>
+  Gerir perfil
+</a>
       </header>
 
       <section
@@ -378,21 +412,31 @@
             </span>
           </a>
 
-          <a href="/perfil.html#dados-fiscais">
-            <strong>Dados fiscais</strong>
+<a
+  href="/area-cliente.html#fiscal"
+  data-customer-menu-view="fiscal"
+>
+  <strong>
+    Dados fiscais
+  </strong>
 
-            <span>
-              Preparar dados para faturação
-            </span>
-          </a>
+  <span>
+    Preparar dados para faturação
+  </span>
+</a>
 
-          <a href="/perfil.html#moradas">
-            <strong>Moradas</strong>
+      <a
+  href="/area-cliente.html#addresses"
+  data-customer-menu-view="addresses"
+>
+  <strong>
+    Moradas
+  </strong>
 
-            <span>
-              Faturação e entrega
-            </span>
-          </a>
+  <span>
+    Entrega e faturação
+  </span>
+</a>
         </div>
         </section>
       </section>
