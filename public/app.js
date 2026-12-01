@@ -3634,3 +3634,96 @@ if (!checkDeletedAccountState()) {
     initializeCustomerAccountDeletion();
   }
 }
+/* =========================================================
+   LIGAÇÕES INTERNAS DA ÁREA DE CLIENTE
+   ========================================================= */
+
+function initializeCustomerInternalLinks() {
+  const customerPage =
+    document.querySelector(
+      '.customer-page'
+    );
+
+  if (!customerPage) {
+    return;
+  }
+
+  document.addEventListener(
+    'click',
+    event => {
+      const link =
+        event.target.closest(
+          '[data-customer-menu-view]'
+        );
+
+      if (!link) {
+        return;
+      }
+
+      const viewName =
+        link.dataset.customerMenuView;
+
+      const button =
+        document.querySelector(
+          `.customer-nav-button[data-view="${viewName}"]`
+        );
+
+      const panel =
+        document.querySelector(
+          `#view-${viewName}`
+        );
+
+      if (!button || !panel) {
+        return;
+      }
+
+      event.preventDefault();
+
+      /*
+       * Usa o botão lateral, porque já tem
+       * a navegação da Área de Cliente associada.
+       */
+      button.click();
+
+      const avatarMenu =
+        document.querySelector(
+          '#avatarMenu'
+        );
+
+      if (avatarMenu) {
+        avatarMenu.classList.remove(
+          'open'
+        );
+      }
+
+      const avatarButton =
+        document.querySelector(
+          '#avatarButton'
+        );
+
+      avatarButton?.setAttribute(
+        'aria-expanded',
+        'false'
+      );
+
+      window.scrollTo({
+        top: 0,
+        behavior: 'smooth'
+      });
+    }
+  );
+}
+
+if (
+  document.readyState === 'loading'
+) {
+  document.addEventListener(
+    'DOMContentLoaded',
+    initializeCustomerInternalLinks,
+    {
+      once: true
+    }
+  );
+} else {
+  initializeCustomerInternalLinks();
+}
