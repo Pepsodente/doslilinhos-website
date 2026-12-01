@@ -1046,50 +1046,92 @@
   </section>
 </section>
 
-<dialog id="customerDeleteDialog">
-
-  <h2>
-    Eliminar conta
-  </h2>
-
-  <p>
-    Escreve:
-
-    <strong>
-      ELIMINAR
-    </strong>
-  </p>
-
-  <input
-    id="customerDeleteConfirmation"
-    type="text"
+<dialog
+  id="customerDeleteDialog"
+  class="customer-delete-dialog"
+  aria-labelledby="customerDeleteTitle"
+  aria-describedby="customerDeleteDescription"
+>
+  <form
+    id="customerDeleteForm"
+    method="dialog"
   >
-
-  <div class="customer-form-actions">
-
     <button
+      class="customer-dialog-close"
       type="button"
       data-close-customer-delete
+      aria-label="Fechar"
     >
-      Cancelar
+      ×
     </button>
 
-    <button
-      id="confirmCustomerDelete"
-      class="button danger"
-      type="button"
-      disabled
+    <div
+      class="customer-delete-warning-icon"
+      aria-hidden="true"
     >
-      Eliminar definitivamente
-    </button>
+      !
+    </div>
 
-  </div>
+    <h2 id="customerDeleteTitle">
+      Eliminar conta
+    </h2>
 
-  <p
-    id="customerDeleteMessage"
-    class="form-message"
-  ></p>
+    <p id="customerDeleteDescription">
+      Esta ação é permanente e elimina o acesso à conta.
+      Para confirmar, escreve
+      <strong>ELIMINAR</strong>
+      no campo abaixo.
+    </p>
 
+    <label for="customerDeleteConfirmation">
+      Confirmação
+
+      <input
+        id="customerDeleteConfirmation"
+        name="confirmation"
+        type="text"
+        autocomplete="off"
+        autocapitalize="characters"
+        spellcheck="false"
+        placeholder="Escreve ELIMINAR"
+        aria-describedby="customerDeleteConfirmationHelp"
+        required
+      >
+    </label>
+
+    <p
+      id="customerDeleteConfirmationHelp"
+      class="customer-delete-help"
+    >
+      O botão só será ativado quando escreveres
+      ELIMINAR exatamente como apresentado.
+    </p>
+
+    <div class="customer-delete-actions">
+      <button
+        type="button"
+        class="button outline"
+        data-close-customer-delete
+      >
+        Cancelar
+      </button>
+
+      <button
+        id="confirmCustomerDelete"
+        type="submit"
+        class="button danger"
+        disabled
+      >
+        Eliminar definitivamente
+      </button>
+    </div>
+
+    <p
+      id="customerDeleteMessage"
+      class="form-message"
+      aria-live="polite"
+    ></p>
+  </form>
 </dialog>
     </section>
   </main>
