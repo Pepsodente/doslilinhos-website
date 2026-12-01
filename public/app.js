@@ -1195,51 +1195,194 @@ async function loadCustomerProfile() {
       '#customerAvatarPreview'
     );
 
+  const avatarInput =
+    document.querySelector(
+      '#customerAvatarInput'
+    );
+
   const removeAvatar =
     document.querySelector(
       '#removeCustomerAvatar'
     );
 
+  const profileMessage =
+    document.querySelector(
+      '#customerProfileMessage'
+    );
+
+  let selectedAvatar = null;
+  let removeCurrentAvatar = false;
+
+  function applyAvatarEverywhere(url) {
+    const previewTargets = [
+      avatarPreview,
+      document.querySelector(
+        '.customer-avatar'
+      ),
+      document.querySelector(
+        '#avatarButton .person-icon'
+      )
+    ].filter(Boolean);
+
+    for (const target of previewTargets) {
+      if (url) {
+        target.innerHTML = `
+          <img
+            src="${url}"
+            alt="Fotografia do perfil"
+          >
+        `;
+
+        target.classList.add(
+          'has-profile-photo'
+        );
+      } else {
+        target.classList.remove(
+          'has-profile-photo'
+        );
+
+        if (target === avatarPreview) {
+          target.innerHTML = `
+            <span aria-hidden="true">
+              ○
+            </span>
+          `;
+        }
+      }
+    }
+  }
+
   if (
     profile.avatarAvailable &&
-    profile.avatarUrl &&
-    avatarPreview
+    profile.avatarUrl
   ) {
-
-    avatarPreview.innerHTML = `
-      <img
-        src="${profile.avatarUrl}"
-        alt="Fotografia"
-      >
-    `;
+    applyAvatarEverywhere(
+      profile.avatarUrl
+    );
 
     if (removeAvatar) {
       removeAvatar.hidden = false;
     }
   }
 
+  avatarInput?.addEventListener(
+    'change',
+    event => {
+      const file =
+        event.target.files?.[0];
+
+      if (!file) {
+        return;
+      }
+
+      const permittedTypes = [
+        'image/jpeg',
+        'image/png',
+        'image/webp'
+      ];
+
+      if (
+        !permittedTypes.includes(
+          file.type
+        )
+      ) {
+        event.target.value = '';
+
+        if (profileMessage) {
+          profileMessage.textContent =
+            'Escolhe uma imagem JPEG, PNG ou WebP.';
+        }
+
+        return;
+      }
+
+      if (
+        file.size >
+        5 * 1024 * 1024
+      ) {
+        event.target.value = '';
+
+        if (profileMessage) {
+          profileMessage.textContent =
+            'A fotografia não pode ultrapassar 5 MB.';
+        }
+
+        return;
+      }
+
+      selectedAvatar = file;
+      removeCurrentAvatar = false;
+
+      const temporaryUrl =
+        URL.createObjectURL(file);
+
+      applyAvatarEverywhere(
+        temporaryUrl
+      );
+
+      if (removeAvatar) {
+        removeAvatar.hidden = false;
+      }
+
+      if (profileMessage) {
+        profileMessage.textContent =
+          'Fotografia selecionada. Carrega em Guardar perfil.';
+      }
+    }
+  );
+
+  removeAvatar?.addEventListener(
+    'click',
+    () => {
+      selectedAvatar = null;
+      removeCurrentAvatar = true;
+
+      if (avatarInput) {
+        avatarInput.value = '';
+      }
+
+      applyAvatarEverywhere(null);
+      removeAvatar.hidden = true;
+
+      if (profileMessage) {
+        profileMessage.textContent =
+          'A fotografia será removida ao guardar.';
+      }
+    }
+  );
+
   profileForm.addEventListener(
     'submit',
     async event => {
-
       event.preventDefault();
 
       const formData =
         new FormData(profileForm);
 
-      try {
+      const submitButton =
+        profileForm.querySelector(
+          'button[type="submit"]'
+        );
 
+      if (submitButton) {
+        submitButton.disabled = true;
+        submitButton.textContent =
+          'A guardar...';
+      }
+
+      try {
         await api(
           '/api/my/profile-details',
           {
             method: 'PATCH',
-
             body: JSON.stringify({
               name:
                 formData.get('name'),
 
               username:
-                formData.get('username'),
+                formData.get(
+                  'username'
+                ),
 
               phone:
                 formData.get('phone'),
@@ -1252,17 +1395,103 @@ async function loadCustomerProfile() {
           }
         );
 
-        document.querySelector(
-          '#customerProfileMessage'
-        ).textContent =
-          'Perfil atualizado.';
+        if (selectedAvatar) {
+          const avatarData =
+            new FormData();
 
+          avatarData.append(
+            'avatar',
+            selectedAvatar
+          );
+
+          const response =
+            await fetch(
+              '/api/my/avatar',
+              {
+                method: 'POST',
+                credentials:
+                  'same-origin',
+                body: avatarData
+              }
+            );
+
+          const result =
+            await response.json();
+
+          if (
+            !response.ok ||
+            result.success === false
+          ) {
+            throw new Error(
+              result.error ||
+              'Não foi possível guardar a fotografia.'
+            );
+          }
+
+          if (result.avatarUrl) {
+            applyAvatarEverywhere(
+              `${
+                result.avatarUrl
+              }?v=${Date.now()}`
+            );
+          }
+
+          selectedAvatar = null;
+        }
+
+        if (removeCurrentAvatar) {
+          const response =
+            await fetch(
+              '/api/my/avatar',
+              {
+                method: 'DELETE',
+                credentials:
+                  'same-origin',
+                headers: {
+                  Accept:
+                    'application/json'
+                }
+              }
+            );
+
+          const result =
+            await response.json();
+
+          if (
+            !response.ok ||
+            result.success === false
+          ) {
+            throw new Error(
+              result.error ||
+              'Não foi possível remover a fotografia.'
+            );
+          }
+
+          removeCurrentAvatar = false;
+          applyAvatarEverywhere(null);
+        }
+
+        if (profileMessage) {
+          profileMessage.textContent =
+            'Perfil atualizado.';
+        }
       } catch (error) {
+        console.error(
+          'Erro ao guardar o perfil:',
+          error
+        );
 
-        document.querySelector(
-          '#customerProfileMessage'
-        ).textContent =
-          error.message;
+        if (profileMessage) {
+          profileMessage.textContent =
+            error.message ||
+            'Não foi possível guardar o perfil.';
+        }
+      } finally {
+        if (submitButton) {
+          submitButton.disabled = false;
+          submitButton.textContent =
+            'Guardar perfil';
+        }
       }
     }
   );
