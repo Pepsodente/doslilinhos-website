@@ -1645,3 +1645,163 @@ footer{background:#333;color:#fff;border-top:10px solid var(--green)}
     align-items: flex-start !important;
   }
 }
+/* =========================================================
+   SEGURANÇA E PALAVRA-PASSE
+   ========================================================= */
+
+.customer-password-form {
+  display: grid;
+  gap: 28px;
+}
+
+.customer-password-grid {
+  display: grid;
+  grid-template-columns:
+    repeat(2, minmax(0, 1fr));
+  gap: 28px;
+}
+
+.password-field-group {
+  display: grid;
+  align-content: start;
+  gap: 10px;
+}
+
+.password-field-group > label {
+  color: #1f2925;
+  font-weight: 700;
+  font-size: 1rem;
+}
+
+.password-input-wrapper {
+  position: relative;
+}
+
+.password-input-wrapper input {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 54px;
+  padding-right: 56px;
+}
+
+.password-visibility-toggle {
+  position: absolute;
+  top: 50%;
+  right: 10px;
+  display: inline-grid;
+  width: 38px;
+  height: 38px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: #536159;
+  cursor: pointer;
+  place-items: center;
+  transform: translateY(-50%);
+}
+
+.password-visibility-toggle:hover {
+  background: #edf3ee;
+  color: #174d36;
+}
+
+.password-visibility-toggle:focus-visible {
+  outline: 3px solid
+    rgba(23, 77, 54, 0.24);
+  outline-offset: 2px;
+}
+
+.password-visibility-toggle svg {
+  width: 22px;
+  height: 22px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.password-feedback {
+  min-height: 40px;
+  margin: 0;
+  font-size: 0.9rem;
+  line-height: 1.45;
+  transition:
+    color 160ms ease;
+}
+
+.password-feedback.neutral {
+  color: #6a746f;
+}
+
+.password-feedback.valid {
+  color: #18723f;
+  font-weight: 600;
+}
+
+.password-feedback.invalid {
+  color: #bf1f2f;
+  font-weight: 600;
+}
+
+.password-feedback.valid::before {
+  content: "✓ ";
+}
+
+.password-feedback.invalid::before {
+  content: "⚠ ";
+}
+
+.password-input-wrapper
+  input[aria-invalid="true"] {
+  border-color: #bf1f2f !important;
+  box-shadow:
+    0 0 0 3px
+    rgba(191, 31, 47, 0.1);
+}
+
+.password-input-wrapper
+  input[aria-invalid="false"] {
+  border-color: #18723f !important;
+  box-shadow:
+    0 0 0 3px
+    rgba(24, 114, 63, 0.08);
+}
+
+.customer-password-submit {
+  background: #174d36 !important;
+  border-color: #174d36 !important;
+  color: #ffffff !important;
+}
+
+.customer-password-submit:hover:not(
+  :disabled
+) {
+  background: #103c2a !important;
+  border-color: #103c2a !important;
+}
+
+.customer-password-submit:disabled {
+  background: #aab6af !important;
+  border-color: #aab6af !important;
+  color: #ffffff !important;
+  cursor: not-allowed;
+  opacity: 1;
+}
+
+#customerPasswordMessage.success {
+  color: #18723f;
+  font-weight: 700;
+}
+
+#customerPasswordMessage.error {
+  color: #bf1f2f;
+  font-weight: 700;
+}
+
+@media (max-width: 760px) {
+  .customer-password-grid {
+    grid-template-columns: 1fr;
+  }
+}
