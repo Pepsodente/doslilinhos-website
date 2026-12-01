@@ -2359,3 +2359,363 @@ async function loadFiscalProfile() {
     initializeCustomerFix();
   }
 })();
+/* =========================================================
+   MORADAS
+   ========================================================= */
+
+function initializeCustomerAddresses() {
+  const addressForm =
+    document.querySelector(
+      '#billingAddressForm'
+    );
+
+  if (!addressForm) {
+    return;
+  }
+
+  const differentCheckbox =
+    document.querySelector(
+      '#billingAddressDifferent'
+    );
+
+  const billingBlock =
+    document.querySelector(
+      '#billingAddressBlock'
+    );
+
+  const addressMessage =
+    document.querySelector(
+      '#customerAddressMessage'
+    );
+
+  if (
+    !differentCheckbox ||
+    !billingBlock
+  ) {
+    return;
+  }
+
+  function updateBillingVisibility() {
+    const showBillingAddress =
+      differentCheckbox.checked;
+
+    billingBlock.hidden =
+      !showBillingAddress;
+
+    billingBlock.classList.toggle(
+      'visible',
+      showBillingAddress
+    );
+
+    /*
+     * Os campos de faturação só são obrigatórios
+     * quando a morada é diferente.
+     */
+    const requiredBillingFields = [
+      'addressLine1',
+      'postalCode',
+      'locality'
+    ];
+
+    for (
+      const fieldName
+      of requiredBillingFields
+    ) {
+      const field =
+        addressForm.elements.namedItem(
+          fieldName
+        );
+
+      if (field) {
+        field.required =
+          showBillingAddress;
+      }
+    }
+
+    if (showBillingAddress) {
+      const firstBillingField =
+        addressForm.elements.namedItem(
+          'addressLine1'
+        );
+
+      window.requestAnimationFrame(
+        () => {
+          firstBillingField?.focus({
+            preventScroll: true
+          });
+        }
+      );
+    }
+  }
+
+  differentCheckbox.addEventListener(
+    'change',
+    updateBillingVisibility
+  );
+
+  /*
+   * Aplica o estado inicial, incluindo quando
+   * os dados guardados marcam a caixa.
+   */
+  updateBillingVisibility();
+
+  addressForm.addEventListener(
+    'submit',
+    async event => {
+      event.preventDefault();
+
+      const submitButton =
+        addressForm.querySelector(
+          'button[type="submit"]'
+        );
+
+      const formData =
+        new FormData(addressForm);
+
+      const billingIsDifferent =
+        differentCheckbox.checked;
+
+      /*
+       * Se a faturação for igual à entrega,
+       * copia os dados de entrega para os
+       * campos de faturação enviados à API.
+       */
+      const deliveryAddress = {
+        addressLine1:
+          String(
+            formData.get(
+              'shippingAddressLine1'
+            ) || ''
+          ).trim(),
+
+        addressLine2:
+          String(
+            formData.get(
+              'shippingAddressLine2'
+            ) || ''
+          ).trim(),
+
+        postalCode:
+          String(
+            formData.get(
+              'shippingPostalCode'
+            ) || ''
+          ).trim(),
+
+        locality:
+          String(
+            formData.get(
+              'shippingLocality'
+            ) || ''
+          ).trim(),
+
+        municipality:
+          String(
+            formData.get(
+              'shippingMunicipality'
+            ) || ''
+          ).trim(),
+
+        district:
+          String(
+            formData.get(
+              'shippingDistrict'
+            ) || ''
+          ).trim()
+      };
+
+      const billingAddress =
+        billingIsDifferent
+          ? {
+              addressLine1:
+                String(
+                  formData.get(
+                    'addressLine1'
+                  ) || ''
+                ).trim(),
+
+              addressLine2:
+                String(
+                  formData.get(
+                    'addressLine2'
+                  ) || ''
+                ).trim(),
+
+              postalCode:
+                String(
+                  formData.get(
+                    'postalCode'
+                  ) || ''
+                ).trim(),
+
+              locality:
+                String(
+                  formData.get(
+                    'locality'
+                  ) || ''
+                ).trim(),
+
+              municipality:
+                String(
+                  formData.get(
+                    'municipality'
+                  ) || ''
+                ).trim(),
+
+              district:
+                String(
+                  formData.get(
+                    'district'
+                  ) || ''
+                ).trim()
+            }
+          : {
+              ...deliveryAddress
+            };
+
+      if (
+        !deliveryAddress.addressLine1 ||
+        !deliveryAddress.postalCode ||
+        !deliveryAddress.locality
+      ) {
+        if (addressMessage) {
+          addressMessage.textContent =
+            'Preenche a rua, o código postal e a localidade da morada de entrega.';
+        }
+
+        return;
+      }
+
+      if (
+        billingIsDifferent &&
+        (
+          !billingAddress.addressLine1 ||
+          !billingAddress.postalCode ||
+          !billingAddress.locality
+        )
+      ) {
+        if (addressMessage) {
+          addressMessage.textContent =
+            'Preenche a rua, o código postal e a localidade da morada de faturação.';
+        }
+
+        return;
+      }
+
+      if (submitButton) {
+        submitButton.disabled = true;
+        submitButton.textContent =
+          'A guardar...';
+      }
+
+      if (addressMessage) {
+        addressMessage.textContent = '';
+      }
+
+      try {
+        await api(
+          '/api/my/addresses',
+          {
+            method: 'PUT',
+            body: JSON.stringify({
+              billingAddressDifferent:
+                billingIsDifferent,
+
+              shippingAddress: {
+                addressLine1:
+                  deliveryAddress
+                    .addressLine1,
+
+                addressLine2:
+                  deliveryAddress
+                    .addressLine2,
+
+                postalCode:
+                  deliveryAddress
+                    .postalCode,
+
+                locality:
+                  deliveryAddress
+                    .locality,
+
+                municipality:
+                  deliveryAddress
+                    .municipality,
+
+                district:
+                  deliveryAddress
+                    .district,
+
+                country: 'PT'
+              },
+
+              billingAddress: {
+                addressLine1:
+                  billingAddress
+                    .addressLine1,
+
+                addressLine2:
+                  billingAddress
+                    .addressLine2,
+
+                postalCode:
+                  billingAddress
+                    .postalCode,
+
+                locality:
+                  billingAddress
+                    .locality,
+
+                municipality:
+                  billingAddress
+                    .municipality,
+
+                district:
+                  billingAddress
+                    .district,
+
+                country: 'PT'
+              }
+            })
+          }
+        );
+
+        if (addressMessage) {
+          addressMessage.textContent =
+            'Moradas guardadas.';
+        }
+      } catch (error) {
+        console.error(
+          'Erro ao guardar as moradas:',
+          error
+        );
+
+        if (addressMessage) {
+          addressMessage.textContent =
+            error.message ||
+            'Não foi possível guardar as moradas.';
+        }
+      } finally {
+        if (submitButton) {
+          submitButton.disabled = false;
+          submitButton.textContent =
+            'Guardar moradas';
+        }
+      }
+    }
+  );
+}
+
+if (
+  document.readyState === 'loading'
+) {
+  document.addEventListener(
+    'DOMContentLoaded',
+    initializeCustomerAddresses,
+    {
+      once: true
+    }
+  );
+} else {
+  initializeCustomerAddresses();
+}
