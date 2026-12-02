@@ -18,7 +18,37 @@ async function session() {
         $('#menuName').textContent =
         me.username || me.name
       );
+const avatarButton =
+  document.querySelector(
+    '#avatarButton'
+  );
 
+let avatarUsername =
+  document.querySelector(
+    '.avatar-username'
+  );
+
+if (
+  avatarButton &&
+  !avatarUsername
+) {
+  avatarUsername =
+    document.createElement(
+      'span'
+    );
+
+  avatarUsername.className =
+    'avatar-username';
+
+  avatarButton.appendChild(
+    avatarUsername
+  );
+}
+
+if (avatarUsername) {
+  avatarUsername.textContent =
+    me.username || me.name;
+}
     $('#menuEmail') &&
       (
         $('#menuEmail').textContent =
