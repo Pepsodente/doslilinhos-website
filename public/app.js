@@ -3887,3 +3887,67 @@ if (
 } else {
   initializeCustomerInternalLinks();
 }
+/* =========================================================
+   GARANTIR ESTADO DE AUTENTICAÇÃO EM TODAS AS PÁGINAS
+   ========================================================= */
+
+document.addEventListener(
+  'DOMContentLoaded',
+  async () => {
+
+    try {
+
+      const response =
+        await fetch(
+          '/api/auth/me',
+          {
+            credentials:
+              'same-origin'
+          }
+        );
+
+      const data =
+        await response.json();
+
+      if (
+        data.authenticated &&
+        data.customer
+      ) {
+
+        document.body.classList.add(
+          'authenticated'
+        );
+
+        const menuName =
+          document.querySelector(
+            '#menuName'
+          );
+
+        const menuEmail =
+          document.querySelector(
+            '#menuEmail'
+          );
+
+        if (menuName) {
+          menuName.textContent =
+            data.customer.username ||
+            data.customer.name;
+        }
+
+        if (menuEmail) {
+          menuEmail.textContent =
+            data.customer.email;
+        }
+      }
+
+    } catch (error) {
+
+      console.error(
+        'Erro ao validar sessão:',
+        error
+      );
+
+    }
+
+  }
+);
