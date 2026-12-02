@@ -1606,6 +1606,15 @@ if (sidebarCustomerName) {
   sidebarCustomerName.textContent =
     displayName;
 }
+const avatarUsername =
+  document.querySelector(
+    '.avatar-username'
+  );
+
+if (avatarUsername) {
+  avatarUsername.textContent =
+    displayName;
+}
 
 if (welcomeTitle) {
   welcomeTitle.textContent =
