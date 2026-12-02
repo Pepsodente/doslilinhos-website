@@ -1,6 +1,62 @@
-const $=(s,p=document)=>p.querySelector(s),$$=(s,p=document)=>[...p.querySelectorAll(s)];let me=null,mode='login',stock={};const freq={weekly:'Semanal',biweekly:'Quinzenal',monthly:'Mensal'},substat={requested:'A aguardar aprovação',active:'Ativa',paused:'Pausada',cancelled:'Cancelada',rejected:'Recusada'},status={pending:'Pedido recebido',confirmed:'Confirmada',completed:'Concluída',cancelled:'Cancelada',expired:'Expirada'};function notice(t){const e=document.createElement('div');e.className='notice';e.textContent=t;document.body.append(e);setTimeout(()=>e.remove(),5000)}async function api(p,o={}){const r=await fetch(p,{...o,headers:{Accept:'application/json',...(o.body?{'Content-Type':'application/json'}:{}),...(o.headers||{})}}),d=await r.json();if(!r.ok||d.success===false)throw new Error(d.error||`Erro ${r.status}`);return d}$('#year')&&($('#year').textContent=new Date().getFullYear());$('#menuButton')?.addEventListener('click',()=>document.body.classList.toggle('menu-open'));$('#avatarButton')?.addEventListener('click',e=>{e.stopPropagation();const x=$('#avatarMenu').classList.toggle('open');e.currentTarget.setAttribute('aria-expanded',x)});$('#avatarMenu')?.addEventListener('click',e=>e.stopPropagation());document.addEventListener('click',()=>$('#avatarMenu')?.classList.remove('open'));async function session()
-{const d=await api('/api/auth/me');me=d.customer;document.body.classList.toggle('authenticated',d.authenticated);if(me){$('#menuName').textContent=me.username||me.name;$('#menuEmail').textContent=me.email;$('#welcomeTitle')&&($('#welcomeTitle').textContent=`Olá, ${me.username||me.name}`)}else if(document.body.classList.contains('requires-auth'))location.href='/?login=1'}session().catch(console.error);
-function auth(selectedMode) {
+const $=(s,p=document)=>p.querySelector(s),$$=(s,p=document)=>[...p.querySelectorAll(s)];let me=null,mode='login',stock={};const freq={weekly:'Semanal',biweekly:'Quinzenal',monthly:'Mensal'},substat={requested:'A aguardar aprovação',active:'Ativa',paused:'Pausada',cancelled:'Cancelada',rejected:'Recusada'},status={pending:'Pedido recebido',confirmed:'Confirmada',completed:'Concluída',cancelled:'Cancelada',expired:'Expirada'};function notice(t){const e=document.createElement('div');e.className='notice';e.textContent=t;document.body.append(e);setTimeout(()=>e.remove(),5000)}async function api(p,o={}){const r=await fetch(p,{...o,headers:{Accept:'application/json',...(o.body?{'Content-Type':'application/json'}:{}),...(o.headers||{})}}),d=await r.json();if(!r.ok||d.success===false)throw new Error(d.error||`Erro ${r.status}`);return d}$('#year')&&($('#year').textContent=new Date().getFullYear());$('#menuButton')?.addEventListener('click',()=>document.body.classList.toggle('menu-open'));$('#avatarButton')?.addEventListener('click',e=>{e.stopPropagation();const x=$('#avatarMenu').classList.toggle('open');e.currentTarget.setAttribute('aria-expanded',x)});$('#avatarMenu')?.addEventListener('click',e=>e.stopPropagation());document.addEventListener('click',()=>$('#avatarMenu')?.classList.remove('open'));
+async function session()
+{
+  const d = await api('/api/auth/me');
+
+  me = d.customer;
+
+  document.body.classList.toggle(
+    'authenticated',
+    d.authenticated
+  );
+
+  if (me) {
+
+    $('#menuName').textContent =
+      me.username || me.name;
+
+    $('#menuEmail').textContent =
+      me.email;
+
+    $('#welcomeTitle') &&
+      (
+        $('#welcomeTitle').textContent =
+        `Olá, ${me.username || me.name}`
+      );
+
+    if (
+      me.avatarAvailable &&
+      me.avatarUrl
+    ) {
+      const personIcon =
+        document.querySelector(
+          '#avatarButton .person-icon'
+        );
+
+      if (personIcon) {
+        personIcon.innerHTML = `
+          <img
+            src="${me.avatarUrl}?v=${Date.now()}"
+            alt="Fotografia"
+            style="
+              width:100%;
+              height:100%;
+              object-fit:cover;
+              border-radius:50%;
+            "
+          >
+        `;
+      }
+    }
+
+  } else if (
+    document.body.classList.contains(
+      'requires-auth'
+    )
+  ) {
+    location.href = '/?login=1';
+  }
+}function auth(selectedMode) {
   mode = selectedMode;
 
   const registering =
