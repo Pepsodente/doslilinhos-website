@@ -1374,38 +1374,36 @@ async function loadCustomerProfile() {
           'A guardar...';
       }
 
-      try {
-        await api(
-const profileUpdate =
-  await api(
-    '/api/my/profile-details',
-    {
-      method: 'PATCH',
-      body: JSON.stringify({
-        name:
-          String(
-            formData.get('name') || ''
-          ).trim(),
+try {
 
-        username:
-          String(
+  const profileUpdate =
+    await api(
+      '/api/my/profile-details',
+      {
+        method: 'PATCH',
+        body: JSON.stringify({
+          name:
+            String(
+              formData.get('name') || ''
+            ).trim(),
+
+          username:
+            String(
+              formData.get('username') || ''
+            ).trim(),
+
+          phone:
+            String(
+              formData.get('phone') || ''
+            ).trim(),
+
+          notificationsEnabled:
             formData.get(
-              'username'
-            ) || ''
-          ).trim(),
-
-        phone:
-          String(
-            formData.get('phone') || ''
-          ).trim(),
-
-        notificationsEnabled:
-          formData.get(
-            'notificationsEnabled'
-          ) === 'on'
-      })
-    }
-  );
+              'notificationsEnabled'
+            ) === 'on'
+        })
+      }
+    );
 
 const updatedCustomer =
   profileUpdate.profile ||
