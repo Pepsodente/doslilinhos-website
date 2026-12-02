@@ -4526,11 +4526,11 @@ if (
       120
     );
 
-  const username =
-    cleanCustomerText(
-      body.username,
-      30
-    ).toLowerCase();
+const username =
+  cleanCustomerText(
+    body.username,
+    30
+  );
 
   const phone =
     cleanCustomerText(
