@@ -10,19 +10,64 @@ async function session()
     d.authenticated
   );
 
-  if (me) {
+if (me) {
 
-    $('#menuName').textContent =
-      me.username || me.name;
+  $('#menuName') &&
+    (
+      $('#menuName').textContent =
+      me.username || me.name
+    );
 
-    $('#menuEmail').textContent =
-      me.email;
+  $('#menuEmail') &&
+    (
+      $('#menuEmail').textContent =
+      me.email
+    );
 
-    $('#welcomeTitle') &&
-      (
-        $('#welcomeTitle').textContent =
-        `Olá, ${me.username || me.name}`
-      );
+  $('#welcomeTitle') &&
+    (
+      $('#welcomeTitle').textContent =
+      `Olá, ${me.username || me.name}`
+    );
+
+  if (
+    me.avatarAvailable &&
+    me.avatarUrl
+  ) {
+
+    const targets = [
+      document.querySelector(
+        '#avatarButton .person-icon'
+      ),
+      document.querySelector(
+        '.customer-avatar'
+      )
+    ];
+
+    targets.forEach(target => {
+
+      if (!target) {
+        return;
+      }
+
+      target.innerHTML = `
+        <img
+          src="${me.avatarUrl}"
+          alt="Fotografia"
+          style="
+            width:100%;
+            height:100%;
+            object-fit:cover;
+            object-position:center;
+            border-radius:50%;
+          "
+        >
+      `;
+    });
+
+  }
+
+}
 
     if (
       me.avatarAvailable &&
