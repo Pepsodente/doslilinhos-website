@@ -2037,3 +2037,21 @@ footer{background:#333;color:#fff;border-top:10px solid var(--green)}
     padding: 40px 24px;
   }
 }
+/* Avatar topo direito */
+
+#avatarButton .person-icon {
+  width: 58px !important;
+  height: 58px !important;
+  display: block;
+}
+
+#avatarButton .person-icon img {
+  width: 58px !important;
+  height: 58px !important;
+  object-fit: cover !important;
+  border-radius: 50% !important;
+}
+
+.avatar-button {
+  padding: 0 !important;
+}
