@@ -1555,25 +1555,25 @@ if (welcomeTitle) {
     `Olá, ${displayName}`;
 }
 
-        if (selectedAvatar) {
-          const avatarData =
-            new FormData();
+if (selectedAvatar) {
 
-          avatarData.append(
-            'avatar',
-            selectedAvatar
-          );
+  const response =
+    await fetch(
+      '/api/my/avatar',
+      {
+        method: 'POST',
+        credentials:
+          'same-origin',
 
-          const response =
-            await fetch(
-              '/api/my/avatar',
-              {
-                method: 'POST',
-                credentials:
-                  'same-origin',
-                body: avatarData
-              }
-            );
+        headers: {
+          'Content-Type':
+            selectedAvatar.type
+        },
+
+        body:
+          await selectedAvatar.arrayBuffer()
+      }
+    );
 
           const result =
             await response.json();
