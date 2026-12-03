@@ -2552,3 +2552,92 @@ body.home-page .hero .hero-copy.hero-brand {
     font-size: 23px !important;
   }
 }
+/* =========================================================
+   ALINHAMENTO ÓTICO DO SÍMBOLO E DO HERO
+   ========================================================= */
+
+/* Sobe o conjunto completo dentro da fotografia */
+body.home-page .hero .hero-copy.hero-brand {
+  top: 43% !important;
+}
+
+/* Retângulo mais largo e menos alto, próximo da Polyface */
+body.home-page .hero .hero-copy.hero-brand .hero-identity {
+  width: 380px !important;
+  height: 210px !important;
+  max-width: 82vw !important;
+
+  margin: 0 auto 18px !important;
+  padding: 0 !important;
+
+  overflow: hidden !important;
+  border-radius: 10px !important;
+  background: #ffffff !important;
+
+  box-shadow:
+    0 12px 34px rgba(0, 0, 0, 0.22) !important;
+}
+
+/*
+ * Deslocação ótica:
+ * o desenho move-se ligeiramente para a esquerda,
+ * compensando o peso visual do sol e das figuras à direita.
+ */
+body.home-page .hero .hero-copy.hero-brand
+.hero-identity .hero-symbol {
+  width: 100% !important;
+  height: 100% !important;
+
+  object-fit: contain !important;
+  object-position: 47% center !important;
+
+  border-radius: 0 !important;
+  background: #ffffff !important;
+  transform: translateX(-3px) !important;
+}
+
+/* Evita que o título ocupe uma linha demasiado longa */
+body.home-page .hero .hero-copy.hero-brand
+> .hero-project-title {
+  width: min(850px, 90vw) !important;
+  margin: 0 auto 14px !important;
+
+  color: #ffffff !important;
+  font-size: clamp(25px, 2.6vw, 38px) !important;
+  line-height: 1.08 !important;
+}
+
+/* Tablet */
+@media (max-width: 850px) {
+  body.home-page .hero .hero-copy.hero-brand {
+    top: 44% !important;
+  }
+
+  body.home-page .hero .hero-copy.hero-brand .hero-identity {
+    width: 320px !important;
+    height: 177px !important;
+  }
+
+  body.home-page .hero .hero-copy.hero-brand
+  .hero-identity .hero-symbol {
+    transform: translateX(-2px) !important;
+  }
+}
+
+/* Telemóvel */
+@media (max-width: 480px) {
+  body.home-page .hero .hero-copy.hero-brand {
+    top: 45% !important;
+  }
+
+  body.home-page .hero .hero-copy.hero-brand .hero-identity {
+    width: 270px !important;
+    height: 149px !important;
+  }
+
+  body.home-page .hero .hero-copy.hero-brand
+  > .hero-project-title {
+    width: 92vw !important;
+    font-size: 23px !important;
+  }
+}
