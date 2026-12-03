@@ -2744,3 +2744,81 @@ footer{background:#333;color:#fff;border-top:10px solid var(--green)}
     top: 46% !important;
   }
 }
+/* =========================================================
+   SÍMBOLO RETANGULAR NO HERO
+   ========================================================= */
+
+.home-page .hero .hero-identity {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+
+  width: min(520px, 86vw) !important;
+  min-height: 0 !important;
+  margin: 0 auto 18px !important;
+  padding: 18px 28px 20px !important;
+
+  overflow: hidden !important;
+  border: 1px solid rgba(255, 255, 255, 0.75) !important;
+  border-radius: 5px !important;
+  background: rgba(255, 255, 255, 0.92) !important;
+
+  box-shadow:
+    0 15px 40px rgba(0, 0, 0, 0.25) !important;
+}
+
+/* Anula todas as regras circulares anteriores */
+.home-page .hero .hero-identity .hero-symbol {
+  position: static !important;
+  display: block !important;
+
+  width: auto !important;
+  height: 145px !important;
+  max-width: 100% !important;
+  max-height: none !important;
+  margin: 0 auto 10px !important;
+  padding: 0 !important;
+
+  overflow: visible !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  outline: 0 !important;
+  background: transparent !important;
+
+  object-fit: contain !important;
+  object-position: center !important;
+
+  box-shadow: none !important;
+  clip-path: none !important;
+  transform: none !important;
+}
+
+/* Texto integrado no retângulo */
+.home-page .hero .hero-project-title {
+  display: block !important;
+  width: 100% !important;
+  max-width: 470px !important;
+  margin: 0 !important;
+
+  color: #174d36 !important;
+  font-size: clamp(22px, 2vw, 30px) !important;
+  font-weight: 900 !important;
+  line-height: 1.1 !important;
+  text-align: center !important;
+}
+
+/* Garante que o antigo título não aparece duplicado */
+.home-page .hero .hero-project-type,
+.home-page .hero .hero-name,
+.home-page .hero .hero-symbol-frame {
+  display: none !important;
+}
+
+@media (max-width: 850px) {
+  .home-page .hero .hero-identity {
+    width: min(460px, 88vw) !important;
+    padding: 16px 22px 18px !important;
+  }
+
+  .home-page .hero
