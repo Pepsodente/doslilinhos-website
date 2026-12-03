@@ -2118,3 +2118,285 @@ footer{background:#333;color:#fff;border-top:10px solid var(--green)}
   line-height: 1;
   text-align: center;
 }
+/* =========================================================
+   HERO DOS LILINHOS: MARCA, SÍMBOLO E EFEITO RASGADO
+   ========================================================= */
+
+.home-page .hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  height: calc(100vh - 132px);
+  min-height: 690px;
+  padding-bottom: 34px;
+}
+
+.home-page .hero > img {
+  position: absolute;
+  inset: 0;
+  z-index: -3;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+.home-page .hero .shade {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  background:
+    linear-gradient(
+      180deg,
+      rgba(17, 31, 19, 0.14) 0%,
+      rgba(17, 31, 19, 0.24) 45%,
+      rgba(17, 31, 19, 0.55) 100%
+    );
+}
+
+/* Recorte orgânico semelhante a papel/terreno rasgado */
+.home-page .hero::after {
+  content: "";
+  position: absolute;
+  left: -2%;
+  right: -2%;
+  bottom: -1px;
+  z-index: 4;
+  height: 55px;
+  background: #ffffff;
+  clip-path: polygon(
+    0 72%,
+    3% 58%,
+    7% 76%,
+    11% 51%,
+    15% 67%,
+    20% 48%,
+    25% 70%,
+    30% 54%,
+    35% 73%,
+    40% 50%,
+    45% 65%,
+    50% 43%,
+    55% 68%,
+    60% 51%,
+    65% 74%,
+    70% 48%,
+    75% 65%,
+    80% 45%,
+    85% 69%,
+    90% 52%,
+    95% 73%,
+    100% 55%,
+    100% 100%,
+    0 100%
+  );
+}
+
+.home-page .hero .hero-copy.hero-brand {
+  position: absolute !important;
+  top: 49% !important;
+  left: 50% !important;
+  right: auto !important;
+  bottom: auto !important;
+  z-index: 2;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: min(960px, 92vw) !important;
+  max-width: none !important;
+  margin: 0 !important;
+  padding: 22px 24px 40px !important;
+  transform: translate(-50%, -50%) !important;
+  overflow: visible !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  color: #ffffff;
+  text-align: center !important;
+}
+
+.home-page .hero .hero-symbol {
+  display: block !important;
+  width: clamp(105px, 10vw, 150px);
+  height: clamp(105px, 10vw, 150px);
+  margin: 0 auto 9px;
+  overflow: hidden;
+  border: 4px solid rgba(255, 255, 255, 0.72);
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.9);
+  object-fit: cover;
+  object-position: center;
+  box-shadow:
+    0 8px 28px rgba(0, 0, 0, 0.3),
+    0 0 0 7px rgba(255, 255, 255, 0.08);
+}
+
+.home-page .hero .hero-name {
+  width: 100%;
+  margin: 0 0 7px;
+  color: #ffffff;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(54px, 7vw, 98px);
+  font-weight: 700;
+  line-height: 0.95;
+  letter-spacing: -0.045em;
+  text-align: center;
+  text-shadow:
+    0 3px 18px rgba(0, 0, 0, 0.7),
+    0 1px 3px rgba(0, 0, 0, 0.8);
+}
+
+.home-page .hero .hero-project-type {
+  width: 100% !important;
+  margin: 0 0 17px !important;
+  color: #ffffff !important;
+  font-size: clamp(18px, 2.2vw, 29px) !important;
+  font-weight: 700 !important;
+  line-height: 1.2 !important;
+  letter-spacing: 0.02em !important;
+  text-align: center !important;
+  text-shadow: 0 2px 11px rgba(0, 0, 0, 0.85);
+}
+
+.home-page .hero .hero-values {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  flex-wrap: wrap !important;
+  width: 100% !important;
+  margin: 0 0 25px !important;
+  color: #ffffff !important;
+  font-size: clamp(11px, 1.2vw, 15px) !important;
+  font-weight: 900 !important;
+  line-height: 1.5 !important;
+  letter-spacing: 0.22em !important;
+  text-align: center !important;
+  text-transform: uppercase;
+  text-shadow: 0 2px 9px rgba(0, 0, 0, 0.9);
+}
+
+.home-page .hero .hero-values span {
+  padding: 0 10px;
+  color: #8bd376;
+}
+
+.home-page .hero .hero-brand .button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 55px;
+  margin: 0;
+  padding: 15px 27px;
+  border-radius: 5px;
+  background: var(--coral);
+  color: #ffffff;
+  font-size: 17px;
+  font-weight: 900;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+  transition:
+    transform 160ms ease,
+    background 160ms ease,
+    box-shadow 160ms ease;
+}
+
+.home-page .hero .hero-brand .button:hover {
+  background: #d94350;
+  transform: translateY(-2px);
+  box-shadow: 0 11px 30px rgba(0, 0, 0, 0.34);
+}
+
+.home-page .hero .hero-brand .button:focus-visible {
+  outline: 3px solid #ffffff;
+  outline-offset: 4px;
+}
+
+/* Tablet */
+@media (max-width: 850px) {
+  .home-page .hero {
+    height: calc(100svh - 94px);
+    min-height: 690px;
+    padding-bottom: 28px;
+  }
+
+  .home-page .hero::after {
+    height: 42px;
+  }
+
+  .home-page .hero .hero-copy.hero-brand {
+    top: 48% !important;
+    width: 94vw !important;
+    padding: 18px 16px 35px !important;
+  }
+
+  .home-page .hero .hero-symbol {
+    width: 112px;
+    height: 112px;
+    margin-bottom: 8px;
+  }
+
+  .home-page .hero .hero-name {
+    font-size: clamp(47px, 13vw, 69px);
+    line-height: 0.98;
+  }
+
+  .home-page .hero .hero-project-type {
+    max-width: 520px !important;
+    font-size: clamp(17px, 4.8vw, 23px) !important;
+  }
+
+  .home-page .hero .hero-values {
+    max-width: 520px !important;
+    font-size: 11px !important;
+    letter-spacing: 0.12em !important;
+  }
+
+  .home-page .hero .hero-values span {
+    padding: 0 5px;
+  }
+}
+
+/* Telemóveis pequenos */
+@media (max-width: 480px) {
+  .home-page .hero {
+    min-height: 650px;
+  }
+
+  .home-page .hero .hero-copy.hero-brand {
+    top: 47% !important;
+  }
+
+  .home-page .hero .hero-symbol {
+    width: 96px;
+    height: 96px;
+    border-width: 3px;
+  }
+
+  .home-page .hero .hero-name {
+    font-size: clamp(42px, 14vw, 58px);
+  }
+
+  .home-page .hero .hero-project-type {
+    max-width: 330px !important;
+    font-size: 17px !important;
+  }
+
+  .home-page .hero .hero-values {
+    max-width: 330px !important;
+    gap: 3px !important;
+    font-size: 10px !important;
+    line-height: 1.9 !important;
+    letter-spacing: 0.08em !important;
+  }
+
+  .home-page .hero .hero-values span {
+    padding: 0 2px;
+  }
+
+  .home-page .hero .hero-brand .button {
+    min-height: 50px;
+    padding: 13px 21px;
+    font-size: 15px;
+  }
+}
