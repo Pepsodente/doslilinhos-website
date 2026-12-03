@@ -2475,3 +2475,80 @@ body.home-page .hero::after {
     font-size: 15px !important;
   }
 }
+/* =========================================================
+   AJUSTE DE TAMANHO DO SÍMBOLO
+   ========================================================= */
+
+body.home-page .hero .hero-copy.hero-brand .hero-identity {
+  width: 320px !important;
+  max-width: 78vw !important;
+  height: 210px !important;
+  margin: 0 auto 16px !important;
+
+  overflow: hidden !important;
+  border-radius: 4px !important;
+  background: #ffffff !important;
+}
+
+body.home-page .hero .hero-copy.hero-brand
+.hero-identity .hero-symbol {
+  width: 320px !important;
+  height: 210px !important;
+  max-width: 100% !important;
+  max-height: 100% !important;
+
+  object-fit: contain !important;
+  object-position: center !important;
+
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: #ffffff !important;
+  transform: none !important;
+}
+
+/* Mantém o título branco e reduz ligeiramente */
+body.home-page .hero .hero-copy.hero-brand
+> .hero-project-title {
+  color: #ffffff !important;
+  font-size: clamp(25px, 2.7vw, 38px) !important;
+  margin-bottom: 14px !important;
+}
+
+/* Reposiciona o conjunto para caber antes do botão */
+body.home-page .hero .hero-copy.hero-brand {
+  top: 47% !important;
+}
+
+/* Tablet */
+@media (max-width: 850px) {
+  body.home-page .hero .hero-copy.hero-brand .hero-identity {
+    width: 290px !important;
+    height: 190px !important;
+    max-width: 82vw !important;
+  }
+
+  body.home-page .hero .hero-copy.hero-brand
+  .hero-identity .hero-symbol {
+    width: 290px !important;
+    height: 190px !important;
+  }
+}
+
+/* Telemóvel */
+@media (max-width: 480px) {
+  body.home-page .hero .hero-copy.hero-brand .hero-identity {
+    width: 250px !important;
+    height: 164px !important;
+  }
+
+  body.home-page .hero .hero-copy.hero-brand
+  .hero-identity .hero-symbol {
+    width: 250px !important;
+    height: 164px !important;
+  }
+
+  body.home-page .hero .hero-copy.hero-brand
+  > .hero-project-title {
+    font-size: 23px !important;
+  }
+}
