@@ -2511,16 +2511,137 @@ footer{background:#333;color:#fff;border-top:10px solid var(--green)}
     0 1px 4px rgba(0, 0, 0, 0.9) !important;
 }
 
-/* Descrição do projeto */
-.home-page .hero .hero-project-type {
-  position: static !important;
+/* =========================================================
+   HERO: SÍMBOLO RECORTADO EM QUADRADO
+   ========================================================= */
+
+/* O título Dos Lilinhos deixa de aparecer */
+.home-page .hero .hero-name {
+  display: none !important;
+}
+
+/* Caixa branca semelhante à apresentação da Polyface */
+.home-page .hero .hero-symbol-frame {
+  position: relative !important;
   display: block !important;
 
-  width: auto !important;
-  max-width: 900px !important;
-  margin: 0 0 18px !important;
-  padding: 0 !important;
+  width: min(390px, 48vw) !important;
+  height: 210px !important;
+  margin: 0 auto 24px !important;
+
+  overflow: hidden !important;
+  border: 1px solid rgba(255, 255, 255, 0.72) !important;
+  border-radius: 10px !important;
+  background: rgba(255, 255, 255, 0.9) !important;
+
+  box-shadow:
+    0 16px 42px rgba(0, 0, 0, 0.25) !important;
+
+  backdrop-filter: blur(3px);
+}
+
+/*
+ * A imagem é ampliada e deslocada para baixo.
+ * O texto LILINHOS fica abaixo da zona visível da caixa.
+ */
+.home-page .hero .hero-symbol-frame .hero-symbol {
+  position: absolute !important;
+  top: 49% !important;
+  left: 50% !important;
+
+  display: block !important;
+  width: 245px !important;
+  height: 245px !important;
+  max-width: none !important;
+  margin: 0 !important;
+
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  object-fit: cover !important;
+  object-position: center top !important;
+
+  box-shadow: none !important;
+  transform: translate(-50%, -50%) scale(1.18) !important;
+}
+
+/* Reposicionamento do conjunto completo */
+.home-page .hero .hero-copy.hero-brand {
+  top: 50% !important;
+  width: min(1050px, 94vw) !important;
+  padding-bottom: 42px !important;
+}
+
+/* A descrição passa a ser o título principal */
+.home-page .hero .hero-project-type {
+  max-width: 980px !important;
+  margin: 0 0 19px !important;
 
   color: #ffffff !important;
-  font-size: clamp(21px, 2.5vw, 35px) !important;
-  font-weight: 800
+  font-size: clamp(38px, 5vw, 70px) !important;
+  font-weight: 900 !important;
+  line-height: 1.02 !important;
+  letter-spacing: -0.035em !important;
+  text-align: center !important;
+
+  text-shadow:
+    0 4px 18px rgba(0, 0, 0, 0.82),
+    0 1px 4px rgba(0, 0, 0, 0.95) !important;
+}
+
+/* Ajuste para ecrãs com pouca altura */
+@media (min-width: 851px) and (max-height: 850px) {
+  .home-page .hero .hero-symbol-frame {
+    width: 310px !important;
+    height: 150px !important;
+    margin-bottom: 17px !important;
+  }
+
+  .home-page .hero .hero-symbol-frame .hero-symbol {
+    width: 190px !important;
+    height: 190px !important;
+  }
+
+  .home-page .hero .hero-project-type {
+    max-width: 900px !important;
+    font-size: clamp(35px, 4.1vw, 58px) !important;
+  }
+}
+
+/* Tablet e telemóvel */
+@media (max-width: 850px) {
+  .home-page .hero .hero-symbol-frame {
+    width: min(310px, 82vw) !important;
+    height: 165px !important;
+    margin-bottom: 19px !important;
+    border-radius: 8px !important;
+  }
+
+  .home-page .hero .hero-symbol-frame .hero-symbol {
+    width: 200px !important;
+    height: 200px !important;
+  }
+
+  .home-page .hero .hero-project-type {
+    max-width: 600px !important;
+    font-size: clamp(32px, 9vw, 50px) !important;
+  }
+}
+
+@media (max-width: 480px) {
+  .home-page .hero .hero-symbol-frame {
+    width: min(270px, 82vw) !important;
+    height: 140px !important;
+    margin-bottom: 17px !important;
+  }
+
+  .home-page .hero .hero-symbol-frame .hero-symbol {
+    width: 170px !important;
+    height: 170px !important;
+  }
+
+  .home-page .hero .hero-project-type {
+    max-width: 350px !important;
+    font-size: clamp(30px, 9.5vw, 41px) !important;
+  }
+}
