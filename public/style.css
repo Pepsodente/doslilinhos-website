@@ -2986,3 +2986,140 @@ footer{background:#333;color:#fff;border-top:10px solid var(--green)}
     font-size: 25px !important;
   }
 }
+/* =========================================================
+   CORREÇÃO DO PAINEL DO LOGÓTIPO E BOTÃO DUPLICADO
+   ========================================================= */
+
+/* Esconde qualquer botão antigo que tenha ficado solto na hero */
+.home-page .hero > a.button {
+  display: none !important;
+}
+
+/*
+ * A caixa fica com branco sólido.
+ * Sem transparência, blur, contorno ou diferença de tonalidade.
+ */
+.home-page .hero .hero-identity {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+
+  width: min(520px, 86vw) !important;
+  height: auto !important;
+  min-height: 0 !important;
+  margin: 0 auto 18px !important;
+  padding: 0 !important;
+
+  overflow: hidden !important;
+  border: 0 !important;
+  border-radius: 4px !important;
+  outline: 0 !important;
+
+  background: #ffffff !important;
+  opacity: 1 !important;
+
+  box-shadow:
+    0 10px 28px rgba(0, 0, 0, 0.2) !important;
+
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+/* O PNG ocupa o retângulo branco sem margem de outra tonalidade */
+.home-page .hero .hero-identity .hero-symbol {
+  position: static !important;
+  display: block !important;
+
+  width: 100% !important;
+  height: auto !important;
+  max-width: none !important;
+  max-height: 220px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+
+  border: 0 !important;
+  border-radius: 0 !important;
+  outline: 0 !important;
+
+  background: #ffffff !important;
+  opacity: 1 !important;
+
+  object-fit: contain !important;
+  object-position: center !important;
+
+  box-shadow: none !important;
+  clip-path: none !important;
+  filter: none !important;
+  transform: none !important;
+}
+
+/* Título fora da caixa, obrigatoriamente branco */
+.home-page .hero .hero-copy.hero-brand
+.hero-project-title {
+  display: block !important;
+
+  width: min(900px, 92vw) !important;
+  max-width: 900px !important;
+  margin: 0 auto 15px !important;
+  padding: 0 !important;
+
+  color: #ffffff !important;
+  background: transparent !important;
+
+  font-family: Arial, Helvetica, sans-serif !important;
+  font-size: clamp(27px, 3.2vw, 44px) !important;
+  font-weight: 900 !important;
+  line-height: 1.08 !important;
+  letter-spacing: -0.025em !important;
+  text-align: center !important;
+
+  text-shadow:
+    0 3px 5px rgba(0, 0, 0, 0.95),
+    0 7px 20px rgba(0, 0, 0, 0.8) !important;
+}
+
+/* Mantém apenas o botão correto dentro da composição */
+.home-page .hero .hero-copy.hero-brand > a.button {
+  position: static !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+
+  width: auto !important;
+  min-width: 0 !important;
+  min-height: 52px !important;
+  margin: 0 auto !important;
+  padding: 14px 27px !important;
+
+  border: 0 !important;
+  border-radius: 5px !important;
+  background: #ed4d5a !important;
+  color: #ffffff !important;
+
+  font-size: 16px !important;
+  font-weight: 900 !important;
+  text-decoration: none !important;
+
+  box-shadow:
+    0 8px 25px rgba(0, 0, 0, 0.32) !important;
+}
+
+@media (max-width: 850px) {
+  .home-page .hero .hero-identity {
+    width: min(450px, 88vw) !important;
+  }
+
+  .home-page .hero .hero-identity .hero-symbol {
+    max-height: 180px !important;
+  }
+}
+
+@media (max-width: 480px) {
+  .home-page .hero .hero-identity {
+    width: min(330px, 88vw) !important;
+  }
+
+  .home-page .hero .hero-identity .hero-symbol {
+    max-height: 145px !important;
+  }
+}
