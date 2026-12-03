@@ -2400,3 +2400,127 @@ footer{background:#333;color:#fff;border-top:10px solid var(--green)}
     font-size: 15px;
   }
 }
+/* =========================================================
+   CORREÇÃO FINAL DO HERO DOS LILINHOS
+   ========================================================= */
+
+.home-page .hero {
+  position: relative !important;
+  height: calc(100vh - 132px) !important;
+  min-height: 650px !important;
+  padding: 0 0 48px !important;
+  overflow: hidden !important;
+  isolation: isolate;
+}
+
+.home-page .hero > img {
+  position: absolute !important;
+  inset: 0 !important;
+  z-index: -3 !important;
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover !important;
+  object-position: center 58% !important;
+}
+
+.home-page .hero .shade {
+  position: absolute !important;
+  inset: 0 !important;
+  z-index: -2 !important;
+  background:
+    linear-gradient(
+      180deg,
+      rgba(12, 25, 15, 0.08) 0%,
+      rgba(12, 25, 15, 0.22) 42%,
+      rgba(12, 25, 15, 0.58) 100%
+    ) !important;
+}
+
+/* Composição central */
+.home-page .hero .hero-copy.hero-brand {
+  position: absolute !important;
+  top: 49% !important;
+  left: 50% !important;
+  right: auto !important;
+  bottom: auto !important;
+  z-index: 2 !important;
+
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+
+  width: min(1000px, 94vw) !important;
+  max-width: none !important;
+  margin: 0 !important;
+  padding: 12px 24px 30px !important;
+
+  transform: translate(-50%, -50%) !important;
+
+  overflow: visible !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  text-align: center !important;
+}
+
+/* Logótipo acima do nome, sem sobreposição */
+.home-page .hero .hero-symbol {
+  position: static !important;
+  display: block !important;
+  flex: 0 0 auto !important;
+
+  width: 120px !important;
+  height: 120px !important;
+  margin: 0 auto 15px !important;
+
+  border: 3px solid rgba(255, 255, 255, 0.78) !important;
+  border-radius: 50% !important;
+  background: rgba(255, 255, 255, 0.94) !important;
+
+  object-fit: cover !important;
+  object-position: center !important;
+
+  box-shadow:
+    0 10px 30px rgba(0, 0, 0, 0.28),
+    0 0 0 6px rgba(255, 255, 255, 0.08) !important;
+
+  transform: none !important;
+}
+
+/* Nome principal */
+.home-page .hero .hero-name {
+  position: static !important;
+  display: block !important;
+  width: 100% !important;
+
+  margin: 0 0 10px !important;
+  padding: 0 !important;
+
+  color: #ffffff !important;
+  font-family: Arial, Helvetica, sans-serif !important;
+  font-size: clamp(50px, 6vw, 82px) !important;
+  font-weight: 900 !important;
+  line-height: 0.98 !important;
+  letter-spacing: -0.045em !important;
+  text-align: center !important;
+
+  text-shadow:
+    0 4px 18px rgba(0, 0, 0, 0.78),
+    0 1px 4px rgba(0, 0, 0, 0.9) !important;
+}
+
+/* Descrição do projeto */
+.home-page .hero .hero-project-type {
+  position: static !important;
+  display: block !important;
+
+  width: auto !important;
+  max-width: 900px !important;
+  margin: 0 0 18px !important;
+  padding: 0 !important;
+
+  color: #ffffff !important;
+  font-size: clamp(21px, 2.5vw, 35px) !important;
+  font-weight: 800
