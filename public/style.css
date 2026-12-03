@@ -3123,3 +3123,123 @@ footer{background:#333;color:#fff;border-top:10px solid var(--green)}
     max-height: 145px !important;
   }
 }
+/* =========================================================
+   CORREÇÃO DEFINITIVA DO LOGÓTIPO E TÍTULO DO HERO
+   ========================================================= */
+
+/* O contentor adapta-se exatamente ao tamanho do PNG */
+body.home-page .hero .hero-copy.hero-brand .hero-identity {
+  display: block !important;
+  width: fit-content !important;
+  max-width: min(520px, 86vw) !important;
+  height: auto !important;
+  min-height: 0 !important;
+
+  margin: 0 auto 18px !important;
+  padding: 0 !important;
+
+  overflow: hidden !important;
+  border: 0 !important;
+  border-radius: 4px !important;
+  outline: 0 !important;
+
+  background: #ffffff !important;
+  opacity: 1 !important;
+
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.22) !important;
+
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+/* O próprio PNG define o tamanho do retângulo */
+body.home-page .hero .hero-copy.hero-brand
+.hero-identity .hero-symbol {
+  position: static !important;
+  display: block !important;
+
+  width: min(520px, 86vw) !important;
+  height: auto !important;
+  max-width: 100% !important;
+  max-height: none !important;
+
+  margin: 0 !important;
+  padding: 0 !important;
+
+  border: 0 !important;
+  border-radius: 0 !important;
+  outline: 0 !important;
+
+  background: #ffffff !important;
+  opacity: 1 !important;
+
+  object-fit: contain !important;
+  object-position: center !important;
+
+  box-shadow: none !important;
+  filter: none !important;
+  clip-path: none !important;
+  transform: none !important;
+}
+
+/* Texto obrigatoriamente branco sobre a fotografia */
+body.home-page .hero .hero-copy.hero-brand
+> .hero-project-title {
+  position: static !important;
+  display: block !important;
+
+  width: min(900px, 92vw) !important;
+  max-width: 900px !important;
+
+  margin: 0 auto 16px !important;
+  padding: 0 !important;
+
+  border: 0 !important;
+  background: transparent !important;
+  color: #ffffff !important;
+  opacity: 1 !important;
+
+  font-family: Arial, Helvetica, sans-serif !important;
+  font-size: clamp(27px, 3.2vw, 44px) !important;
+  font-weight: 900 !important;
+  line-height: 1.08 !important;
+  letter-spacing: -0.025em !important;
+  text-align: center !important;
+
+  text-shadow:
+    0 3px 5px rgba(0, 0, 0, 0.95),
+    0 7px 20px rgba(0, 0, 0, 0.85) !important;
+}
+
+/* Mantém escondidos os elementos antigos */
+body.home-page .hero .hero-name,
+body.home-page .hero .hero-project-type,
+body.home-page .hero .hero-symbol-frame {
+  display: none !important;
+}
+
+@media (max-width: 850px) {
+  body.home-page .hero .hero-copy.hero-brand
+  .hero-identity .hero-symbol {
+    width: min(450px, 88vw) !important;
+  }
+
+  body.home-page .hero .hero-copy.hero-brand
+  > .hero-project-title {
+    width: min(560px, 91vw) !important;
+    font-size: clamp(25px, 6vw, 36px) !important;
+  }
+}
+
+@media (max-width: 480px) {
+  body.home-page .hero .hero-copy.hero-brand
+  .hero-identity .hero-symbol {
+    width: min(330px, 88vw) !important;
+  }
+
+  body.home-page .hero .hero-copy.hero-brand
+  > .hero-project-title {
+    width: min(340px, 91vw) !important;
+    font-size: 25px !important;
+  }
+}
