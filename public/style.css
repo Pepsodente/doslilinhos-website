@@ -2645,3 +2645,44 @@ footer{background:#333;color:#fff;border-top:10px solid var(--green)}
     font-size: clamp(30px, 9.5vw, 41px) !important;
   }
 }
+/* =========================================================
+   IDENTIDADE INICIAL DOS LILINHOS
+   Símbolo exclusivo + descrição dentro do painel
+   ========================================================= */
+
+.home-page .hero .hero-name,
+.home-page .hero .hero-project-type,
+.home-page .hero .hero-symbol-frame {
+  display: none !important;
+}
+
+.home-page .hero .hero-copy.hero-brand {
+  position: absolute !important;
+  top: 49% !important;
+  right: auto !important;
+  bottom: auto !important;
+  left: 50% !important;
+  z-index: 2 !important;
+
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+
+  width: min(940px, 94vw) !important;
+  max-width: none !important;
+  margin: 0 !important;
+  padding: 15px 24px 42px !important;
+
+  transform: translate(-50%, -50%) !important;
+
+  overflow: visible !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  text-align: center !important;
+}
+
+/* Painel inspirado na organização da Polyface */
+.home-
