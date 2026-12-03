@@ -2686,3 +2686,61 @@ footer{background:#333;color:#fff;border-top:10px solid var(--green)}
 
 /* Painel inspirado na organização da Polyface */
 .home-
+/* =========================================================
+   HERO MAIS COMPACTO
+   A fotografia termina pouco depois do botão
+   ========================================================= */
+
+.home-page .hero {
+  height: 650px !important;
+  min-height: 0 !important;
+  max-height: none !important;
+  padding: 0 !important;
+}
+
+/* Sobe ligeiramente toda a composição */
+.home-page .hero .hero-copy.hero-brand {
+  top: 47% !important;
+  padding-bottom: 0 !important;
+}
+
+/* O rasgado ocupa os últimos 40 px */
+.home-page .hero::after {
+  height: 40px !important;
+}
+
+/* Ecrãs com menor altura */
+@media (min-width: 851px) and (max-height: 850px) {
+  .home-page .hero {
+    height: 610px !important;
+    min-height: 0 !important;
+  }
+
+  .home-page .hero .hero-copy.hero-brand {
+    top: 46% !important;
+  }
+}
+
+/* Tablet */
+@media (max-width: 850px) {
+  .home-page .hero {
+    height: 650px !important;
+    min-height: 0 !important;
+  }
+
+  .home-page .hero .hero-copy.hero-brand {
+    top: 47% !important;
+  }
+}
+
+/* Telemóvel */
+@media (max-width: 480px) {
+  .home-page .hero {
+    height: 610px !important;
+    min-height: 0 !important;
+  }
+
+  .home-page .hero .hero-copy.hero-brand {
+    top: 46% !important;
+  }
+}
