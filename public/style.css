@@ -2119,894 +2119,89 @@ footer{background:#333;color:#fff;border-top:10px solid var(--green)}
   text-align: center;
 }
 /* =========================================================
-   HERO DOS LILINHOS: MARCA, SÍMBOLO E EFEITO RASGADO
+   HERO DOS LILINHOS - VERSÃO CONSOLIDADA
    ========================================================= */
 
-.home-page .hero {
-  position: relative;
-  isolation: isolate;
-  overflow: hidden;
-  height: calc(100vh - 132px);
-  min-height: 690px;
-  padding-bottom: 34px;
-}
-
-.home-page .hero > img {
-  position: absolute;
-  inset: 0;
-  z-index: -3;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center;
-}
-
-.home-page .hero .shade {
-  position: absolute;
-  inset: 0;
-  z-index: -2;
-  background:
-    linear-gradient(
-      180deg,
-      rgba(17, 31, 19, 0.14) 0%,
-      rgba(17, 31, 19, 0.24) 45%,
-      rgba(17, 31, 19, 0.55) 100%
-    );
-}
-
-/* Recorte orgânico semelhante a papel/terreno rasgado */
-.home-page .hero::after {
-  content: "";
-  position: absolute;
-  left: -2%;
-  right: -2%;
-  bottom: -1px;
-  z-index: 4;
-  height: 55px;
-  background: #ffffff;
-  clip-path: polygon(
-    0 72%,
-    3% 58%,
-    7% 76%,
-    11% 51%,
-    15% 67%,
-    20% 48%,
-    25% 70%,
-    30% 54%,
-    35% 73%,
-    40% 50%,
-    45% 65%,
-    50% 43%,
-    55% 68%,
-    60% 51%,
-    65% 74%,
-    70% 48%,
-    75% 65%,
-    80% 45%,
-    85% 69%,
-    90% 52%,
-    95% 73%,
-    100% 55%,
-    100% 100%,
-    0 100%
-  );
-}
-
-.home-page .hero .hero-copy.hero-brand {
-  position: absolute !important;
-  top: 49% !important;
-  left: 50% !important;
-  right: auto !important;
-  bottom: auto !important;
-  z-index: 2;
-  display: flex !important;
-  flex-direction: column !important;
-  align-items: center !important;
-  justify-content: center !important;
-  width: min(960px, 92vw) !important;
-  max-width: none !important;
-  margin: 0 !important;
-  padding: 22px 24px 40px !important;
-  transform: translate(-50%, -50%) !important;
-  overflow: visible !important;
-  border: 0 !important;
-  border-radius: 0 !important;
-  background: transparent !important;
-  box-shadow: none !important;
-  color: #ffffff;
-  text-align: center !important;
-}
-
-.home-page .hero .hero-symbol {
-  display: block !important;
-  width: clamp(105px, 10vw, 150px);
-  height: clamp(105px, 10vw, 150px);
-  margin: 0 auto 9px;
-  overflow: hidden;
-  border: 4px solid rgba(255, 255, 255, 0.72);
-  border-radius: 50%;
-  background: rgba(255, 255, 255, 0.9);
-  object-fit: cover;
-  object-position: center;
-  box-shadow:
-    0 8px 28px rgba(0, 0, 0, 0.3),
-    0 0 0 7px rgba(255, 255, 255, 0.08);
-}
-
-.home-page .hero .hero-name {
-  width: 100%;
-  margin: 0 0 7px;
-  color: #ffffff;
-  font-family: Georgia, "Times New Roman", serif;
-  font-size: clamp(54px, 7vw, 98px);
-  font-weight: 700;
-  line-height: 0.95;
-  letter-spacing: -0.045em;
-  text-align: center;
-  text-shadow:
-    0 3px 18px rgba(0, 0, 0, 0.7),
-    0 1px 3px rgba(0, 0, 0, 0.8);
-}
-
-.home-page .hero .hero-project-type {
-  width: 100% !important;
-  margin: 0 0 17px !important;
-  color: #ffffff !important;
-  font-size: clamp(18px, 2.2vw, 29px) !important;
-  font-weight: 700 !important;
-  line-height: 1.2 !important;
-  letter-spacing: 0.02em !important;
-  text-align: center !important;
-  text-shadow: 0 2px 11px rgba(0, 0, 0, 0.85);
-}
-
-.home-page .hero .hero-values {
-  display: flex !important;
-  align-items: center !important;
-  justify-content: center !important;
-  flex-wrap: wrap !important;
-  width: 100% !important;
-  margin: 0 0 25px !important;
-  color: #ffffff !important;
-  font-size: clamp(11px, 1.2vw, 15px) !important;
-  font-weight: 900 !important;
-  line-height: 1.5 !important;
-  letter-spacing: 0.22em !important;
-  text-align: center !important;
-  text-transform: uppercase;
-  text-shadow: 0 2px 9px rgba(0, 0, 0, 0.9);
-}
-
-.home-page .hero .hero-values span {
-  padding: 0 10px;
-  color: #8bd376;
-}
-
-.home-page .hero .hero-brand .button {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-height: 55px;
-  margin: 0;
-  padding: 15px 27px;
-  border-radius: 5px;
-  background: var(--coral);
-  color: #ffffff;
-  font-size: 17px;
-  font-weight: 900;
-  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
-  transition:
-    transform 160ms ease,
-    background 160ms ease,
-    box-shadow 160ms ease;
-}
-
-.home-page .hero .hero-brand .button:hover {
-  background: #d94350;
-  transform: translateY(-2px);
-  box-shadow: 0 11px 30px rgba(0, 0, 0, 0.34);
-}
-
-.home-page .hero .hero-brand .button:focus-visible {
-  outline: 3px solid #ffffff;
-  outline-offset: 4px;
-}
-
-/* Tablet */
-@media (max-width: 850px) {
-  .home-page .hero {
-    height: calc(100svh - 94px);
-    min-height: 690px;
-    padding-bottom: 28px;
-  }
-
-  .home-page .hero::after {
-    height: 42px;
-  }
-
-  .home-page .hero .hero-copy.hero-brand {
-    top: 48% !important;
-    width: 94vw !important;
-    padding: 18px 16px 35px !important;
-  }
-
-  .home-page .hero .hero-symbol {
-    width: 112px;
-    height: 112px;
-    margin-bottom: 8px;
-  }
-
-  .home-page .hero .hero-name {
-    font-size: clamp(47px, 13vw, 69px);
-    line-height: 0.98;
-  }
-
-  .home-page .hero .hero-project-type {
-    max-width: 520px !important;
-    font-size: clamp(17px, 4.8vw, 23px) !important;
-  }
-
-  .home-page .hero .hero-values {
-    max-width: 520px !important;
-    font-size: 11px !important;
-    letter-spacing: 0.12em !important;
-  }
-
-  .home-page .hero .hero-values span {
-    padding: 0 5px;
-  }
-}
-
-/* Telemóveis pequenos */
-@media (max-width: 480px) {
-  .home-page .hero {
-    min-height: 650px;
-  }
-
-  .home-page .hero .hero-copy.hero-brand {
-    top: 47% !important;
-  }
-
-  .home-page .hero .hero-symbol {
-    width: 96px;
-    height: 96px;
-    border-width: 3px;
-  }
-
-  .home-page .hero .hero-name {
-    font-size: clamp(42px, 14vw, 58px);
-  }
-
-  .home-page .hero .hero-project-type {
-    max-width: 330px !important;
-    font-size: 17px !important;
-  }
-
-  .home-page .hero .hero-values {
-    max-width: 330px !important;
-    gap: 3px !important;
-    font-size: 10px !important;
-    line-height: 1.9 !important;
-    letter-spacing: 0.08em !important;
-  }
-
-  .home-page .hero .hero-values span {
-    padding: 0 2px;
-  }
-
-  .home-page .hero .hero-brand .button {
-    min-height: 50px;
-    padding: 13px 21px;
-    font-size: 15px;
-  }
-}
-/* =========================================================
-   CORREÇÃO FINAL DO HERO DOS LILINHOS
-   ========================================================= */
-
-.home-page .hero {
+body.home-page .hero {
   position: relative !important;
-  height: calc(100vh - 132px) !important;
-  min-height: 650px !important;
-  padding: 0 0 48px !important;
-  overflow: hidden !important;
   isolation: isolate;
+  width: 100%;
+  height: 650px !important;
+  min-height: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  overflow: hidden !important;
+  color: #ffffff;
 }
 
-.home-page .hero > img {
+/* Fotografia de fundo */
+body.home-page .hero > img {
   position: absolute !important;
   inset: 0 !important;
   z-index: -3 !important;
+  display: block !important;
   width: 100% !important;
   height: 100% !important;
   object-fit: cover !important;
   object-position: center 58% !important;
 }
 
-.home-page .hero .shade {
+/* Escurecimento para melhorar a leitura */
+body.home-page .hero > .shade {
   position: absolute !important;
   inset: 0 !important;
   z-index: -2 !important;
   background:
     linear-gradient(
       180deg,
-      rgba(12, 25, 15, 0.08) 0%,
-      rgba(12, 25, 15, 0.22) 42%,
-      rgba(12, 25, 15, 0.58) 100%
+      rgba(12, 25, 15, 0.10) 0%,
+      rgba(12, 25, 15, 0.23) 43%,
+      rgba(12, 25, 15, 0.62) 100%
     ) !important;
 }
 
 /* Composição central */
-.home-page .hero .hero-copy.hero-brand {
+body.home-page .hero .hero-copy.hero-brand {
   position: absolute !important;
-  top: 49% !important;
-  left: 50% !important;
-  right: auto !important;
-  bottom: auto !important;
-  z-index: 2 !important;
-
-  display: flex !important;
-  flex-direction: column !important;
-  align-items: center !important;
-  justify-content: center !important;
-
-  width: min(1000px, 94vw) !important;
-  max-width: none !important;
-  margin: 0 !important;
-  padding: 12px 24px 30px !important;
-
-  transform: translate(-50%, -50%) !important;
-
-  overflow: visible !important;
-  border: 0 !important;
-  border-radius: 0 !important;
-  background: transparent !important;
-  box-shadow: none !important;
-  text-align: center !important;
-}
-
-/* Logótipo acima do nome, sem sobreposição */
-.home-page .hero .hero-symbol {
-  position: static !important;
-  display: block !important;
-  flex: 0 0 auto !important;
-
-  width: 120px !important;
-  height: 120px !important;
-  margin: 0 auto 15px !important;
-
-  border: 3px solid rgba(255, 255, 255, 0.78) !important;
-  border-radius: 50% !important;
-  background: rgba(255, 255, 255, 0.94) !important;
-
-  object-fit: cover !important;
-  object-position: center !important;
-
-  box-shadow:
-    0 10px 30px rgba(0, 0, 0, 0.28),
-    0 0 0 6px rgba(255, 255, 255, 0.08) !important;
-
-  transform: none !important;
-}
-
-/* Nome principal */
-.home-page .hero .hero-name {
-  position: static !important;
-  display: block !important;
-  width: 100% !important;
-
-  margin: 0 0 10px !important;
-  padding: 0 !important;
-
-  color: #ffffff !important;
-  font-family: Arial, Helvetica, sans-serif !important;
-  font-size: clamp(50px, 6vw, 82px) !important;
-  font-weight: 900 !important;
-  line-height: 0.98 !important;
-  letter-spacing: -0.045em !important;
-  text-align: center !important;
-
-  text-shadow:
-    0 4px 18px rgba(0, 0, 0, 0.78),
-    0 1px 4px rgba(0, 0, 0, 0.9) !important;
-}
-
-/* =========================================================
-   HERO: SÍMBOLO RECORTADO EM QUADRADO
-   ========================================================= */
-
-/* O título Dos Lilinhos deixa de aparecer */
-.home-page .hero .hero-name {
-  display: none !important;
-}
-
-/* Caixa branca semelhante à apresentação da Polyface */
-.home-page .hero .hero-symbol-frame {
-  position: relative !important;
-  display: block !important;
-
-  width: min(390px, 48vw) !important;
-  height: 210px !important;
-  margin: 0 auto 24px !important;
-
-  overflow: hidden !important;
-  border: 1px solid rgba(255, 255, 255, 0.72) !important;
-  border-radius: 10px !important;
-  background: rgba(255, 255, 255, 0.9) !important;
-
-  box-shadow:
-    0 16px 42px rgba(0, 0, 0, 0.25) !important;
-
-  backdrop-filter: blur(3px);
-}
-
-/*
- * A imagem é ampliada e deslocada para baixo.
- * O texto LILINHOS fica abaixo da zona visível da caixa.
- */
-.home-page .hero .hero-symbol-frame .hero-symbol {
-  position: absolute !important;
-  top: 49% !important;
-  left: 50% !important;
-
-  display: block !important;
-  width: 245px !important;
-  height: 245px !important;
-  max-width: none !important;
-  margin: 0 !important;
-
-  border: 0 !important;
-  border-radius: 0 !important;
-  background: transparent !important;
-  object-fit: cover !important;
-  object-position: center top !important;
-
-  box-shadow: none !important;
-  transform: translate(-50%, -50%) scale(1.18) !important;
-}
-
-/* Reposicionamento do conjunto completo */
-.home-page .hero .hero-copy.hero-brand {
-  top: 50% !important;
-  width: min(1050px, 94vw) !important;
-  padding-bottom: 42px !important;
-}
-
-/* A descrição passa a ser o título principal */
-.home-page .hero .hero-project-type {
-  max-width: 980px !important;
-  margin: 0 0 19px !important;
-
-  color: #ffffff !important;
-  font-size: clamp(38px, 5vw, 70px) !important;
-  font-weight: 900 !important;
-  line-height: 1.02 !important;
-  letter-spacing: -0.035em !important;
-  text-align: center !important;
-
-  text-shadow:
-    0 4px 18px rgba(0, 0, 0, 0.82),
-    0 1px 4px rgba(0, 0, 0, 0.95) !important;
-}
-
-/* Ajuste para ecrãs com pouca altura */
-@media (min-width: 851px) and (max-height: 850px) {
-  .home-page .hero .hero-symbol-frame {
-    width: 310px !important;
-    height: 150px !important;
-    margin-bottom: 17px !important;
-  }
-
-  .home-page .hero .hero-symbol-frame .hero-symbol {
-    width: 190px !important;
-    height: 190px !important;
-  }
-
-  .home-page .hero .hero-project-type {
-    max-width: 900px !important;
-    font-size: clamp(35px, 4.1vw, 58px) !important;
-  }
-}
-
-/* Tablet e telemóvel */
-@media (max-width: 850px) {
-  .home-page .hero .hero-symbol-frame {
-    width: min(310px, 82vw) !important;
-    height: 165px !important;
-    margin-bottom: 19px !important;
-    border-radius: 8px !important;
-  }
-
-  .home-page .hero .hero-symbol-frame .hero-symbol {
-    width: 200px !important;
-    height: 200px !important;
-  }
-
-  .home-page .hero .hero-project-type {
-    max-width: 600px !important;
-    font-size: clamp(32px, 9vw, 50px) !important;
-  }
-}
-
-@media (max-width: 480px) {
-  .home-page .hero .hero-symbol-frame {
-    width: min(270px, 82vw) !important;
-    height: 140px !important;
-    margin-bottom: 17px !important;
-  }
-
-  .home-page .hero .hero-symbol-frame .hero-symbol {
-    width: 170px !important;
-    height: 170px !important;
-  }
-
-  .home-page .hero .hero-project-type {
-    max-width: 350px !important;
-    font-size: clamp(30px, 9.5vw, 41px) !important;
-  }
-}
-/* =========================================================
-   IDENTIDADE INICIAL DOS LILINHOS
-   Símbolo exclusivo + descrição dentro do painel
-   ========================================================= */
-
-.home-page .hero .hero-name,
-.home-page .hero .hero-project-type,
-.home-page .hero .hero-symbol-frame {
-  display: none !important;
-}
-
-.home-page .hero .hero-copy.hero-brand {
-  position: absolute !important;
-  top: 49% !important;
-  right: auto !important;
-  bottom: auto !important;
-  left: 50% !important;
-  z-index: 2 !important;
-
-  display: flex !important;
-  flex-direction: column !important;
-  align-items: center !important;
-  justify-content: center !important;
-
-  width: min(940px, 94vw) !important;
-  max-width: none !important;
-  margin: 0 !important;
-  padding: 15px 24px 42px !important;
-
-  transform: translate(-50%, -50%) !important;
-
-  overflow: visible !important;
-  border: 0 !important;
-  border-radius: 0 !important;
-  background: transparent !important;
-  box-shadow: none !important;
-  text-align: center !important;
-}
-
-/* Painel inspirado na organização da Polyface */
-.home-
-/* =========================================================
-   HERO MAIS COMPACTO
-   A fotografia termina pouco depois do botão
-   ========================================================= */
-
-.home-page .hero {
-  height: 650px !important;
-  min-height: 0 !important;
-  max-height: none !important;
-  padding: 0 !important;
-}
-
-/* Sobe ligeiramente toda a composição */
-.home-page .hero .hero-copy.hero-brand {
-  top: 47% !important;
-  padding-bottom: 0 !important;
-}
-
-/* O rasgado ocupa os últimos 40 px */
-.home-page .hero::after {
-  height: 40px !important;
-}
-
-/* Ecrãs com menor altura */
-@media (min-width: 851px) and (max-height: 850px) {
-  .home-page .hero {
-    height: 610px !important;
-    min-height: 0 !important;
-  }
-
-  .home-page .hero .hero-copy.hero-brand {
-    top: 46% !important;
-  }
-}
-
-/* Tablet */
-@media (max-width: 850px) {
-  .home-page .hero {
-    height: 650px !important;
-    min-height: 0 !important;
-  }
-
-  .home-page .hero .hero-copy.hero-brand {
-    top: 47% !important;
-  }
-}
-
-/* Telemóvel */
-@media (max-width: 480px) {
-  .home-page .hero {
-    height: 610px !important;
-    min-height: 0 !important;
-  }
-
-  .home-page .hero .hero-copy.hero-brand {
-    top: 46% !important;
-  }
-}
-/* =========================================================
-   SÍMBOLO RETANGULAR NO HERO
-   ========================================================= */
-
-.home-page .hero .hero-identity {
-  display: flex !important;
-  flex-direction: column !important;
-  align-items: center !important;
-  justify-content: center !important;
-
-  width: min(520px, 86vw) !important;
-  min-height: 0 !important;
-  margin: 0 auto 18px !important;
-  padding: 18px 28px 20px !important;
-
-  overflow: hidden !important;
-  border: 1px solid rgba(255, 255, 255, 0.75) !important;
-  border-radius: 5px !important;
-  background: rgba(255, 255, 255, 0.92) !important;
-
-  box-shadow:
-    0 15px 40px rgba(0, 0, 0, 0.25) !important;
-}
-
-/* Anula todas as regras circulares anteriores */
-.home-page .hero .hero-identity .hero-symbol {
-  position: static !important;
-  display: block !important;
-
-  width: auto !important;
-  height: 145px !important;
-  max-width: 100% !important;
-  max-height: none !important;
-  margin: 0 auto 10px !important;
-  padding: 0 !important;
-
-  overflow: visible !important;
-  border: 0 !important;
-  border-radius: 0 !important;
-  outline: 0 !important;
-  background: transparent !important;
-
-  object-fit: contain !important;
-  object-position: center !important;
-
-  box-shadow: none !important;
-  clip-path: none !important;
-  transform: none !important;
-}
-
-/* Texto integrado no retângulo */
-.home-page .hero .hero-project-title {
-  display: block !important;
-  width: 100% !important;
-  max-width: 470px !important;
-  margin: 0 !important;
-
-  color: #174d36 !important;
-  font-size: clamp(22px, 2vw, 30px) !important;
-  font-weight: 900 !important;
-  line-height: 1.1 !important;
-  text-align: center !important;
-}
-
-/* Garante que o antigo título não aparece duplicado */
-.home-page .hero .hero-project-type,
-.home-page .hero .hero-name,
-.home-page .hero .hero-symbol-frame {
-  display: none !important;
-}
-
-@media (max-width: 850px) {
-  .home-page .hero .hero-identity {
-    width: min(460px, 88vw) !important;
-    padding: 16px 22px 18px !important;
-  }
-
-  .home-page .hero
-/* =========================================================
-   HERO FINAL: SÍMBOLO EM BRANCO E TEXTO SOBRE A FOTOGRAFIA
-   ========================================================= */
-
-/* Retângulo destinado exclusivamente ao símbolo */
-.home-page .hero .hero-identity {
-  display: flex !important;
-  align-items: center !important;
-  justify-content: center !important;
-
-  width: min(520px, 86vw) !important;
-  min-height: 0 !important;
-  margin: 0 auto 18px !important;
-  padding: 14px 18px !important;
-
-  overflow: hidden !important;
-  border: 0 !important;
-  border-radius: 4px !important;
-
-  /* Branco sólido igual ao fundo do PNG */
-  background: #ffffff !important;
-
-  box-shadow:
-    0 14px 38px rgba(0, 0, 0, 0.25) !important;
-
-  backdrop-filter: none !important;
-  -webkit-backdrop-filter: none !important;
-}
-
-/* PNG completo, sem círculo nem recorte */
-.home-page .hero .hero-identity .hero-symbol {
-  position: static !important;
-  display: block !important;
-
-  width: min(390px, 100%) !important;
-  height: auto !important;
-  max-width: 100% !important;
-  max-height: 210px !important;
-
-  margin: 0 auto !important;
-  padding: 0 !important;
-
-  border: 0 !important;
-  border-radius: 0 !important;
-  outline: 0 !important;
-  background: #ffffff !important;
-
-  object-fit: contain !important;
-  object-position: center !important;
-
-  box-shadow: none !important;
-  clip-path: none !important;
-  transform: none !important;
-}
-
-/* Texto fora do retângulo e diretamente sobre a fotografia */
-.home-page .hero .hero-project-title {
-  position: static !important;
-  display: block !important;
-
-  width: min(900px, 92vw) !important;
-  max-width: 900px !important;
-  margin: 0 auto 15px !important;
-  padding: 0 !important;
-
-  color: #ffffff !important;
-  font-family: Arial, Helvetica, sans-serif !important;
-  font-size: clamp(27px, 3.2vw, 44px) !important;
-  font-weight: 900 !important;
-  line-height: 1.08 !important;
-  letter-spacing: -0.025em !important;
-  text-align: center !important;
-
-  text-shadow:
-    0 3px 5px rgba(0, 0, 0, 0.9),
-    0 7px 20px rgba(0, 0, 0, 0.75) !important;
-}
-
-/* Impede o reaparecimento dos elementos anteriores */
-.home-page .hero .hero-name,
-.home-page .hero .hero-project-type,
-.home-page .hero .hero-symbol-frame {
-  display: none !important;
-}
-
-/* Aproxima valores e botão do novo título */
-.home-page .hero .hero-values {
-  margin-top: 0 !important;
-  margin-bottom: 19px !important;
-}
-
-/* Conjunto centrado e com altura ajustada */
-.home-page .hero .hero-copy.hero-brand {
   top: 48% !important;
+  right: auto !important;
+  bottom: auto !important;
+  left: 50% !important;
+  z-index: 2 !important;
+
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+
   width: min(1000px, 95vw) !important;
+  max-width: none !important;
+  margin: 0 !important;
   padding: 10px 20px 25px !important;
-}
 
-/* Ecrãs de computador com pouca altura */
-@media (min-width: 851px) and (max-height: 850px) {
-  .home-page .hero .hero-identity {
-    width: 430px !important;
-    margin-bottom: 14px !important;
-    padding: 10px 14px !important;
-  }
+  transform: translate(-50%, -50%) !important;
 
-  .home-page .hero .hero-identity .hero-symbol {
-    width: min(330px, 100%) !important;
-    max-height: 155px !important;
-  }
-
-  .home-page .hero .hero-project-title {
-    margin-bottom: 12px !important;
-    font-size: clamp(26px, 2.7vw, 37px) !important;
-  }
-
-  .home-page .hero .hero-copy.hero-brand {
-    top: 46% !important;
-  }
-}
-
-/* Tablet */
-@media (max-width: 850px) {
-  .home-page .hero .hero-identity {
-    width: min(450px, 88vw) !important;
-    margin-bottom: 15px !important;
-    padding: 12px 15px !important;
-  }
-
-  .home-page .hero .hero-identity .hero-symbol {
-    width: min(350px, 100%) !important;
-    max-height: 175px !important;
-  }
-
-  .home-page .hero .hero-project-title {
-    width: min(560px, 90vw) !important;
-    margin-bottom: 14px !important;
-    font-size: clamp(25px, 6vw, 36px) !important;
-  }
-
-  .home-page .hero .hero-copy.hero-brand {
-    top: 47% !important;
-  }
-}
-
-/* Telemóvel */
-@media (max-width: 480px) {
-  .home-page .hero .hero-identity {
-    width: min(330px, 88vw) !important;
-    margin-bottom: 13px !important;
-    padding: 10px 12px !important;
-  }
-
-  .home-page .hero .hero-identity .hero-symbol {
-    width: min(290px, 100%) !important;
-    max-height: 145px !important;
-  }
-
-  .home-page .hero .hero-project-title {
-    width: min(340px, 91vw) !important;
-    margin-bottom: 12px !important;
-    font-size: 25px !important;
-  }
-}
-/* =========================================================
-   CORREÇÃO DO PAINEL DO LOGÓTIPO E BOTÃO DUPLICADO
-   ========================================================= */
-
-/* Esconde qualquer botão antigo que tenha ficado solto na hero */
-.home-page .hero > a.button {
-  display: none !important;
+  overflow: visible !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  text-align: center !important;
 }
 
 /*
- * A caixa fica com branco sólido.
- * Sem transparência, blur, contorno ou diferença de tonalidade.
+ * A caixa exterior adapta-se exatamente ao PNG.
+ * Não existe painel transparente maior por trás.
  */
-.home-page .hero .hero-identity {
-  display: flex !important;
-  align-items: center !important;
-  justify-content: center !important;
+body.home-page .hero .hero-identity {
+  display: block !important;
+  flex: none !important;
 
   width: min(520px, 86vw) !important;
   height: auto !important;
   min-height: 0 !important;
+  max-height: none !important;
+
   margin: 0 auto 18px !important;
   padding: 0 !important;
 
@@ -3019,153 +2214,30 @@ footer{background:#333;color:#fff;border-top:10px solid var(--green)}
   opacity: 1 !important;
 
   box-shadow:
-    0 10px 28px rgba(0, 0, 0, 0.2) !important;
+    0 10px 28px rgba(0, 0, 0, 0.24) !important;
 
   backdrop-filter: none !important;
   -webkit-backdrop-filter: none !important;
 }
 
-/* O PNG ocupa o retângulo branco sem margem de outra tonalidade */
-.home-page .hero .hero-identity .hero-symbol {
+/* PNG completo, retangular e sem recorte circular */
+body.home-page .hero .hero-identity .hero-symbol {
   position: static !important;
+  inset: auto !important;
+
   display: block !important;
 
   width: 100% !important;
   height: auto !important;
-  max-width: none !important;
-  max-height: 220px !important;
-  margin: 0 !important;
-  padding: 0 !important;
-
-  border: 0 !important;
-  border-radius: 0 !important;
-  outline: 0 !important;
-
-  background: #ffffff !important;
-  opacity: 1 !important;
-
-  object-fit: contain !important;
-  object-position: center !important;
-
-  box-shadow: none !important;
-  clip-path: none !important;
-  filter: none !important;
-  transform: none !important;
-}
-
-/* Título fora da caixa, obrigatoriamente branco */
-.home-page .hero .hero-copy.hero-brand
-.hero-project-title {
-  display: block !important;
-
-  width: min(900px, 92vw) !important;
-  max-width: 900px !important;
-  margin: 0 auto 15px !important;
-  padding: 0 !important;
-
-  color: #ffffff !important;
-  background: transparent !important;
-
-  font-family: Arial, Helvetica, sans-serif !important;
-  font-size: clamp(27px, 3.2vw, 44px) !important;
-  font-weight: 900 !important;
-  line-height: 1.08 !important;
-  letter-spacing: -0.025em !important;
-  text-align: center !important;
-
-  text-shadow:
-    0 3px 5px rgba(0, 0, 0, 0.95),
-    0 7px 20px rgba(0, 0, 0, 0.8) !important;
-}
-
-/* Mantém apenas o botão correto dentro da composição */
-.home-page .hero .hero-copy.hero-brand > a.button {
-  position: static !important;
-  display: inline-flex !important;
-  align-items: center !important;
-  justify-content: center !important;
-
-  width: auto !important;
   min-width: 0 !important;
-  min-height: 52px !important;
-  margin: 0 auto !important;
-  padding: 14px 27px !important;
-
-  border: 0 !important;
-  border-radius: 5px !important;
-  background: #ed4d5a !important;
-  color: #ffffff !important;
-
-  font-size: 16px !important;
-  font-weight: 900 !important;
-  text-decoration: none !important;
-
-  box-shadow:
-    0 8px 25px rgba(0, 0, 0, 0.32) !important;
-}
-
-@media (max-width: 850px) {
-  .home-page .hero .hero-identity {
-    width: min(450px, 88vw) !important;
-  }
-
-  .home-page .hero .hero-identity .hero-symbol {
-    max-height: 180px !important;
-  }
-}
-
-@media (max-width: 480px) {
-  .home-page .hero .hero-identity {
-    width: min(330px, 88vw) !important;
-  }
-
-  .home-page .hero .hero-identity .hero-symbol {
-    max-height: 145px !important;
-  }
-}
-/* =========================================================
-   CORREÇÃO DEFINITIVA DO LOGÓTIPO E TÍTULO DO HERO
-   ========================================================= */
-
-/* O contentor adapta-se exatamente ao tamanho do PNG */
-body.home-page .hero .hero-copy.hero-brand .hero-identity {
-  display: block !important;
-  width: fit-content !important;
-  max-width: min(520px, 86vw) !important;
-  height: auto !important;
   min-height: 0 !important;
-
-  margin: 0 auto 18px !important;
-  padding: 0 !important;
-
-  overflow: hidden !important;
-  border: 0 !important;
-  border-radius: 4px !important;
-  outline: 0 !important;
-
-  background: #ffffff !important;
-  opacity: 1 !important;
-
-  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.22) !important;
-
-  backdrop-filter: none !important;
-  -webkit-backdrop-filter: none !important;
-}
-
-/* O próprio PNG define o tamanho do retângulo */
-body.home-page .hero .hero-copy.hero-brand
-.hero-identity .hero-symbol {
-  position: static !important;
-  display: block !important;
-
-  width: min(520px, 86vw) !important;
-  height: auto !important;
   max-width: 100% !important;
   max-height: none !important;
 
   margin: 0 !important;
   padding: 0 !important;
 
+  overflow: visible !important;
   border: 0 !important;
   border-radius: 0 !important;
   outline: 0 !important;
@@ -3182,7 +2254,7 @@ body.home-page .hero .hero-copy.hero-brand
   transform: none !important;
 }
 
-/* Texto obrigatoriamente branco sobre a fotografia */
+/* Título fora da caixa, em branco */
 body.home-page .hero .hero-copy.hero-brand
 > .hero-project-title {
   position: static !important;
@@ -3207,21 +2279,147 @@ body.home-page .hero .hero-copy.hero-brand
   text-align: center !important;
 
   text-shadow:
-    0 3px 5px rgba(0, 0, 0, 0.95),
-    0 7px 20px rgba(0, 0, 0, 0.85) !important;
+    0 3px 5px rgba(0, 0, 0, 0.98),
+    0 7px 20px rgba(0, 0, 0, 0.88) !important;
 }
 
-/* Mantém escondidos os elementos antigos */
+/* Valores */
+body.home-page .hero .hero-values {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  flex-wrap: wrap !important;
+
+  width: 100% !important;
+  max-width: 820px !important;
+
+  margin: 0 auto 20px !important;
+  padding: 0 !important;
+
+  color: #ffffff !important;
+
+  font-size: clamp(11px, 1.2vw, 15px) !important;
+  font-weight: 900 !important;
+  line-height: 1.5 !important;
+  letter-spacing: 0.20em !important;
+  text-align: center !important;
+  text-transform: uppercase !important;
+
+  text-shadow:
+    0 2px 9px rgba(0, 0, 0, 0.95) !important;
+}
+
+body.home-page .hero .hero-values span {
+  padding: 0 10px !important;
+  color: #8bd376 !important;
+}
+
+/* Único botão visível */
+body.home-page .hero > a.button {
+  display: none !important;
+}
+
+body.home-page .hero .hero-copy.hero-brand
+> a.button {
+  position: static !important;
+
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+
+  width: auto !important;
+  min-width: 0 !important;
+  min-height: 52px !important;
+
+  margin: 0 auto !important;
+  padding: 14px 27px !important;
+
+  border: 0 !important;
+  border-radius: 5px !important;
+
+  background: #ed4d5a !important;
+  color: #ffffff !important;
+
+  font-size: 16px !important;
+  font-weight: 900 !important;
+  text-decoration: none !important;
+
+  box-shadow:
+    0 8px 25px rgba(0, 0, 0, 0.32) !important;
+}
+
+body.home-page .hero .hero-copy.hero-brand
+> a.button:hover {
+  background: #d9404e !important;
+  transform: translateY(-2px) !important;
+}
+
+/* Elementos antigos */
 body.home-page .hero .hero-name,
 body.home-page .hero .hero-project-type,
 body.home-page .hero .hero-symbol-frame {
   display: none !important;
 }
 
+/* Efeito rasgado */
+body.home-page .hero::after {
+  content: "";
+  position: absolute;
+  right: -1%;
+  bottom: -1px;
+  left: -1%;
+  z-index: 5;
+
+  display: block;
+  height: 38px;
+
+  background: #ffffff;
+
+  clip-path: polygon(
+    0 64%,
+    4% 55%,
+    8% 67%,
+    13% 52%,
+    18% 63%,
+    23% 48%,
+    28% 62%,
+    33% 54%,
+    38% 68%,
+    43% 50%,
+    48% 60%,
+    53% 46%,
+    58% 64%,
+    63% 52%,
+    68% 68%,
+    73% 49%,
+    78% 61%,
+    83% 46%,
+    88% 64%,
+    93% 51%,
+    97% 66%,
+    100% 56%,
+    100% 100%,
+    0 100%
+  );
+
+  pointer-events: none;
+}
+
+/* Tablet */
 @media (max-width: 850px) {
-  body.home-page .hero .hero-copy.hero-brand
-  .hero-identity .hero-symbol {
+  body.home-page .hero {
+    height: 650px !important;
+  }
+
+  body.home-page .hero .hero-copy.hero-brand {
+    top: 47% !important;
+    width: 95vw !important;
+    padding-inline: 14px !important;
+  }
+
+  body.home-page .hero .hero-identity {
     width: min(450px, 88vw) !important;
+    margin-bottom: 15px !important;
   }
 
   body.home-page .hero .hero-copy.hero-brand
@@ -3229,17 +2427,51 @@ body.home-page .hero .hero-symbol-frame {
     width: min(560px, 91vw) !important;
     font-size: clamp(25px, 6vw, 36px) !important;
   }
+
+  body.home-page .hero .hero-values {
+    max-width: 540px !important;
+    font-size: 10px !important;
+    line-height: 1.8 !important;
+    letter-spacing: 0.10em !important;
+  }
+
+  body.home-page .hero .hero-values span {
+    padding: 0 4px !important;
+  }
 }
 
+/* Telemóvel */
 @media (max-width: 480px) {
-  body.home-page .hero .hero-copy.hero-brand
-  .hero-identity .hero-symbol {
+  body.home-page .hero {
+    height: 610px !important;
+  }
+
+  body.home-page .hero .hero-copy.hero-brand {
+    top: 46% !important;
+  }
+
+  body.home-page .hero .hero-identity {
     width: min(330px, 88vw) !important;
+    margin-bottom: 13px !important;
   }
 
   body.home-page .hero .hero-copy.hero-brand
   > .hero-project-title {
     width: min(340px, 91vw) !important;
+    margin-bottom: 12px !important;
     font-size: 25px !important;
+  }
+
+  body.home-page .hero .hero-values {
+    max-width: 340px !important;
+    font-size: 9px !important;
+    letter-spacing: 0.07em !important;
+  }
+
+  body.home-page .hero .hero-copy.hero-brand
+  > a.button {
+    min-height: 48px !important;
+    padding: 12px 20px !important;
+    font-size: 15px !important;
   }
 }
