@@ -796,7 +796,78 @@
       </div>
     </form>
   </dialog>
+<dialog id="product-dialog">
+  <form id="product-form">
 
+    <h2>Editar produto</h2>
+
+    <input
+      type="hidden"
+      name="id"
+    >
+
+    <label>
+      Nome
+      <input
+        name="name"
+        required
+      >
+    </label>
+
+    <label>
+      Descrição
+      <textarea
+        name="description"
+        rows="3"
+      ></textarea>
+    </label>
+
+    <label>
+      Unidades por embalagem
+      <input
+        name="units_per_pack"
+        type="number"
+        min="1"
+        required
+      >
+    </label>
+
+    <label>
+      Preço (€)
+      <input
+        name="price"
+        required
+      >
+    </label>
+
+    <label>
+      Estado
+      <select name="active">
+        <option value="1">
+          Ativo
+        </option>
+        <option value="0">
+          Inativo
+        </option>
+      </select>
+    </label>
+
+    <div class="dialog-actions">
+      <button
+        type="button"
+        class="btn secondary"
+        data-close
+      >
+        Cancelar
+      </button>
+
+      <button class="btn">
+        Guardar
+      </button>
+    </div>
+
+  </form>
+</dialog>
   <script src="/admin.js?v=37"></script>
 </body>
 </html>
