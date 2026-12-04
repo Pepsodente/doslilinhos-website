@@ -30,6 +30,7 @@ let view = 'orders';
 let summary = 'all';
 let auditEvents = [];
 let fiscalDocs = [];
+let productsData = [];
 const busy = new Set();
 
 const PORTAL_AT_URL =
