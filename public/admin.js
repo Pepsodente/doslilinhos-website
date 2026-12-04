@@ -870,12 +870,21 @@ function renderCommercial() {
         </td>
 
         <td>
-          ${
-            product.active
-              ? badge('active')
-              : badge('cancelled')
-          }
-        </td>
+  ${
+    product.active
+      ? badge('active')
+      : badge('cancelled')
+  }
+</td>
+
+<td>
+  <button
+    class="btn"
+    data-product-edit="${product.id}"
+  >
+    Editar
+  </button>
+</td>
       </tr>
     `).join('');
 
@@ -1226,6 +1235,58 @@ $('#state-filter').onchange = render;
 
 document.addEventListener(
   'click',
+  const editProductButton =
+  event.target.closest(
+    '[data-product-edit]'
+  );
+
+if (editProductButton) {
+
+  const id =
+    Number(
+      editProductButton.dataset
+        .productEdit
+    );
+
+  const product =
+    productsData.find(
+      x => Number(x.id) === id
+    );
+
+  if (!product) {
+    return;
+  }
+
+  const form =
+    $('#product-form');
+
+  form.id.value =
+    product.id;
+
+  form.name.value =
+    product.name;
+
+  form.description.value =
+    product.description || '';
+
+  form.units_per_pack.value =
+    product.units_per_pack;
+
+  form.price.value =
+    (
+      Number(
+        product.price_cents
+      ) / 100
+    ).toFixed(2);
+
+  form.active.value =
+    product.active ? '1' : '0';
+
+  $('#product-dialog')
+    .showModal();
+
+  return;
+}
   async event => {
     const atButton =
       event.target.closest(
@@ -1643,3 +1704,79 @@ document
 if (token) {
   load();
 }
+$('#product-form').onsubmit =
+  async event => {
+
+    event.preventDefault();
+
+    const dataForm =
+      new FormData(
+        event.currentTarget
+      );
+
+    try {
+
+      await api(
+        '/api/admin/products',
+        {
+          method: 'PATCH',
+
+          body: JSON.stringify({
+            id: Number(
+              dataForm.get('id')
+            ),
+
+            name:
+              dataForm.get('name'),
+
+            description:
+              dataForm.get(
+                'description'
+              ),
+
+            units_per_pack:
+              Number(
+                dataForm.get(
+                  'units_per_pack'
+                )
+              ),
+
+            price_cents:
+              Math.round(
+                Number(
+                  String(
+                    dataForm.get(
+                      'price'
+                    )
+                  ).replace(
+                    ',',
+                    '.'
+                  )
+                ) * 100
+              ),
+
+            active:
+              dataForm.get(
+                'active'
+              ) === '1'
+          })
+        }
+      );
+
+      $('#product-dialog')
+        .close();
+
+      msg(
+        'Produto atualizado.'
+      );
+
+      await load();
+
+    } catch(error) {
+
+      msg(
+        error.message
+      );
+
+    }
+};
