@@ -3093,6 +3093,29 @@ if (
     success: true
   });
 }
+                         if (
+  p === '/api/admin/subscription-plans' &&
+  m === 'GET'
+) {
+  if (!adminOK(r, e)) {
+    return out(
+      { error: 'Não autorizado.' },
+      401
+    );
+  }
+
+  const plans =
+    await e.DB.prepare(`
+      SELECT *
+      FROM subscription_plans
+      ORDER BY duration_weeks
+    `).all();
+
+  return out({
+    success: true,
+    plans: plans.results || []
+  });
+}
                           if(p==='/api/admin/audit'&&m==='GET'){if(!adminOK(r,e))return out({error:'Não autorizado.'},401);const entity=u.searchParams.get('entity')||'',result=u.searchParams.get('result')||'',where=[],bind=[];if(entity){where.push('entity_type=?');bind.push(entity)}if(result){where.push('result=?');bind.push(result)}const q=await e.DB.prepare(`SELECT * FROM audit_log ${where.length?'WHERE '+where.join(' AND '):''} ORDER BY created_at DESC LIMIT 500`).bind(...bind).all();return out({events:q.results})}
 
 if (
