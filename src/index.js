@@ -3024,7 +3024,7 @@ if (
     products: products.results || []
   });
 }
-                          if (
+if (
   p === '/api/admin/products' &&
   m === 'GET'
 ) {
@@ -3037,14 +3037,60 @@ if (
 
   const products =
     await e.DB.prepare(`
-      SELECT *
+      SELECT
+        id,
+        code,
+        name,
+        description,
+        units_per_pack,
+        price_cents,
+        active,
+        created_at
       FROM products
       ORDER BY name
     `).all();
 
   return out({
     success: true,
-    products: products.results || []
+    products:
+      products.results || []
+  });
+}
+                          if (
+  p === '/api/admin/products' &&
+  m === 'PATCH'
+) {
+  if (!adminOK(r, e)) {
+    return out(
+      { error: 'Não autorizado.' },
+      401
+    );
+  }
+
+  const body = await r.json();
+
+  await e.DB.prepare(`
+    UPDATE products
+    SET
+      name = ?,
+      description = ?,
+      units_per_pack = ?,
+      price_cents = ?,
+      active = ?
+    WHERE id = ?
+  `)
+    .bind(
+      body.name,
+      body.description,
+      body.units_per_pack,
+      body.price_cents,
+      body.active ? 1 : 0,
+      body.id
+    )
+    .run();
+
+  return out({
+    success: true
   });
 }
                           if(p==='/api/admin/audit'&&m==='GET'){if(!adminOK(r,e))return out({error:'Não autorizado.'},401);const entity=u.searchParams.get('entity')||'',result=u.searchParams.get('result')||'',where=[],bind=[];if(entity){where.push('entity_type=?');bind.push(entity)}if(result){where.push('result=?');bind.push(result)}const q=await e.DB.prepare(`SELECT * FROM audit_log ${where.length?'WHERE '+where.join(' AND '):''} ORDER BY created_at DESC LIMIT 500`).bind(...bind).all();return out({events:q.results})}
