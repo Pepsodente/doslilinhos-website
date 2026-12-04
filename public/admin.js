@@ -836,6 +836,54 @@ function renderAudit(query) {
   );
 }
 
+function renderCommercial() {
+  $('#thead').innerHTML = `
+    <tr>
+      <th>Código</th>
+      <th>Produto</th>
+      <th>Descrição</th>
+      <th>Unidades</th>
+      <th>Preço</th>
+      <th>Estado</th>
+    </tr>
+  `;
+
+  $('#tbody').innerHTML =
+    productsData.map(product => `
+      <tr>
+        <td>${esc(product.code)}</td>
+
+        <td>
+          <strong>${esc(product.name)}</strong>
+        </td>
+
+        <td>
+          ${esc(product.description || '')}
+        </td>
+
+        <td>
+          ${product.units_per_pack}
+        </td>
+
+        <td>
+          ${money(product.price_cents)}
+        </td>
+
+        <td>
+          ${
+            product.active
+              ? badge('active')
+              : badge('cancelled')
+          }
+        </td>
+      </tr>
+    `).join('');
+
+  $('#empty').classList.toggle(
+    'hidden',
+    productsData.length > 0
+  );
+}
 function renderFiscalDocuments(query) {
   const rows =
     fiscalDocs.filter(documentItem => {
@@ -934,7 +982,10 @@ function render() {
 
   const stateFilter =
     $('#state-filter')?.value || 'all';
-
+if (view === 'commercial') {
+  renderCommercial();
+  return;
+}
   if (view === 'orders') {
     renderOrders(
       query,
@@ -967,7 +1018,13 @@ async function load() {
     data = await api(
       '/api/admin/workflow'
     );
+const productsResponse =
+  await api(
+    '/api/admin/products'
+  );
 
+productsData =
+  productsResponse.products || [];
     adminOrderReferences.clear();
 
     for (
