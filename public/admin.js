@@ -1288,13 +1288,68 @@ document.addEventListener(
       return;
     }
 
-if (editProductButton) {
+    const atButton =
+      event.target.closest(
+        '.copy-at-reference'
+      );
 
-  const id =
-    Number(
-      editProductButton.dataset
-        .productEdit
-    );
+    if (atButton) {
+
+      const orderId =
+        Number(
+          atButton.dataset.orderId
+        );
+
+      const reference =
+        adminOrderReferences.get(
+          orderId
+        );
+
+      if (!reference) {
+        msg(
+          'A referência AT desta encomenda não está disponível.'
+        );
+        return;
+      }
+
+      const copied =
+        await copyText(reference);
+
+      if (!copied) {
+        msg(
+          'Não foi possível copiar a referência.'
+        );
+        return;
+      }
+
+      const original =
+        atButton.textContent;
+
+      atButton.textContent =
+        'Referência copiada ✓';
+
+      atButton.classList.add(
+        'copied'
+      );
+
+      msg(
+        `Referência copiada: ${reference}`
+      );
+
+      window.setTimeout(
+        () => {
+          atButton.textContent =
+            original;
+
+          atButton.classList.remove(
+            'copied'
+          );
+        },
+        2200
+      );
+
+      return;
+    }
 
   const product =
     productsData.find(
