@@ -5557,7 +5557,23 @@ if (
       result.results || []
   });
 }
+if (
+  p === '/api/debug/subscriptions' &&
+  m === 'GET'
+) {
+  const result =
+    await e.DB.prepare(`
+      SELECT *
+      FROM subscriptions
+      LIMIT 20
+    `).all();
 
+  return out({
+    success: true,
+    subscriptions:
+      result.results || []
+  });
+}
 /* =========================================================
    FIM DAS ROTAS
    ========================================================= */
@@ -5588,20 +5604,3 @@ export default {
     }
   }
 };     
-if (
-  p === '/api/debug/subscriptions' &&
-  m === 'GET'
-) {
-  const result =
-    await e.DB.prepare(`
-      SELECT *
-      FROM subscriptions
-      LIMIT 20
-    `).all();
-
-  return out({
-    success: true,
-    subscriptions:
-      result.results || []
-  });
-}
