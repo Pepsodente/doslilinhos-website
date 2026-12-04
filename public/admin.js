@@ -1235,10 +1235,58 @@ $('#state-filter').onchange = render;
 
 document.addEventListener(
   'click',
-  const editProductButton =
-  event.target.closest(
-    '[data-product-edit]'
-  );
+  async event => {
+
+    const editProductButton =
+      event.target.closest(
+        '[data-product-edit]'
+      );
+
+    if (editProductButton) {
+
+      const id =
+        Number(
+          editProductButton.dataset
+            .productEdit
+        );
+
+      const product =
+        productsData.find(
+          x => Number(x.id) === id
+        );
+
+      if (!product) {
+        return;
+      }
+
+      const form =
+        $('#product-form');
+
+      form.id.value =
+        product.id;
+
+      form.name.value =
+        product.name;
+
+      form.description.value =
+        product.description || '';
+
+      form.units_per_pack.value =
+        product.units_per_pack;
+
+      form.price.value =
+        (
+          Number(product.price_cents) / 100
+        ).toFixed(2);
+
+      form.active.value =
+        product.active ? '1' : '0';
+
+      $('#product-dialog')
+        .showModal();
+
+      return;
+    }
 
 if (editProductButton) {
 
