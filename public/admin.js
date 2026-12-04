@@ -1246,8 +1246,7 @@ document.addEventListener(
 
       const id =
         Number(
-          editProductButton.dataset
-            .productEdit
+          editProductButton.dataset.productEdit
         );
 
       const product =
@@ -1351,111 +1350,13 @@ document.addEventListener(
       return;
     }
 
-  const product =
-    productsData.find(
-      x => Number(x.id) === id
-    );
-
-  if (!product) {
-    return;
-  }
-
-  const form =
-    $('#product-form');
-
-  form.id.value =
-    product.id;
-
-  form.name.value =
-    product.name;
-
-  form.description.value =
-    product.description || '';
-
-  form.units_per_pack.value =
-    product.units_per_pack;
-
-  form.price.value =
-    (
-      Number(
-        product.price_cents
-      ) / 100
-    ).toFixed(2);
-
-  form.active.value =
-    product.active ? '1' : '0';
-
-  $('#product-dialog')
-    .showModal();
-
-  return;
-}
-  async event => {
-    const atButton =
-      event.target.closest(
-        '.copy-at-reference'
-      );
-
-    if (atButton) {
-      const orderId = Number(
-        atButton.dataset.orderId
-      );
-
-      const reference =
-        adminOrderReferences.get(
-          orderId
-        );
-
-      if (!reference) {
-        msg(
-          'A referência AT desta encomenda não está disponível.'
-        );
-
-        return;
-      }
-
-      const copied =
-        await copyText(reference);
-
-      if (!copied) {
-        msg(
-          'Não foi possível copiar a referência.'
-        );
-
-        return;
-      }
-
-      const original =
-        atButton.textContent;
-
-      atButton.textContent =
-        'Referência copiada ✓';
-
-      atButton.classList.add('copied');
-
-      msg(
-        `Referência copiada: ${reference}`
-      );
-
-      window.setTimeout(
-        () => {
-          atButton.textContent =
-            original;
-
-          atButton.classList.remove(
-            'copied'
-          );
-        },
-        2200
-      );
-
-      return;
-    }
-
     const paymentButton =
-      event.target.closest('[data-copy]');
+      event.target.closest(
+        '[data-copy]'
+      );
 
     if (paymentButton) {
+
       const copied =
         await copyText(
           paymentButton.dataset.copy
@@ -1470,118 +1371,8 @@ document.addEventListener(
       return;
     }
 
-    const fiscalButton =
-      event.target.closest('[data-fiscal]');
-
-    if (fiscalButton) {
-      const form = $('#fiscal-form');
-
-      form.reset();
-      form.id.value =
-        fiscalButton.dataset.id;
-
-      form.kind.value =
-        fiscalButton.dataset.fiscal;
-
-      $('#fiscal-title').textContent =
-        fiscalButton.dataset.fiscal ===
-        'invoice'
-          ? 'Registar fatura emitida na ATGo'
-          : 'Registar nota de crédito';
-
-      $('#fiscal-type-label')
-        .classList.toggle(
-          'hidden',
-          fiscalButton.dataset.fiscal !==
-            'invoice'
-        );
-
-      $('#fiscal-dialog').showModal();
-
-      return;
-    }
-
-    const incidentButton =
-      event.target.closest(
-        '[data-incident]'
-      );
-
-    if (incidentButton) {
-      const form = $('#incident-form');
-
-      form.reset();
-      form.id.value =
-        incidentButton.dataset.incident;
-
-      $('#incident-dialog').showModal();
-
-      return;
-    }
-
-    const actionButton =
-      event.target.closest('[data-act]');
-
-    if (!actionButton) {
-      return;
-    }
-
-    const {
-      kind,
-      id,
-      act
-    } = actionButton.dataset;
-
-    if (act === 'approve') {
-      const form = $('#approve-form');
-
-      form.kind.value = kind;
-      form.id.value = id;
-
-      $('#approve-title').textContent =
-        kind === 'order'
-          ? 'Aprovar encomenda e pedir pagamento'
-          : 'Aprovar subscrição';
-
-      $('#hours-label')
-        .classList.toggle(
-          'hidden',
-          kind !== 'order'
-        );
-
-      $('#approve-dialog').showModal();
-
-      return;
-    }
-
-    if (act === 'reject') {
-      const note =
-        prompt(
-          'Motivo a enviar ao cliente:'
-        ) ||
-        'Indisponibilidade temporária.';
-
-      await transition(
-        kind,
-        id,
-        act,
-        {
-          note
-        }
-      );
-
-      return;
-    }
-
-    actionButton.disabled = true;
-
-    await transition(
-      kind,
-      id,
-      act
-    );
   }
 );
-
 $('#fiscal-form').onsubmit =
   async event => {
     event.preventDefault();
