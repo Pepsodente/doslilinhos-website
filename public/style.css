@@ -2641,3 +2641,37 @@ body.home-page .hero .hero-copy.hero-brand
     font-size: 23px !important;
   }
 }
+/* =========================================================
+   ADMIN: CONFIGURAÇÃO COMERCIAL
+   ========================================================= */
+
+.commercial-section-row td {
+  padding-top: 18px;
+  padding-bottom: 12px;
+  background: #eef4ec;
+  color: #24482c;
+  border-top: 2px solid #d7e5d3;
+  border-bottom: 1px solid #d7e5d3;
+}
+
+.commercial-section-row strong {
+  display: inline-block;
+  margin-right: 10px;
+  font-size: 16px;
+}
+
+.commercial-section-row .muted {
+  display: inline-block;
+}
+
+td .muted {
+  margin-top: 4px;
+  color: #6b746d;
+  font-size: 12px;
+  line-height: 1.35;
+}
+
+button:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
