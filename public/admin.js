@@ -31,6 +31,7 @@ let summary = 'all';
 let auditEvents = [];
 let fiscalDocs = [];
 let productsData = [];
+let subscriptionPlansData = [];
 const busy = new Set();
 
 const PORTAL_AT_URL =
@@ -837,32 +838,61 @@ function renderAudit(query) {
 }
 
 function renderCommercial() {
+  const baseProduct =
+    productsData.find(
+      product =>
+        Number(product.active) === 1
+    ) ||
+    productsData[0] ||
+    null;
+
+  const basePriceCents =
+    Number(
+      baseProduct?.price_cents || 0
+    );
+
   $('#thead').innerHTML = `
     <tr>
-      <th>Código</th>
-      <th>Produto</th>
-      <th>Descrição</th>
-      <th>Unidades</th>
-      <th>Preço</th>
-      <th>Estado</th>
+      <th>Tipo</th>
+      <th>Nome</th>
+      <th>Configuração</th>
+      <th>Desconto</th>
+      <th>Preço por entrega</th>
+      <th>Total</th>
+      <th>Ações</th>
     </tr>
   `;
 
-  $('#tbody').innerHTML =
+  const productRows =
     productsData.map(product => `
       <tr>
-        <td>${esc(product.code)}</td>
-
         <td>
-          <strong>${esc(product.name)}</strong>
+          <span class="badge active">
+            Produto
+          </span>
         </td>
 
         <td>
-          ${esc(product.description || '')}
+          <strong>
+            ${esc(product.name)}
+          </strong>
+
+          <div class="muted">
+            ${esc(product.code)}
+          </div>
         </td>
 
         <td>
-          ${product.units_per_pack}
+          ${Number(product.units_per_pack)}
+          unidades
+
+          <div class="muted">
+            ${esc(product.description || '')}
+          </div>
+        </td>
+
+        <td>
+          Base
         </td>
 
         <td>
@@ -870,27 +900,152 @@ function renderCommercial() {
         </td>
 
         <td>
-  ${
-    product.active
-      ? badge('active')
-      : badge('cancelled')
-  }
-</td>
+          ${money(product.price_cents)}
+        </td>
 
-<td>
-  <button
-    class="btn"
-    data-product-edit="${product.id}"
-  >
-    Editar
-  </button>
-</td>
+        <td>
+          <button
+            type="button"
+            class="btn"
+            data-product-edit="${product.id}"
+          >
+            Editar produto
+          </button>
+        </td>
       </tr>
     `).join('');
 
+  const planRows =
+    subscriptionPlansData.map(plan => {
+      const durationWeeks =
+        Number(plan.duration_weeks || 0);
+
+      const discountPercent =
+        Number(plan.discount_percent || 0);
+
+      const deliveries =
+        durationWeeks > 0
+          ? durationWeeks
+          : 1;
+
+      const discountedPriceCents =
+        Math.round(
+          basePriceCents *
+          (
+            1 -
+            discountPercent / 100
+          )
+        );
+
+      const totalCents =
+        discountedPriceCents *
+        deliveries;
+
+      const statusLabel =
+        Number(plan.active) === 1
+          ? 'Ativo'
+          : 'Inativo';
+
+      return `
+        <tr>
+          <td>
+            <span
+              class="badge ${
+                Number(plan.active) === 1
+                  ? 'active'
+                  : 'cancelled'
+              }"
+            >
+              Plano
+            </span>
+          </td>
+
+          <td>
+            <strong>
+              ${esc(plan.name)}
+            </strong>
+
+            <div class="muted">
+              ${esc(plan.code)}
+            </div>
+          </td>
+
+          <td>
+            ${
+              durationWeeks > 0
+                ? `${durationWeeks} entregas semanais`
+                : 'Compra pontual'
+            }
+
+            <div class="muted">
+              ${statusLabel}
+            </div>
+          </td>
+
+          <td>
+            ${discountPercent}%
+          </td>
+
+          <td>
+            ${money(discountedPriceCents)}
+          </td>
+
+          <td>
+            ${money(totalCents)}
+          </td>
+
+          <td>
+            <button
+              type="button"
+              class="btn secondary"
+              disabled
+              title="A edição será ativada no próximo passo."
+            >
+              Editar plano
+            </button>
+          </td>
+        </tr>
+      `;
+    }).join('');
+
+  $('#tbody').innerHTML = `
+    <tr class="commercial-section-row">
+      <td colspan="7">
+        <strong>
+          Produtos
+        </strong>
+
+        <span class="muted">
+          Preços-base e embalagens
+        </span>
+      </td>
+    </tr>
+
+    ${productRows}
+
+    <tr class="commercial-section-row">
+      <td colspan="7">
+        <strong>
+          Planos de subscrição
+        </strong>
+
+        <span class="muted">
+          Valores calculados automaticamente
+          a partir do preço-base
+        </span>
+      </td>
+    </tr>
+
+    ${planRows}
+  `;
+
+  const hasCommercialData =
+    productsData.length > 0 ||
+    subscriptionPlansData.length > 0;
+
   $('#empty').classList.toggle(
     'hidden',
-    productsData.length > 0
+    hasCommercialData
   );
 }
 function renderFiscalDocuments(query) {
@@ -1034,6 +1189,13 @@ const productsResponse =
 
 productsData =
   productsResponse.products || [];
+    const plansResponse =
+  await api(
+    '/api/admin/subscription-plans'
+  );
+
+subscriptionPlansData =
+  plansResponse.plans || [];
     adminOrderReferences.clear();
 
     for (
