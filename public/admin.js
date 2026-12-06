@@ -1598,79 +1598,112 @@ document
 if (token) {
   load();
 }
-$('#product-form').onsubmit =
-  async event => {
+const productForm =
+  $('#product-form');
 
-    event.preventDefault();
+if (productForm) {
+  productForm.onsubmit =
+    async event => {
+      event.preventDefault();
 
-    const dataForm =
-      new FormData(
-        event.currentTarget
-      );
+      const form =
+        event.currentTarget;
 
-    try {
+      const priceText =
+        String(
+          form.elements.price.value || ''
+        )
+          .trim()
+          .replace(',', '.');
 
-      await api(
-        '/api/admin/products',
-        {
-          method: 'PATCH',
+      const priceCents =
+        Math.round(
+          Number(priceText) * 100
+        );
 
-          body: JSON.stringify({
-            id: Number(
-              dataForm.get('id')
-            ),
+      const unitsPerPack =
+        Number(
+          form.elements.units_per_pack.value
+        );
 
-            name:
-              dataForm.get('name'),
+      if (
+        !Number.isInteger(unitsPerPack) ||
+        unitsPerPack < 1
+      ) {
+        msg(
+          'Indica um número válido de unidades.'
+        );
+        return;
+      }
 
-            description:
-              dataForm.get(
-                'description'
+      if (
+        !Number.isFinite(priceCents) ||
+        priceCents < 1
+      ) {
+        msg(
+          'Indica um preço válido.'
+        );
+        return;
+      }
+
+      const submitButton =
+        form.querySelector(
+          'button[type="submit"], button:not([type])'
+        );
+
+      if (submitButton) {
+        submitButton.disabled = true;
+        submitButton.textContent =
+          'A guardar...';
+      }
+
+      try {
+        await api(
+          '/api/admin/products',
+          {
+            method: 'PATCH',
+            body: JSON.stringify({
+              id: Number(
+                form.elements.id.value
               ),
 
-            units_per_pack:
-              Number(
-                dataForm.get(
-                  'units_per_pack'
-                )
-              ),
+              name:
+                form.elements.name.value
+                  .trim(),
 
-            price_cents:
-              Math.round(
-                Number(
-                  String(
-                    dataForm.get(
-                      'price'
-                    )
-                  ).replace(
-                    ',',
-                    '.'
-                  )
-                ) * 100
-              ),
+              description:
+                form.elements.description.value
+                  .trim(),
 
-            active:
-              dataForm.get(
-                'active'
-              ) === '1'
-          })
+              units_per_pack:
+                unitsPerPack,
+
+              price_cents:
+                priceCents,
+
+              active:
+                form.elements.active.value ===
+                '1'
+            })
+          }
+        );
+
+        $('#product-dialog').close();
+
+        msg('Produto atualizado.');
+
+        await load();
+      } catch (error) {
+        msg(
+          error.message ||
+          'Não foi possível atualizar o produto.'
+        );
+      } finally {
+        if (submitButton) {
+          submitButton.disabled = false;
+          submitButton.textContent =
+            'Guardar';
         }
-      );
-
-      $('#product-dialog')
-        .close();
-
-      msg(
-        'Produto atualizado.'
-      );
-
-      await load();
-
-    } catch(error) {
-
-      msg(
-        error.message
-      );
-
-    }
-};
+      }
+    };
+}
