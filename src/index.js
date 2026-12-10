@@ -2666,7 +2666,53 @@ function avatarContentTypeIsAllowed(
     'image/webp'
   ].includes(contentType);
 }
-async function route(r,e){const u=new URL(r.url),p=u.pathname,m=r.method;
+async function route(r, e) {
+  const u = new URL(r.url);
+  const p = u.pathname;
+  const m = r.method;
+
+  /* CORS: PWA Gestão Avícola */
+
+  const allowedProductionOrigin =
+    'https://gray-smoke-03a71d110.6.azurestaticapps.net';
+
+  const requestOrigin =
+    r.headers.get('Origin');
+
+  const productionCorsHeaders = {
+    'Access-Control-Allow-Origin':
+      allowedProductionOrigin,
+
+    'Access-Control-Allow-Methods':
+      'POST, OPTIONS',
+
+    'Access-Control-Allow-Headers':
+      'Authorization, Content-Type',
+
+    'Access-Control-Max-Age':
+      '86400',
+
+    'Vary': 'Origin'
+  };
+
+  if (
+    p === '/api/production/sync' &&
+    m === 'OPTIONS'
+  ) {
+    if (
+      requestOrigin !==
+      allowedProductionOrigin
+    ) {
+      return new Response(null, {
+        status: 403
+      });
+    }
+
+    return new Response(null, {
+      status: 204,
+      headers: productionCorsHeaders
+    });
+  }
 if(p==='/api/payments/webhook'&&m==='POST'){const raw=await r.text();
                                             if(!await verifyStripe(raw,r.headers.get('stripe-signature'),e.STRIPE_WEBHOOK_SECRET))return out({error:'Assinatura inválida.'},400);const event=JSON.parse(raw);if(await e.DB.prepare('SELECT id FROM payment_events WHERE provider_event_id=?').bind(event.id).first())return out({received:true});await e.DB.prepare('INSERT INTO payment_events(provider_event_id,event_type,payload) VALUES(?,?,?)').bind(event.id,event.type,raw).run();const session=event.data?.object,orderId=Number(session?.metadata?.order_id||session?.client_reference_id||0);if (
   orderId &&
