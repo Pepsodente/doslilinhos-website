@@ -2675,3 +2675,387 @@ button:disabled {
   cursor: not-allowed;
   opacity: 0.55;
 }
+/* =========================================================
+   DOS LILINHOS
+   NOVA PÁGINA DE PRODUTOS
+   ========================================================= */
+
+.products-page {
+  background: #ffffff;
+  color: #263b2c;
+}
+
+/* Introdução */
+
+.products-intro {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 65px 24px 48px;
+  text-align: center;
+}
+
+.products-intro h1 {
+  margin: 10px 0 18px;
+  font-family: Georgia, serif;
+  font-size: clamp(38px, 5vw, 62px);
+  line-height: 1.05;
+  color: #174d36;
+}
+
+.products-intro > p:last-child {
+  color: #647268;
+  font-size: 18px;
+}
+
+/* Catálogo */
+
+.products-catalog {
+  display: grid;
+  gap: 38px;
+  width: min(1280px, 94%);
+  margin: 0 auto;
+  padding-bottom: 65px;
+}
+
+/* Cartões principais */
+
+.farm-product {
+  display: grid;
+  grid-template-columns:
+    minmax(0, 0.9fr)
+    minmax(0, 1.1fr);
+
+  overflow: hidden;
+
+  border: 1px solid #e0e7df;
+  border-radius: 20px;
+
+  background: #ffffff;
+
+  box-shadow:
+    0 12px 40px rgba(24, 57, 35, 0.07);
+}
+
+/* Área da ilustração */
+
+.farm-product-image {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  min-height: 480px;
+  padding: 45px;
+
+  background:
+    radial-gradient(
+      circle at center,
+      #ffffff,
+      #edf2e8
+    );
+}
+
+.farm-product-image img {
+  display: block;
+  width: 100%;
+  max-width: 390px;
+  height: auto;
+  max-height: 390px;
+  object-fit: contain;
+}
+
+/* Informação */
+
+.farm-product-content {
+  padding: 44px 46px;
+}
+
+.farm-product-content h2 {
+  margin: 8px 0 15px;
+
+  font-family: Georgia, serif;
+  font-size: clamp(32px, 3.2vw, 46px);
+  line-height: 1.08;
+
+  color: #174d36;
+}
+
+.farm-product-description {
+  margin: 20px 0;
+  color: #657166;
+  font-size: 16px;
+  line-height: 1.65;
+}
+
+/* Disponibilidade */
+
+.farm-product-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+
+  padding: 8px 13px;
+
+  border-radius: 100px;
+
+  background: #f8ead4;
+  color: #855a20;
+
+  font-size: 12px;
+  font-weight: 800;
+}
+
+/* Preço-base */
+
+.farm-product-price {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+
+  margin: 25px 0;
+  padding: 20px 22px;
+
+  border: 1px solid #dce7da;
+  border-radius: 13px;
+
+  background: #f7faf5;
+}
+
+.farm-product-price div > strong,
+.farm-product-price small {
+  display: block;
+}
+
+.farm-product-price div > strong {
+  font-size: 16px;
+}
+
+.farm-product-price small {
+  margin-top: 5px;
+  color: #687568;
+  font-size: 12px;
+}
+
+.farm-product-price > strong {
+  color: #174d36;
+  font-size: clamp(25px, 3vw, 36px);
+  font-weight: 900;
+  white-space: nowrap;
+}
+
+/* Planos */
+
+.farm-product-plans {
+  margin-top: 26px;
+}
+
+.farm-product-plans h3 {
+  margin: 0 0 8px;
+  color: #174d36;
+  font-size: 20px;
+}
+
+.farm-product-plans > p {
+  margin: 0 0 20px;
+  color: #647268;
+  font-size: 14px;
+}
+
+/* Seleção de modalidades */
+
+.farm-plan-options {
+  display: grid;
+  gap: 9px;
+}
+
+.farm-plan-option {
+  width: 100%;
+  padding: 15px 18px;
+
+  border: 1px solid #d7e2d5;
+  border-radius: 10px;
+
+  background: #ffffff;
+  color: #344b39;
+
+  font-size: 14px;
+  font-weight: 800;
+  text-align: left;
+
+  cursor: pointer;
+  transition: all 160ms ease;
+}
+
+.farm-plan-option:hover {
+  border-color: #174d36;
+  background: #f1f7f0;
+}
+
+.farm-plan-option.selected {
+  border: 2px solid #174d36;
+  background: #e9f4e8;
+  color: #174d36;
+}
+
+/* Resumo do plano */
+
+.farm-plan-summary {
+  margin-top: 18px;
+  padding: 18px 20px;
+
+  border-radius: 12px;
+
+  background: #174d36;
+  color: #ffffff;
+
+  font-size: 15px;
+  font-weight: 800;
+  line-height: 1.6;
+}
+
+/* Botão de encomenda */
+
+.farm-product-button {
+  display: block;
+  width: 100%;
+  min-height: 54px;
+
+  margin-top: 22px;
+  padding: 15px 20px;
+
+  border: 0;
+  border-radius: 10px;
+
+  background: #174d36;
+  color: #ffffff;
+
+  font-size: 16px;
+  font-weight: 900;
+
+  cursor: pointer;
+}
+
+.farm-product-button:disabled {
+  background: #dce3dc;
+  color: #607365;
+  cursor: not-allowed;
+  opacity: 1;
+}
+
+.farm-product-note {
+  margin: 12px 0 0;
+  color: #687568;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+/* Produtos regionais */
+
+.regional-products {
+  display: grid;
+  grid-template-columns: 250px 1fr;
+  align-items: center;
+  gap: 40px;
+
+  width: min(1100px, 92%);
+  margin: 0 auto 75px;
+  padding: 35px 45px;
+
+  border-radius: 18px;
+  background: #f5f7f1;
+}
+
+.regional-products img {
+  display: block;
+  width: 100%;
+  max-height: 230px;
+  object-fit: contain;
+}
+
+.regional-products h2 {
+  margin: 8px 0;
+  color: #174d36;
+  font-family: Georgia, serif;
+  font-size: 32px;
+}
+
+.regional-products p {
+  color: #647268;
+  line-height: 1.6;
+}
+
+/* Tablet */
+
+@media (max-width: 900px) {
+  .farm-product {
+    grid-template-columns: 1fr;
+  }
+
+  .farm-product-image {
+    min-height: 300px;
+    padding: 30px;
+  }
+
+  .farm-product-image img {
+    max-height: 270px;
+  }
+
+  .farm-product-content {
+    padding: 30px;
+  }
+}
+
+/* Telemóvel */
+
+@media (max-width: 600px) {
+  .products-intro {
+    padding: 45px 20px 30px;
+  }
+
+  .products-intro > p:last-child {
+    font-size: 15px;
+  }
+
+  .products-catalog {
+    width: calc(100% - 28px);
+    gap: 24px;
+  }
+
+  .farm-product {
+    border-radius: 15px;
+  }
+
+  .farm-product-image {
+    min-height: 220px;
+    padding: 20px;
+  }
+
+  .farm-product-image img {
+    max-height: 210px;
+  }
+
+  .farm-product-content {
+    padding: 24px 20px;
+  }
+
+  .farm-product-price {
+    padding: 15px;
+    gap: 12px;
+  }
+
+  .farm-product-price > strong {
+    font-size: 26px;
+  }
+
+  .regional-products {
+    grid-template-columns: 1fr;
+    gap: 12px;
+
+    padding: 25px;
+    margin-bottom: 45px;
+  }
+
+  .regional-products img {
+    max-height: 180px;
+  }
+}
