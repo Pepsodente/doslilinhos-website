@@ -1,8 +1,235 @@
-<!doctype html><html lang="pt-PT"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Produtos | Dos Lilinhos</title><link rel="stylesheet" href="/style.css?v=30"></head><body class=""><header class="site-header"><a class="brand-logo" href="/" aria-label="Dos Lilinhos - Início"><img src="/logo-dos-lilinhos.png" alt="Dos Lilinhos"><span class="brand-fallback"><strong>Dos Lilinhos</strong><small>Produção familiar</small></span></a><nav class="main-nav" aria-label="Navegação principal"><a href="/">Início</a><a href="/produtos.html">Produtos</a><a href="/projeto.html">O projeto</a></nav><div class="account-area"><button id="avatarButton" class="avatar-button private" aria-expanded="false" aria-controls="avatarMenu"><span class="person-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4.5 21a7.5 7.5 0 0 1 15 0"/></svg></span></button><div id="avatarMenu" class="avatar-menu private"><strong id="menuName">Cliente</strong><small id="menuEmail"></small><a href="/area-cliente.html">Área de cliente</a><a href="/encomendas.html">As minhas encomendas</a><a href="/subscricoes.html">As minhas subscrições</a><a href="/perfil.html">O meu perfil</a><button id="logoutButton">Terminar sessão</button></div><div class="auth-actions public"><button data-auth="login">Entrar</button><button class="solid" data-auth="register">Criar conta</button></div><button id="menuButton" class="menu-button" type="button" aria-label="Abrir menu">Menu</button></div></header><main><section class="page-head"><p class="eyebrow">Da exploração</p><h1>Produtos</h1><p>Escolha uma categoria. A disponibilidade aparece em cada produto.</p><nav class="category-links product-showcase product-icons" aria-label="Categorias de produtos">
-<a href="#ovos" aria-label="Ovos, produção própria, reserva e subscrição"><img src="/produtos/ovos.png" alt="Ovos, produção própria, reserva e subscrição"></a>
-<a href="#frango-pasto" aria-label="Frango de pasto, criado ao ar livre, produção sazonal"><img src="/produtos/frango-pasto.png" alt="Frango de pasto, criado ao ar livre, produção sazonal"></a>
-<a href="#regionais" aria-label="Produtos regionais, cabazes e especialidades"><img src="/produtos/produtos-regionais.png" alt="Produtos regionais, cabazes e especialidades"></a>
-</nav></section><section class="section product-section" id="ovos"><div><p class="eyebrow">Ovos</p><h2>Ovos Dos Lilinhos</h2><div id="stockPanel" class="stock-pill">A consultar disponibilidade...</div><p>Escolha um formato para reservar ou aderir a uma subscrição.</p></div><div class="panel"><div id="eggFormats" class="format-grid"></div><button id="reserveButton" class="button solid full">Pedir reserva</button><button id="subscribeButton" class="button outline full">Aderir à subscrição</button></div></section><section class="section product-section tint" id="frango-pasto"><div><p class="eyebrow">Frango de pasto</p><h2>Frango criado ao ar livre.</h2><p>Produção sazonal, com datas, pesos e quantidades anunciados quando estiverem confirmados.</p></div><button class="button outline notify-button">Quero ser avisado</button></section><section class="section product-section" id="regionais"><div><p class="eyebrow">Produtos regionais</p><h2>Sabores da região num só cabaz.</h2><p>Cabazes com fruta, legumes, alheiras, chouriças e outras especialidades regionais, sujeitos à disponibilidade de cada produtor e época.</p></div><button class="button outline notify-button">Receber novidades</button></section></main><footer class="site-footer"><a class="back-top" href="#top">Voltar ao topo</a><div class="footer-grid"><section><h3>Dos Lilinhos</h3><p>Produção familiar, sazonal e transparente no Nordeste Transmontano.</p></section><section><h4>Navegação</h4><a href="/">Início</a><a href="/produtos.html">Produtos</a><a href="/projeto.html">O projeto</a><a href="/area-cliente.html">Área de cliente</a></section><section><h4>Informação</h4><a href="/termos.html">Termos e Condições</a><a href="/privacidade.html">Política de Privacidade</a><a href="/contactos.html">Contactos</a><a class="complaints-link" href="https://www.livroreclamacoes.pt/inicio" target="_blank" rel="noopener"><img src="/icones/livro-reclamacoes.svg" alt="Livro de Reclamações Eletrónico"></a></section><section><h4>Contactos</h4><a href="tel:+351964086053">+351 964 086 053</a><div class="footer-socials"><a href="mailto:geral@doslilinhos.pt" aria-label="Email"><img src="/icones/email.svg" alt="Email"></a><a href="https://wa.me/351964086053" target="_blank" rel="noopener" aria-label="WhatsApp"><img src="/icones/whatsapp.png" alt="WhatsApp"></a><a href="https://www.instagram.com/dos.lilinhos/" target="_blank" rel="noopener" aria-label="Instagram"><img src="/icones/instagram.svg" alt="Instagram"></a></div><h4 style="margin-top:22px">Pagamentos</h4><div class="footer-payments" aria-label="Métodos de pagamento"><span><img src="/icones/visa.svg" alt="Visa"></span><span><img src="/icones/mastercard.svg" alt="Mastercard"></span><span><img src="/icones/mbway.png" alt="MB WAY"></span></div></section></div><div class="footer-bottom"><span>© 2026 Dos Lilinhos</span><a href="/privacidade.html">Privacidade</a><a href="/termos.html">Termos</a></div></footer><dialog id="orderDialog"><button class="close" type="button">×</button><h2>Pedido de reserva</h2><form id="orderForm"><p id="orderSummary"></p><label>Observações<textarea name="notes"></textarea></label><label class="check"><input required type="checkbox" name="termsAccepted"> Aceito os <a target="_blank" href="/termos.html">Termos e Condições</a></label><button class="button solid full">Enviar pedido</button></form></dialog><dialog id="subscriptionDialog"><button class="close" type="button">×</button><h2>Pedido de subscrição</h2><form id="subscriptionForm"><label>Quantidade<select name="eggs"><option>6</option><option>12</option><option>18</option><option>30</option></select></label><label>Frequência<select name="frequency"><option value="weekly">Semanal</option><option value="biweekly">Quinzenal</option><option value="monthly">Mensal</option></select></label><label>Em caso de falta<select name="shortage"><option value="wait">Aguardar produção</option><option value="lower">Aceitar quantidade inferior</option><option value="skip">Saltar entrega</option></select></label><label class="check"><input required type="checkbox" name="termsAccepted"> Aceito os <a target="_blank" href="/termos.html">Termos e Condições</a></label><button class="button solid full">Pedir adesão</button></form></dialog>
+<!doctype html><html lang="pt-PT"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Produtos | Dos Lilinhos</title><link rel="stylesheet" href="/style.css?v=30"></head><body class=""><header class="site-header"><a class="brand-logo" href="/" aria-label="Dos Lilinhos - Início"><img src="/logo-dos-lilinhos.png" alt="Dos Lilinhos"><span class="brand-fallback"><strong>Dos Lilinhos</strong><small>Produção familiar</small></span></a><nav class="main-nav" aria-label="Navegação principal"><a href="/">Início</a><a href="/produtos.html">Produtos</a><a href="/projeto.html">O projeto</a></nav><div class="account-area"><button id="avatarButton" class="avatar-button private" aria-expanded="false" aria-controls="avatarMenu"><span class="person-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4.5 21a7.5 7.5 0 0 1 15 0"/></svg></span></button><div id="avatarMenu" class="avatar-menu private"><strong id="menuName">Cliente</strong><small id="menuEmail"></small><a href="/area-cliente.html">Área de cliente</a><a href="/encomendas.html">As minhas encomendas</a><a href="/subscricoes.html">As minhas subscrições</a><a href="/perfil.html">O meu perfil</a><button id="logoutButton">Terminar sessão</button></div><div class="auth-actions public"><button data-auth="login">Entrar</button><button class="solid" data-auth="register">Criar conta</button></div><button id="menuButton" class="menu-button" type="button" aria-label="Abrir menu">Menu</button></div></header>
+  
+<main id="top" class="products-page">
+
+  <section class="products-intro">
+    <p class="eyebrow">
+      Da nossa exploração
+    </p>
+
+    <h1>
+      Os nossos produtos
+    </h1>
+
+    <p>
+      Produção familiar, preços transparentes
+      e respeito pela terra.
+    </p>
+  </section>
+
+  <section class="products-catalog">
+
+    <!-- OVOS DE PASTO -->
+    <article
+      class="farm-product"
+      id="ovos"
+    >
+
+      <div class="farm-product-image">
+        <img
+          src="/produtos/ovos.png"
+          alt="Ilustração dos ovos Dos Lilinhos"
+        >
+      </div>
+
+      <div class="farm-product-content">
+
+        <p class="eyebrow">
+          Produção própria
+        </p>
+
+        <h2>
+          Ovos de pasto
+        </h2>
+
+        <span class="farm-product-status">
+          Temporariamente indisponível
+        </span>
+
+        <p class="farm-product-description">
+          Ovos produzidos com acompanhamento
+          diário e maneio adaptado às condições
+          da nossa exploração.
+        </p>
+
+        <div class="farm-product-price">
+          <div>
+            <strong>
+              Caixa de 6 ovos
+            </strong>
+
+            <small>
+              Preço-base sem subscrição
+            </small>
+          </div>
+
+          <strong id="eggBasePrice">
+            Preço a consultar
+          </strong>
+        </div>
+
+        <div class="farm-product-plans">
+
+          <h3>
+            Quanto mais tempo connosco,
+            melhor o preço.
+          </h3>
+
+          <p>
+            Escolhe uma reserva pontual ou
+            uma subscrição semanal.
+          </p>
+
+          <div
+            id="eggPlanOptions"
+            class="farm-plan-options"
+          >
+            <p>
+              A carregar modalidades...
+            </p>
+          </div>
+
+          <div
+            id="eggPlanSummary"
+            class="farm-plan-summary"
+            aria-live="polite"
+          ></div>
+
+        </div>
+
+        <button
+          type="button"
+          class="farm-product-button"
+          disabled
+        >
+          Temporariamente indisponível
+        </button>
+
+        <p class="farm-product-note">
+          As encomendas serão ativadas
+          quando existir produção disponível.
+        </p>
+
+      </div>
+    </article>
+
+    <!-- FRANGO DE PASTO -->
+    <article
+      class="farm-product"
+      id="frango-pasto"
+    >
+
+      <div class="farm-product-image">
+        <img
+          src="/produtos/frango-pasto.png"
+          alt="Ilustração do frango de pasto"
+        >
+      </div>
+
+      <div class="farm-product-content">
+
+        <p class="eyebrow">
+          Produção sazonal
+        </p>
+
+        <h2>
+          Frango de pasto
+        </h2>
+
+        <span class="farm-product-status">
+          Temporariamente indisponível
+        </span>
+
+        <p class="farm-product-description">
+          Frangos criados ao ar livre,
+          com maneio adaptado às estações
+          e ao clima do Nordeste Transmontano.
+        </p>
+
+        <div class="farm-product-price">
+          <div>
+            <strong>
+              Frango de pasto
+            </strong>
+
+            <small>
+              Preço e formato de venda
+            </small>
+          </div>
+
+          <strong>
+            A definir
+          </strong>
+        </div>
+
+        <div class="farm-product-plans">
+
+          <h3>
+            Produção planeada com cuidado.
+          </h3>
+
+          <p>
+            A disponibilidade, os preços
+            e as modalidades de encomenda
+            serão anunciados quando
+            estiverem confirmados.
+          </p>
+
+        </div>
+
+        <button
+          type="button"
+          class="farm-product-button"
+          disabled
+        >
+          Temporariamente indisponível
+        </button>
+
+        <p class="farm-product-note">
+          Não são aceites reservas
+          enquanto o produto estiver indisponível.
+        </p>
+
+      </div>
+    </article>
+
+  </section>
+
+  <!-- PRODUTOS REGIONAIS -->
+  <section
+    class="regional-products"
+    id="regionais"
+  >
+
+    <img
+      src="/produtos/produtos-regionais.png"
+      alt="Ilustração de produtos regionais"
+    >
+
+    <div>
+      <p class="eyebrow">
+        Sabores da região
+      </p>
+
+      <h2>
+        Produtos regionais
+      </h2>
+
+      <p>
+        Cabazes e especialidades locais,
+        selecionados de acordo com
+        a época e a disponibilidade.
+      </p>
+
+      <span class="farm-product-status">
+        Em preparação
+      </span>
+    </div>
+
+  </section>
+
+</main>
+  <footer class="site-footer"><a class="back-top" href="#top">Voltar ao topo</a><div class="footer-grid"><section><h3>Dos Lilinhos</h3><p>Produção familiar, sazonal e transparente no Nordeste Transmontano.</p></section><section><h4>Navegação</h4><a href="/">Início</a><a href="/produtos.html">Produtos</a><a href="/projeto.html">O projeto</a><a href="/area-cliente.html">Área de cliente</a></section><section><h4>Informação</h4><a href="/termos.html">Termos e Condições</a><a href="/privacidade.html">Política de Privacidade</a><a href="/contactos.html">Contactos</a><a class="complaints-link" href="https://www.livroreclamacoes.pt/inicio" target="_blank" rel="noopener"><img src="/icones/livro-reclamacoes.svg" alt="Livro de Reclamações Eletrónico"></a></section><section><h4>Contactos</h4><a href="tel:+351964086053">+351 964 086 053</a><div class="footer-socials"><a href="mailto:geral@doslilinhos.pt" aria-label="Email"><img src="/icones/email.svg" alt="Email"></a><a href="https://wa.me/351964086053" target="_blank" rel="noopener" aria-label="WhatsApp"><img src="/icones/whatsapp.png" alt="WhatsApp"></a><a href="https://www.instagram.com/dos.lilinhos/" target="_blank" rel="noopener" aria-label="Instagram"><img src="/icones/instagram.svg" alt="Instagram"></a></div><h4 style="margin-top:22px">Pagamentos</h4><div class="footer-payments" aria-label="Métodos de pagamento"><span><img src="/icones/visa.svg" alt="Visa"></span><span><img src="/icones/mastercard.svg" alt="Mastercard"></span><span><img src="/icones/mbway.png" alt="MB WAY"></span></div></section></div><div class="footer-bottom"><span>© 2026 Dos Lilinhos</span><a href="/privacidade.html">Privacidade</a><a href="/termos.html">Termos</a></div></footer><dialog id="orderDialog"><button class="close" type="button">×</button><h2>Pedido de reserva</h2><form id="orderForm"><p id="orderSummary"></p><label>Observações<textarea name="notes"></textarea></label><label class="check"><input required type="checkbox" name="termsAccepted"> Aceito os <a target="_blank" href="/termos.html">Termos e Condições</a></label><button class="button solid full">Enviar pedido</button></form></dialog><dialog id="subscriptionDialog"><button class="close" type="button">×</button><h2>Pedido de subscrição</h2><form id="subscriptionForm"><label>Quantidade<select name="eggs"><option>6</option><option>12</option><option>18</option><option>30</option></select></label><label>Frequência<select name="frequency"><option value="weekly">Semanal</option><option value="biweekly">Quinzenal</option><option value="monthly">Mensal</option></select></label><label>Em caso de falta<select name="shortage"><option value="wait">Aguardar produção</option><option value="lower">Aceitar quantidade inferior</option><option value="skip">Saltar entrega</option></select></label><label class="check"><input required type="checkbox" name="termsAccepted"> Aceito os <a target="_blank" href="/termos.html">Termos e Condições</a></label><button class="button solid full">Pedir adesão</button></form></dialog>
 <dialog id="authDialog">
   <button
     class="close"
