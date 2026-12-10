@@ -996,13 +996,12 @@ function renderCommercial() {
 
           <td>
             <button
-              type="button"
-              class="btn secondary"
-              disabled
-              title="A edição será ativada no próximo passo."
-            >
-              Editar plano
-            </button>
+  type="button"
+  class="btn secondary"
+  data-plan-edit="${plan.id}"
+>
+  Editar plano
+</button>
           </td>
         </tr>
       `;
