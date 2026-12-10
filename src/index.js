@@ -4359,136 +4359,141 @@ if (
 if (
   p === '/api/production/sync' &&
   m === 'POST'
-) {const productionResponse = (
-  data,
-  status = 200
-) => new Response(
-  JSON.stringify(data),
-  {
-    status,
-    headers: {
-      'Content-Type':
-        'application/json; charset=utf-8',
-      'Cache-Control': 'no-store',
-      ...(
-        requestOrigin ===
-        allowedProductionOrigin
-          ? productionCorsHeaders
-          : {}
-      )
-    }
-  }
-);
- const authorization =
-  r.headers.get('authorization') || '';
-
-const googleAccessToken =
-  authorization.startsWith('Bearer ')
-    ? authorization.slice(7).trim()
-    : '';
-
-if (!googleAccessToken) {
-  return out(
+) {
+  const productionResponse = (
+    data,
+    status = 200
+  ) => new Response(
+    JSON.stringify(data),
     {
-      success: false,
-      error: 'Autenticação necessária.'
-    },
-    401
-  );
-}
-
-const googleResponse =
-  await fetch(
-    'https://www.googleapis.com/oauth2/v3/userinfo',
-    {
+      status,
       headers: {
-        Authorization:
-          `Bearer ${googleAccessToken}`
+        'Content-Type':
+          'application/json; charset=utf-8',
+        'Cache-Control': 'no-store',
+        ...(
+          requestOrigin === allowedProductionOrigin
+            ? productionCorsHeaders
+            : {}
+        )
       }
     }
   );
 
-if (!googleResponse.ok) {
-  return out(
+  /* AUTENTICAÇÃO GOOGLE */
+
+  const authorization =
+    r.headers.get('authorization') || '';
+
+  const googleAccessToken =
+    authorization.startsWith('Bearer ')
+      ? authorization.slice(7).trim()
+      : '';
+
+  if (!googleAccessToken) {
+    return productionResponse({
+      success: false,
+      error: 'Autenticação necessária.'
+    }, 401);
+  }
+
+  if (!e.GOOGLE_OAUTH_CLIENT_ID) {
+    return productionResponse({
+      success: false,
+      error: 'OAuth Client ID não configurado.'
+    }, 503);
+  }
+
+  /* VALIDAR TOKEN GOOGLE */
+
+  const googleResponse = await fetch(
+    'https://www.googleapis.com/oauth2/v3/userinfo',
     {
+      headers: {
+        Authorization: `Bearer ${googleAccessToken}`
+      }
+    }
+  );
+
+  if (!googleResponse.ok) {
+    return productionResponse({
       success: false,
       error: 'Sessão Google inválida ou expirada.'
-    },
-    401
+    }, 401);
+  }
+
+  /* VALIDAR A APLICAÇÃO GOOGLE OAUTH */
+
+  const tokenInfoResponse = await fetch(
+    'https://oauth2.googleapis.com/tokeninfo?' +
+    new URLSearchParams({
+      access_token: googleAccessToken
+    })
   );
-}
-/* Validar a aplicação Google OAuth */
 
-if (!e.GOOGLE_OAUTH_CLIENT_ID) {
-  return out({
-    success: false,
-    error: 'OAuth Client ID não configurado.'
-  }, 503);
-}
+  if (!tokenInfoResponse.ok) {
+    return productionResponse({
+      success: false,
+      error: 'Token Google inválido.'
+    }, 401);
+  }
 
-const tokenInfoResponse = await fetch(
-  'https://oauth2.googleapis.com/tokeninfo?' +
-  new URLSearchParams({
-    access_token: googleAccessToken
-  })
-);
+  const tokenInfo =
+    await tokenInfoResponse.json();
 
-if (!tokenInfoResponse.ok) {
-  return out({
-    success: false,
-    error: 'Token Google inválido.'
-  }, 401);
-}
+  if (
+    tokenInfo.aud !==
+    e.GOOGLE_OAUTH_CLIENT_ID
+  ) {
+    return productionResponse({
+      success: false,
+      error: 'Token emitido para outra aplicação.'
+    }, 403);
+  }
 
-const tokenInfo = await tokenInfoResponse.json();
+  /* VALIDAR CONTA AUTORIZADA */
 
-if (
-  tokenInfo.aud !==
-  e.GOOGLE_OAUTH_CLIENT_ID
-) {
-  return out({
-    success: false,
-    error: 'Token emitido para outra aplicação.'
-  }, 403);
-}
-const googleProfile =
-  await googleResponse.json();
+  const googleProfile =
+    await googleResponse.json();
 
-const authorizedEmails = [
-  'doslilinhos@gmail.com',
-  'producao.doslilinhos@gmail.com'
-];
+  const authorizedEmails = [
+    'doslilinhos@gmail.com',
+    'producao.doslilinhos@gmail.com'
+  ];
 
-const email =
-  String(googleProfile.email || '')
-    .trim()
-    .toLowerCase();
+  const email =
+    String(googleProfile.email || '')
+      .trim()
+      .toLowerCase();
 
-if (
-  !googleProfile.email_verified ||
-  !authorizedEmails.includes(email)
-) {
-  return out(
-    {
+  if (
+    googleProfile.email_verified !== true &&
+    googleProfile.email_verified !== 'true'
+  ) {
+    return productionResponse({
+      success: false,
+      error: 'Email Google não verificado.'
+    }, 403);
+  }
+
+  if (!authorizedEmails.includes(email)) {
+    return productionResponse({
       success: false,
       error: 'Conta sem autorização para sincronizar.'
-    },
-    403
-  );
-}
+    }, 403);
+  }
+
+  /* LER DADOS RECEBIDOS */
 
   let body;
 
   try {
     body = await r.json();
   } catch {
-    return out(
-      {
-        success: false,
-        error: 'JSON inválido.'
-      },
-      400
-    );
+    return productionResponse({
+      success: false,
+      error: 'JSON inválido.'
+    }, 400);
   }
 
   const source =
@@ -4498,26 +4503,26 @@ if (
     String(body.species || '').trim();
 
   const availableEggs =
-    Number(body.availableEggs);
+    body.availableEggs;
 
   const averageDailyEggs =
-    Number(body.averageDailyEggs);
+    body.averageDailyEggs;
 
   const activeLayers =
-    Number(body.activeLayers);
+    body.activeLayers;
 
-  if (
-    !['gestao-avicola-galinhas',
-      'gestao-avicola-codornizes']
-      .includes(source)
-  ) {
-    return out(
-      {
-        success: false,
-        error: 'Origem inválida.'
-      },
-      400
-    );
+  /* VALIDAR ORIGEM */
+
+  const allowedSources = [
+    'gestao-avicola-galinhas',
+    'gestao-avicola-codornizes'
+  ];
+
+  if (!allowedSources.includes(source)) {
+    return productionResponse({
+      success: false,
+      error: 'Origem inválida.'
+    }, 400);
   }
 
   const expectedSpecies =
@@ -4526,34 +4531,35 @@ if (
       : 'Codorniz';
 
   if (species !== expectedSpecies) {
-    return out(
-      {
-        success: false,
-        error: 'Espécie incompatível com a origem.'
-      },
-      400
-    );
+    return productionResponse({
+      success: false,
+      error: 'Espécie incompatível com a origem.'
+    }, 400);
   }
+
+  /* VALIDAR INDICADORES */
 
   if (
     !Number.isSafeInteger(availableEggs) ||
     availableEggs < 0 ||
     availableEggs > 1000000 ||
+
+    typeof averageDailyEggs !== 'number' ||
     !Number.isFinite(averageDailyEggs) ||
     averageDailyEggs < 0 ||
     averageDailyEggs > 100000 ||
+
     !Number.isSafeInteger(activeLayers) ||
     activeLayers < 0 ||
     activeLayers > 100000
   ) {
-    return out(
-      {
-        success: false,
-        error: 'Indicadores de produção inválidos.'
-      },
-      400
-    );
+    return productionResponse({
+      success: false,
+      error: 'Indicadores de produção inválidos.'
+    }, 400);
   }
+
+  /* GUARDAR NA CLOUDFLARE D1 */
 
   await e.DB.prepare(`
     INSERT INTO production_sync (
@@ -4570,15 +4576,26 @@ if (
       CURRENT_TIMESTAMP,
       CURRENT_TIMESTAMP
     )
+
     ON CONFLICT(source)
+
     DO UPDATE SET
       species = excluded.species,
-      available_eggs = excluded.available_eggs,
+
+      available_eggs =
+        excluded.available_eggs,
+
       average_daily_eggs =
         excluded.average_daily_eggs,
-      active_layers = excluded.active_layers,
-      synced_at = CURRENT_TIMESTAMP,
-      updated_at = CURRENT_TIMESTAMP
+
+      active_layers =
+        excluded.active_layers,
+
+      synced_at =
+        CURRENT_TIMESTAMP,
+
+      updated_at =
+        CURRENT_TIMESTAMP
   `)
     .bind(
       source,
@@ -4589,7 +4606,9 @@ if (
     )
     .run();
 
-  return out({
+  /* RESPOSTA DE SUCESSO */
+
+  return productionResponse({
     success: true,
     message: 'Produção sincronizada.',
     source,
