@@ -4159,3 +4159,101 @@ async function initializeProductsCatalog() {
 }
 
 initializeProductsCatalog();
+/* =========================================================
+   DOS LILINHOS
+   DISPONIBILIDADE AUTOMÁTICA DOS OVOS
+   ========================================================= */
+
+async function updateEggAvailability() {
+  const product =
+    document.querySelector('#ovos');
+
+  if (!product) return;
+
+  const status =
+    product.querySelector('.farm-product-status');
+
+  const button =
+    product.querySelector('.farm-product-button');
+
+  const note =
+    product.querySelector('.farm-product-note');
+
+  if (!status || !button || !note) return;
+
+  // Por segurança, bloquear enquanto carrega.
+  button.disabled = true;
+  button.textContent = 'A verificar disponibilidade...';
+
+  try {
+    const response = await fetch(
+      '/api/production/availability',
+      { cache: 'no-store' }
+    );
+
+    if (!response.ok) {
+      throw new Error('Disponibilidade indisponível.');
+    }
+
+    const result = await response.json();
+
+    if (!result.success || !result.eggs) {
+      throw new Error('Resposta inválida.');
+    }
+
+    const eggs = result.eggs;
+
+    if (!eggs.syncValid) {
+      status.textContent =
+        'Disponibilidade por confirmar';
+
+      button.textContent =
+        'Temporariamente indisponível';
+
+      note.textContent =
+        'Aguardamos atualização da produção.';
+
+      return;
+    }
+
+    if (eggs.reservationEnabled) {
+      status.textContent =
+        'Ovos disponíveis para reserva';
+
+      button.textContent =
+        'Reserva temporariamente suspensa';
+
+      note.textContent =
+        `${eggs.availableBoxes} caixa(s) de 6 ovos ` +
+        'identificadas. A aguardar validação comercial.';
+
+      // Mantém bloqueado até existir
+      // validação de stock no backend.
+      button.disabled = true;
+
+    } else {
+      status.textContent =
+        'Temporariamente indisponível';
+
+      button.textContent =
+        'Temporariamente indisponível';
+
+      note.textContent =
+        'Ainda não existem caixas de 6 ovos disponíveis.';
+    }
+
+  } catch (error) {
+    console.error(error);
+
+    status.textContent =
+      'Disponibilidade por confirmar';
+
+    button.textContent =
+      'Temporariamente indisponível';
+
+    note.textContent =
+      'Não foi possível confirmar o stock.';
+  }
+}
+
+updateEggAvailability();
