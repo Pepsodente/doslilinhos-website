@@ -4017,3 +4017,145 @@ document.addEventListener(
 
   }
 );
+/* ==========================================
+   CATÁLOGO COMERCIAL DOS LILINHOS
+   ========================================== */
+
+async function initializeProductsCatalog() {
+  const basePriceElement =
+    document.querySelector('#eggBasePrice');
+
+  const plansContainer =
+    document.querySelector('#eggPlanOptions');
+
+  const summaryElement =
+    document.querySelector('#eggPlanSummary');
+
+  if (
+    !basePriceElement ||
+    !plansContainer ||
+    !summaryElement
+  ) {
+    return;
+  }
+
+  const euro = cents =>
+    new Intl.NumberFormat('pt-PT', {
+      style: 'currency',
+      currency: 'EUR'
+    }).format(cents / 100);
+
+  try {
+    const response =
+      await fetch('/api/catalog');
+
+    if (!response.ok) {
+      throw new Error(
+        'Catálogo temporariamente indisponível.'
+      );
+    }
+
+    const catalog =
+      await response.json();
+
+    const products =
+      catalog.products || [];
+
+    const plans =
+      catalog.plans || [];
+
+    const eggs =
+      products.find(
+        product =>
+          product.code === 'OVOS-6'
+      );
+
+    if (!eggs) {
+      throw new Error(
+        'Produto de ovos não encontrado.'
+      );
+    }
+
+    const basePrice =
+      Number(eggs.price_cents);
+
+    basePriceElement.textContent =
+      euro(basePrice);
+
+    const activePlans =
+      plans.filter(
+        plan =>
+          Number(plan.active) === 1
+      );
+
+    plansContainer.innerHTML = '';
+
+    activePlans.forEach(plan => {
+      const button =
+        document.createElement('button');
+
+      button.type = 'button';
+      button.className =
+        'farm-plan-option';
+
+      const discount =
+        Number(plan.discount_percent);
+
+      const weeks =
+        Number(plan.duration_weeks);
+
+      const price =
+        Math.round(
+          basePrice *
+          (1 - discount / 100)
+        );
+
+      button.textContent =
+        `${plan.name} · ${euro(price)}/entrega`;
+
+      button.addEventListener(
+        'click',
+        () => {
+          plansContainer
+            .querySelectorAll('button')
+            .forEach(item => {
+              item.classList.remove(
+                'selected'
+              );
+            });
+
+          button.classList.add(
+            'selected'
+          );
+
+          const deliveries =
+            weeks > 0 ? weeks : 1;
+
+          summaryElement.textContent =
+            `${euro(price)} por entrega · ` +
+            `${deliveries} entregas · ` +
+            `Total ${euro(price * deliveries)}`;
+        }
+      );
+
+      plansContainer.appendChild(
+        button
+      );
+    });
+
+    plansContainer
+      .querySelector('button')
+      ?.click();
+
+  } catch (error) {
+    console.error(error);
+
+    basePriceElement.textContent =
+      'Preço a consultar';
+
+    plansContainer.textContent =
+      'Modalidades temporariamente indisponíveis.';
+  }
+}
+
+initializeProductsCatalog();
