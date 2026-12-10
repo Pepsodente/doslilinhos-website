@@ -4305,7 +4305,51 @@ if (
     }
   );
 }
-if(p==='/api/stock'){const pr=await product(e);return out({success:true,stock:await stock(e,pr.id),product:pr})}
+/* =========================================================
+   CATÁLOGO PÚBLICO DOS LILINHOS
+   ========================================================= */
+
+if (
+  p === '/api/catalog' &&
+  m === 'GET'
+) {
+  const [productsResult, plansResult] =
+    await Promise.all([
+      e.DB.prepare(`
+        SELECT
+          id,
+          code,
+          name,
+          description,
+          units_per_pack,
+          price_cents,
+          active
+        FROM products
+        WHERE active = 1
+        ORDER BY id
+      `).all(),
+
+      e.DB.prepare(`
+        SELECT
+          id,
+          code,
+          name,
+          duration_weeks,
+          discount_percent,
+          active
+        FROM subscription_plans
+        WHERE active = 1
+        ORDER BY duration_weeks
+      `).all()
+    ]);
+
+  return out({
+    success: true,
+    products: productsResult.results || [],
+    plans: plansResult.results || []
+  });
+}
+                          if(p==='/api/stock'){const pr=await product(e);return out({success:true,stock:await stock(e,pr.id),product:pr})}
                           if (p === '/api/auth/me') {
 
   const c =
