@@ -4359,7 +4359,26 @@ if (
 if (
   p === '/api/production/sync' &&
   m === 'POST'
-) {
+) {const productionResponse = (
+  data,
+  status = 200
+) => new Response(
+  JSON.stringify(data),
+  {
+    status,
+    headers: {
+      'Content-Type':
+        'application/json; charset=utf-8',
+      'Cache-Control': 'no-store',
+      ...(
+        requestOrigin ===
+        allowedProductionOrigin
+          ? productionCorsHeaders
+          : {}
+      )
+    }
+  }
+);
  const authorization =
   r.headers.get('authorization') || '';
 
