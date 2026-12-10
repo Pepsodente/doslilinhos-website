@@ -4664,12 +4664,57 @@ if (
     syncAgeHours >= 0 &&
     syncAgeHours <= MAX_SYNC_AGE_HOURS;
 
-  const availableEggs = syncValid
-    ? Math.max(
-        0,
-        Number(result.available_eggs || 0)
+  /* =========================================================
+   COMPROMISSOS COMERCIAIS REAIS
+   ========================================================= */
+
+const commitments = await e.DB.prepare(`
+  SELECT
+    COALESCE(SUM(eggs), 0) AS total_eggs
+  FROM (
+    SELECT
+      quantity_eggs AS eggs
+    FROM reservations
+    WHERE is_test = 0
+      AND status = 'pending'
+      AND reserved_until > CURRENT_TIMESTAMP
+
+    UNION ALL
+
+    SELECT
+      oi.quantity_eggs AS eggs
+    FROM orders o
+    JOIN order_items oi
+      ON oi.order_id = o.id
+    WHERE o.is_test = 0
+      AND o.status IN (
+        'pending',
+        'confirmed',
+        'ready'
       )
-    : 0;
+  )
+`).first();
+
+const committedEggs =
+  Math.max(
+    0,
+    Number(commitments?.total_eggs || 0)
+  );
+ const physicalStock = syncValid
+  ? Math.max(
+      0,
+      Number(result.available_eggs || 0)
+    )
+  : 0;
+
+const commercialStock =
+  Math.max(
+    0,
+    physicalStock - committedEggs
+  );
+
+const availableEggs =
+  commercialStock;
 
   const averageDailyEggs = syncValid
     ? Math.max(
@@ -4714,17 +4759,15 @@ if (
       eggs: {
         availableEggs,
         availableBoxes,
-
+        physicalStock,
+        committedEggs,
+        commercialStock,
         averageDailyEggs,
-
         estimatedWeeklyEggs:
           Math.floor(estimatedWeeklyEggs),
-
         safeWeeklyEggs,
-
         reservationEnabled,
         subscriptionEnabled,
-
         syncValid,
         syncedAt:
           result?.synced_at || null,
