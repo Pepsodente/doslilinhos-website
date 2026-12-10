@@ -27,12 +27,13 @@
     }
   ],
 
-  "vars": {
-    "ADMIN_EMAIL": "encomendas@doslilinhos.pt",
-    "EMAIL_FROM": "Dos Lilinhos <encomendas@doslilinhos.pt>",
-    "EMAIL_REPLY_TO": "encomendas@doslilinhos.pt",
-    "SITE_URL": "https://doslilinhos.pt"
-  },
+"vars": {
+  "ADMIN_EMAIL": "encomendas@doslilinhos.pt",
+  "EMAIL_FROM": "Dos Lilinhos <encomendas@doslilinhos.pt>",
+  "EMAIL_REPLY_TO": "encomendas@doslilinhos.pt",
+  "SITE_URL": "https://doslilinhos.pt",
+  "GOOGLE_OAUTH_CLIENT_ID": "doslilinhos@gmail.com"
+},
 
   "observability": {
     "logs": {
