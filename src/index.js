@@ -4306,6 +4306,156 @@ if (
   );
 }
 /* =========================================================
+   DOS LILINHOS
+   SINCRONIZAÇÃO SEGURA DA PRODUÇÃO AVÍCOLA
+   ========================================================= */
+
+if (
+  p === '/api/production/sync' &&
+  m === 'POST'
+) {
+  const authorization =
+    r.headers.get('authorization') || '';
+
+  const expectedToken =
+    e.PRODUCTION_SYNC_TOKEN;
+
+  if (
+    !expectedToken ||
+    authorization !== `Bearer ${expectedToken}`
+  ) {
+    return out(
+      {
+        success: false,
+        error: 'Não autorizado.'
+      },
+      401
+    );
+  }
+
+  let body;
+
+  try {
+    body = await r.json();
+  } catch {
+    return out(
+      {
+        success: false,
+        error: 'JSON inválido.'
+      },
+      400
+    );
+  }
+
+  const source =
+    String(body.source || '').trim();
+
+  const species =
+    String(body.species || '').trim();
+
+  const availableEggs =
+    Number(body.availableEggs);
+
+  const averageDailyEggs =
+    Number(body.averageDailyEggs);
+
+  const activeLayers =
+    Number(body.activeLayers);
+
+  if (
+    !['gestao-avicola-galinhas',
+      'gestao-avicola-codornizes']
+      .includes(source)
+  ) {
+    return out(
+      {
+        success: false,
+        error: 'Origem inválida.'
+      },
+      400
+    );
+  }
+
+  const expectedSpecies =
+    source === 'gestao-avicola-galinhas'
+      ? 'Galinha'
+      : 'Codorniz';
+
+  if (species !== expectedSpecies) {
+    return out(
+      {
+        success: false,
+        error: 'Espécie incompatível com a origem.'
+      },
+      400
+    );
+  }
+
+  if (
+    !Number.isSafeInteger(availableEggs) ||
+    availableEggs < 0 ||
+    availableEggs > 1000000 ||
+    !Number.isFinite(averageDailyEggs) ||
+    averageDailyEggs < 0 ||
+    averageDailyEggs > 100000 ||
+    !Number.isSafeInteger(activeLayers) ||
+    activeLayers < 0 ||
+    activeLayers > 100000
+  ) {
+    return out(
+      {
+        success: false,
+        error: 'Indicadores de produção inválidos.'
+      },
+      400
+    );
+  }
+
+  await e.DB.prepare(`
+    INSERT INTO production_sync (
+      source,
+      species,
+      available_eggs,
+      average_daily_eggs,
+      active_layers,
+      synced_at,
+      updated_at
+    )
+    VALUES (
+      ?, ?, ?, ?, ?,
+      CURRENT_TIMESTAMP,
+      CURRENT_TIMESTAMP
+    )
+    ON CONFLICT(source)
+    DO UPDATE SET
+      species = excluded.species,
+      available_eggs = excluded.available_eggs,
+      average_daily_eggs =
+        excluded.average_daily_eggs,
+      active_layers = excluded.active_layers,
+      synced_at = CURRENT_TIMESTAMP,
+      updated_at = CURRENT_TIMESTAMP
+  `)
+    .bind(
+      source,
+      species,
+      availableEggs,
+      averageDailyEggs,
+      activeLayers
+    )
+    .run();
+
+  return out({
+    success: true,
+    message: 'Produção sincronizada.',
+    source,
+    species,
+    availableEggs,
+    averageDailyEggs,
+    activeLayers
+  });
+}
+/* =========================================================
    CATÁLOGO PÚBLICO DOS LILINHOS
    ========================================================= */
 
