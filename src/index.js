@@ -4619,6 +4619,131 @@ if (
   });
 }
 /* =========================================================
+   DOS LILINHOS
+   DISPONIBILIDADE COMERCIAL DOS OVOS
+   ========================================================= */
+
+if (
+  p === '/api/production/availability' &&
+  m === 'GET'
+) {
+  const result = await e.DB.prepare(`
+    SELECT
+      source,
+      species,
+      available_eggs,
+      average_daily_eggs,
+      active_layers,
+      synced_at
+    FROM production_sync
+    WHERE source = ?
+    LIMIT 1
+  `)
+    .bind('gestao-avicola-galinhas')
+    .first();
+
+  const MAX_SYNC_AGE_HOURS = 48;
+  const SAFETY_MARGIN = 0.30;
+  const EGGS_PER_BOX = 6;
+
+  const syncedAt = result?.synced_at
+    ? new Date(
+        result.synced_at.replace(' ', 'T') + 'Z'
+      )
+    : null;
+
+  const syncAgeHours = syncedAt
+    ? (
+        Date.now() - syncedAt.getTime()
+      ) / 3600000
+    : Infinity;
+
+  const syncValid =
+    Boolean(result) &&
+    Number.isFinite(syncAgeHours) &&
+    syncAgeHours >= 0 &&
+    syncAgeHours <= MAX_SYNC_AGE_HOURS;
+
+  const availableEggs = syncValid
+    ? Math.max(
+        0,
+        Number(result.available_eggs || 0)
+      )
+    : 0;
+
+  const averageDailyEggs = syncValid
+    ? Math.max(
+        0,
+        Number(result.average_daily_eggs || 0)
+      )
+    : 0;
+
+  const availableBoxes =
+    Math.floor(
+      availableEggs / EGGS_PER_BOX
+    );
+
+  const estimatedWeeklyEggs =
+    averageDailyEggs * 7;
+
+  const safeWeeklyEggs =
+    Math.floor(
+      estimatedWeeklyEggs *
+      (1 - SAFETY_MARGIN)
+    );
+
+  /*
+   * Limite provisório:
+   * não considera ainda os compromissos
+   * das subscrições existentes.
+   *
+   * Por segurança, novas subscrições
+   * permanecem bloqueadas nesta fase.
+   */
+
+  const reservationEnabled =
+    syncValid &&
+    availableBoxes >= 1;
+
+  const subscriptionEnabled = false;
+
+  return new Response(
+    JSON.stringify({
+      success: true,
+
+      eggs: {
+        availableEggs,
+        availableBoxes,
+
+        averageDailyEggs,
+
+        estimatedWeeklyEggs:
+          Math.floor(estimatedWeeklyEggs),
+
+        safeWeeklyEggs,
+
+        reservationEnabled,
+        subscriptionEnabled,
+
+        syncValid,
+        syncedAt:
+          result?.synced_at || null,
+
+        safetyMarginPercent: 30
+      }
+    }),
+    {
+      status: 200,
+      headers: {
+        'Content-Type':
+          'application/json; charset=utf-8',
+        'Cache-Control':
+          'no-store'
+      }
+    }
+  );
+}
+  /* =========================================================
    CATÁLOGO PÚBLICO DOS LILINHOS
    ========================================================= */
 
