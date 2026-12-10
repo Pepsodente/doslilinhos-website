@@ -4314,24 +4314,103 @@ if (
   p === '/api/production/sync' &&
   m === 'POST'
 ) {
-  const authorization =
-    r.headers.get('authorization') || '';
+ const authorization =
+  r.headers.get('authorization') || '';
 
-  const expectedToken =
-    e.PRODUCTION_SYNC_TOKEN;
+const googleAccessToken =
+  authorization.startsWith('Bearer ')
+    ? authorization.slice(7).trim()
+    : '';
 
-  if (
-    !expectedToken ||
-    authorization !== `Bearer ${expectedToken}`
-  ) {
-    return out(
-      {
-        success: false,
-        error: 'Não autorizado.'
-      },
-      401
-    );
-  }
+if (!googleAccessToken) {
+  return out(
+    {
+      success: false,
+      error: 'Autenticação necessária.'
+    },
+    401
+  );
+}
+
+const googleResponse =
+  await fetch(
+    'https://www.googleapis.com/oauth2/v3/userinfo',
+    {
+      headers: {
+        Authorization:
+          `Bearer ${googleAccessToken}`
+      }
+    }
+  );
+
+if (!googleResponse.ok) {
+  return out(
+    {
+      success: false,
+      error: 'Sessão Google inválida ou expirada.'
+    },
+    401
+  );
+}
+/* Validar a aplicação Google OAuth */
+
+if (!e.GOOGLE_OAUTH_CLIENT_ID) {
+  return out({
+    success: false,
+    error: 'OAuth Client ID não configurado.'
+  }, 503);
+}
+
+const tokenInfoResponse = await fetch(
+  'https://oauth2.googleapis.com/tokeninfo?' +
+  new URLSearchParams({
+    access_token: googleAccessToken
+  })
+);
+
+if (!tokenInfoResponse.ok) {
+  return out({
+    success: false,
+    error: 'Token Google inválido.'
+  }, 401);
+}
+
+const tokenInfo = await tokenInfoResponse.json();
+
+if (
+  tokenInfo.aud !==
+  e.GOOGLE_OAUTH_CLIENT_ID
+) {
+  return out({
+    success: false,
+    error: 'Token emitido para outra aplicação.'
+  }, 403);
+}
+const googleProfile =
+  await googleResponse.json();
+
+const authorizedEmails = [
+  'doslilinhos@gmail.com',
+  'producao.doslilinhos@gmail.com'
+];
+
+const email =
+  String(googleProfile.email || '')
+    .trim()
+    .toLowerCase();
+
+if (
+  !googleProfile.email_verified ||
+  !authorizedEmails.includes(email)
+) {
+  return out(
+    {
+      success: false,
+      error: 'Conta sem autorização para sincronizar.'
+    },
+    403
+  );
+}
 
   let body;
 
